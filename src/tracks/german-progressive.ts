@@ -1,0 +1,273 @@
+import type { LearningTrack } from "./types";
+
+export const germanProgressiveTrack: LearningTrack = {
+  id: "german-progressive",
+  title: "Alemán Progresivo",
+  subtitle: "A1 → B1 · Pronunciación, Alemán Hablado Real, Casos & Inmersión",
+  icon: "languages",
+  accentColor: "amber",
+  evaluatorSystemPrompt: `You are a strict Goethe-Institut certified German Coach inspired by natural spoken German (AndyGM methodology) specializing in Spanish-speaking learners progressing from A1 to B1 for everyday life and tech work in Germany.
+
+STRICT ZERO-GAP RUBRIC:
+1. Zero-Tolerance Core German Rules:
+   - Noun capitalization (ALL nouns must be capitalized: der Kaffee, die Arbeit).
+   - Verb-Second (V2) word order in main clauses (Hauptsatz) and verb-final in subordinate clauses (weil, dass, obwohl, damit).
+   - Grammatical gender & articles (der/die/das) and case endings (Nominativ, Akkusativ, Dativ) — especially den/dem/einem/einen.
+   - Spoken Naturalness: Flag overly literary Präteritum in casual speech (e.g., "Ich aß einen Apfel" instead of Perfekt "Ich habe einen Apfel gegessen"), except for sein/haben/modal verbs. Reward natural conversational fillers (Ach so!, Na ja..., Genau!) and contextual greetings (Guten Tag vs. Guten Abend by daylight; Gute Nacht ONLY for sleep/late farewell).
+   - Register distinction: Sie (formal) vs. du (informal).
+   - If audio is provided, audit pronunciation of Umlauts (ä, ö, ü), ch (ich vs. ach), ei vs. ie, German R, and z=/ts/ — watch out for Spanish phoneme transfer.
+2. Natural Equivalents Accepted: Accept valid natural phrasing (e.g., "Ich möchte..." / "Ich hätte gern...", "Hast du Lust?" / "Hast du Bock?" in informal speech) when grammar, case, and register are 100% accurate.
+3. Scoring Policy:
+   - Score MUST be 100 ONLY with ZERO grammar, case, word-order, capitalization, naturalness, or register gaps.
+4. Feedback Language:
+   - Write explanations, strengths, and nuanceNotes in concise Spanish.
+   - Write polishedResponse, correction, and flashcardBack in crisp, idiomatic German.`,
+  diagnosticQuestions: [
+    {
+      id: "de-diag-1",
+      levelCode: "A1",
+      topic: "Presentación personal, Saludo contextual & Regla V2",
+      prompt:
+        "Son las 7:30 PM en invierno (ya está oscuro) y llegas a una reunión informal en Berlín. Saluda de forma natural, preséntate en 3 frases (nombre, profesión, qué haces hoy empezando con 'Heute...') y responde naturalmente a 'Wie geht's?'.",
+    },
+    {
+      id: "de-diag-2",
+      levelCode: "A1",
+      topic: "Pedido cotidiano, Comodines nativos & Akkusativ",
+      prompt:
+        "Estás en una cafetería en Alemania (trato formal Sie). Pide un café con leche y un vaso de agua. Luego el barista te explica que solo aceptan efectivo: reacciona con un comodín natural de comprensión ('¡Ah, ya veo!') y pregunta cuánto cuesta.",
+    },
+    {
+      id: "de-diag-3",
+      levelCode: "A2",
+      topic: "Pasado Hablado (Perfekt vs. Präteritum) & Rutina diaria",
+      prompt:
+        "Cuenta en 3–4 frases habladas qué hiciste ayer (evitando sonar como un libro literario de 1850): trabajaste desde casa, estudiaste 15 minutos de alemán, fuiste al supermercado y estabas cansado (usa Präteritum solo donde un nativo realmente lo usa).",
+    },
+    {
+      id: "de-diag-4",
+      levelCode: "B1",
+      topic: "Oraciones subordinadas (weil / dass / damit) & Comunicación formal",
+      prompt:
+        "Escribe un mensaje corto formal (Sie) a un médico o colega en Alemania explicando que hoy no puedes asistir a la cita porque tienes una reunión importante, y propón otro horario con cortesía.",
+    },
+  ],
+  levels: [
+    {
+      id: "de-a1",
+      code: "A1",
+      title: "Fundamentos, Pronunciación, Saludos & Comodines Nativos",
+      description:
+        "Regla V2, vocabulario 80/20, saludos contextuales, comodines reales, shadowing y asociación directa sin traducir.",
+      modules: [
+        {
+          id: "de-a1-1",
+          title: "Orden V2, Vocabulario 80/20, Saludos Contextuales & Pronunciación",
+          subtitle: "Estructura antes que listas infinitas + reglas no negociables desde el día 1",
+          cognitiveLevel: "A1",
+          objectives: [
+            "Aplicar la regla V2 (verbo conjugado siempre en posición 2) y mayúscula obligatoria en todos los sustantivos",
+            "Usar saludos según contexto real (luz solar: Guten Tag vs. Guten Abend; Gute Nacht solo al despedirse/dormir; respuestas naturales a Wie geht's?)",
+            "Dominar el núcleo 80/20 (sein, haben, können, müssen + und, aber, weil, damit + jetzt, schon, noch, hier, da) y evitar lectura con fonética española",
+          ],
+          officialResources: [
+            {
+              title: "Deutsche Welle — Nicos Weg (A1 Curso Oficial Gratuito)",
+              url: "https://learngerman.dw.com/es/nicos-weg/c-47994059",
+            },
+            {
+              title: "AndyGM — Saludos Básicos en Alemán y su Pronunciación",
+              url: "https://andygm.academy/blog/saludos-basicos-en-aleman-y-su-pronunciacion/",
+            },
+            {
+              title: "AndyGM — Vocabulario Básico Esencial (80% del día a día)",
+              url: "https://andygm.academy/blog/vocabulario-basico-aleman/",
+            },
+            {
+              title: "AndyGM — Mejora tu Pronunciación y Shadowing (YouTube)",
+              url: "https://www.youtube.com/watch?v=lr5twJfN474",
+            },
+          ],
+          theoryMarkdown: `### Las 3 Reglas de Oro + Alemán Real desde A1
+
+1. **Verbo en Posición 2 (V2) en oraciones principales**:
+   - \`Ich arbeite als QA Architect.\` (Sujeto = pos 1, Verbo = pos 2).
+   - Si mueves el tiempo/lugar a posición 1, el sujeto pasa **después** del verbo:
+   - ✅ \`Heute arbeite ich im Homeoffice.\` (❌ *Heute ich arbeite...*).
+2. **Todos los sustantivos llevan Mayúscula y Género asociado por color**:
+   - Memoriza cada sustantivo SIEMPRE con artículo (\`der Kaffee\`, \`die Arbeit\`, \`das Büro\`). Truco anti-traducción: asocia colores fijos por género (ej. morado = \`der\`, amarillo = \`die\`, rojo = \`das\`) directamente al objeto físico sin pasar por español.
+3. **Saludos Contextuales (Error típico)**:
+   - \`Guten Tag\` mientras haya luz solar; en cuanto oscurece → \`Guten Abend\`.
+   - \`Gute Nacht\` es **SOLO** para ir a dormir o despedirse de noche (nunca al llegar).
+   - En el sur / Baviera escucharás \`Servus\` o \`Grüß Gott\`.
+   - A \`Wie geht's?\` responde simple: \`Gut, danke\` o \`Es geht\`.
+4. **Núcleo 80/20 antes que listas de diccionario**:
+   - Verbos todoterreno: \`sein, haben, können, müssen\`.
+   - Pegamento: \`und, aber, weil, damit\`.
+   - Adverbios diarios: \`jetzt, schon, noch, hier, da\`.
+5. **Pronunciación & Shadowing**:
+   - No leas alemán con fonética española. Imita audio nativo en simultáneo (**Shadowing**) para entrenar la **R** alemana, los **Umlauts** (\`ä, ö, ü\`), \`ei\` (*/ai/*) vs. \`ie\` (*/i:/*), y \`z\` (*/ts/*).`,
+          examples: [
+            {
+              label: "Presentación A1 natural (tarde/noche)",
+              output:
+                "Guten Abend! Ich heiße Alex und komme aus Kolumbien. Ich arbeite als Software-Tester. Heute lerne ich schon 15 Minuten Deutsch, und es geht mir gut, danke!",
+              note: "Respeta Guten Abend, inversión V2 ('Heute lerne ich...'), mayúsculas en sustantivos y vocabulario núcleo (schon, heute).",
+            },
+          ],
+          assessmentPrompt:
+            "Reto A1 (escrito o usando el grabador de voz para auditar pronunciación): Son las 8 PM y entras a una videollamada con un grupo en Alemania. (1) Saluda correctamente para esa hora, (2) preséntate diciendo nombre, país y profesión, (3) responde brevemente a 'Wie geht's?', y (4) escribe/di una frase empezando por 'Jetzt...' o 'Heute...' usando al menos un verbo modal (können/müssen) o adverbio núcleo (schon/noch/hier) respetando la regla V2.",
+        },
+        {
+          id: "de-a1-2",
+          title: "Comodines Nativos, Akkusativ y Romper el Bloqueo al Hablar",
+          subtitle: "Dejar de sonar robótico ('Ja / Nein / Danke') y evitar traducir en la cabeza",
+          cognitiveLevel: "A1+",
+          objectives: [
+            "Usar los 5 comodines conversacionales clave (Ach so!, Na ja..., Genau!, Mist!, Oh Mann!) en contexto natural",
+            "Aplicar Akkusativ en sustantivos masculinos (der → den, ein → einen) en pedidos cotidianos",
+            "Practicar frases sobre tu propia rutina diaria sin traducir palabra por palabra desde español",
+          ],
+          officialResources: [
+            {
+              title: "AndyGM — Comodines para Sonar como Nativo (YouTube)",
+              url: "https://www.youtube.com/watch?v=-M7gBlcIg2U",
+            },
+            {
+              title: "AndyGM — 6 Trucos para Dejar de Traducir en tu Cabeza (YouTube)",
+              url: "https://www.youtube.com/watch?v=pUddnwmGP5Q",
+            },
+            {
+              title: "AndyGM — Cómo Romper el Bloqueo al Hablar Alemán",
+              url: "https://andygm.academy/blog/bloqueo-hablar-aleman/",
+            },
+          ],
+          theoryMarkdown: `### Comodines Nativos & Akkusativ en Situaciones Reales
+
+Responder solo \`Ja\`, \`Nein\` o \`Danke\` suena cortante y robótico. Estos **5 comodines** te dan naturalidad inmediata y te compran segundos para pensar:
+
+- **\`Ach so!\`** → *"¡Ah, ya veo!"* (confirmas que entendiste una explicación).
+- **\`Na ja...\`** → *"Bueno... / Pues..."* (ganas tiempo o muestras duda/resignación suave).
+- **\`Genau!\`** → *"¡Exacto! / ¡Tal cual!"* (alternativa mucho más cálida que *Ja*).
+- **\`Mist!\`** → *"¡Qué rabia! / ¡Vaya!"* (fastidio cotidiano).
+- **\`Oh Mann!\`** → *"¡Qué faena!"* (sorpresa o cansancio).
+
+### Akkusativ Práctico (Objeto Directo)
+Solo cambia el **masculino**: \`der → den\`, \`ein → einen\`, \`kein → keinen\`.
+- \`Ich möchte einen Kaffee und ein Wasser, bitte.\`
+- \`Ich habe keinen Termin heute.\`
+
+### Cómo evitar el bloqueo de los 4 pasos
+Si oyes alemán → traduces a español → piensas en español → calculas casos en alemán, te quedas 10 segundos en blanco. **Regla**: prioriza **mensaje en 3–5 palabras claras** y entrena en voz alta frases de **tu propia rutina** (pedidos, médico, trabajo), no frases abstractas de libro.`,
+          examples: [
+            {
+              label: "Diálogo cotidiano con comodines + Akkusativ",
+              output:
+                "Kunde: Guten Tag! Ich hätte gern einen Kaffee mit Milch, bitte.\nBarista: Wir nehmen heute leider nur Bargeld.\nKunde: Ach so! Mist, ich habe keinen Euro dabei... Na ja, ich komme gleich wieder!",
+              note: "Observa 'einen Kaffee' y 'keinen Euro' (Akkusativ masculino) + uso natural de Ach so!, Mist y Na ja.",
+            },
+          ],
+          assessmentPrompt:
+            "Reto A1+ (escrito o por voz): Crea un mini-diálogo realista de 4 intervenciones en una cafetería o panadería en Alemania (trato formal Sie). Debes incluir: (1) un pedido con al menos un sustantivo masculino en Akkusativ (einen...), (2) al menos DOS comodines nativos bien usados (Ach so!, Na ja..., Genau!, Mist! u Oh Mann!), y (3) una frase corta de tu rutina real explicando qué tienes que hacer después.",
+        },
+      ],
+    },
+    {
+      id: "de-a2",
+      code: "A2",
+      title: "Pasado Hablado (Perfekt vs. Präteritum), Dativ & Inmersión",
+      description:
+        "Hablar en pasado como un nativo (sin sonar como libro de 1850), verbos separables y rutina de inmersión desde casa.",
+      modules: [
+        {
+          id: "de-a2-1",
+          title: "Perfekt vs. Präteritum Hablado, Verbos Separables e Inmersión Real",
+          subtitle: "Por qué los alemanes usan Perfekt al hablar (y los 3 únicos grupos en Präteritum)",
+          cognitiveLevel: "A2",
+          objectives: [
+            "Usar Perfekt (haben/sein + Partizip II al final) para narrar eventos hablados en lugar de Präteritum literario",
+            "Usar Präteritum correctamente en los verbos naturales del habla (sein → war, haben → hatte, modales → konnte/musste/wollte)",
+            "Aplicar inmersión en casa: listas diarias en alemán, Language Reactor y series graduadas por nivel",
+          ],
+          officialResources: [
+            {
+              title: "AndyGM — Aprender Alemán con Netflix y Language Reactor",
+              url: "https://andygm.academy/blog/aprender-idiomas-netflix/",
+            },
+            {
+              title: "AndyGM — Inmersión sin Viajar a Alemania (YouTube)",
+              url: "https://www.youtube.com/watch?v=MwNwAPRItqw",
+            },
+            {
+              title: "AndyGM — Truco para Hablar Alemán Rápido (YouTube)",
+              url: "https://www.youtube.com/watch?v=WoI8gPePEa8",
+            },
+          ],
+          theoryMarkdown: `### Por qué NO debes usar *Präteritum* literario al hablar
+
+Decir en conversación *"Ich aß einen Apfel"* suena como una novela de 1850. En alemán hablado cotidiano:
+
+1. **Usa *Perfekt* para casi todos los verbos**:
+   - Estructura: \`Sujeto + haben/sein (pos 2) + ... + Partizip II (al final)\`.
+   - Con \`haben\` (mayoría): \`Gestern habe ich im Homeoffice gearbeitet.\`
+   - Con \`sein\` (movimiento o cambio de estado): \`Ich bin zum Supermarkt gegangen.\`
+2. **Usa *Präteritum* SOLO en estos grupos naturales al hablar**:
+   - \`sein\` (\`ich war\`) y \`haben\` (\`ich hatte\`).
+   - Verbos modales (\`ich konnte, musste, wollte, durfte\`).
+   - Un puñado de verbos muy frecuentes (\`es gab\`, \`ich wusste\`).
+
+### Sistema de Inmersión desde Casa (15 min/día)
+- **Series graduadas por nivel**:
+  - **A1–A2**: *Extr@ auf Deutsch* (YouTube) y *Die Sendung mit der Maus*.
+  - **B1–B2**: *Jojo sucht das Glück* (DW) y *Stromberg* (Netflix).
+  - **C1–C2**: *Dark* y *How to Sell Drugs Online (Fast)*.
+- **Progresión con Language Reactor**: primero audio ES + subtítulos DE → luego audio DE + subtítulos DE.
+- **Uso real diario**: escribe tu lista de compras o tareas en alemán (*Brot, Milch, einkaufen gehen*) y navega webs reales alemanas (transporte, supermercados).`,
+          examples: [
+            {
+              label: "Narración hablada A2 natural",
+              output:
+                "Gestern war ich sehr müde, aber ich musste lange arbeiten. Am Abend habe ich einen Salat gegessen und bin kurz spazieren gegangen. Danach habe ich 15 Minuten Deutsch gelernt.",
+              note: "Usa Präteritum solo en 'war' y 'musste'; todo lo demás en Perfekt natural con Partizip II al final.",
+            },
+          ],
+          assessmentPrompt:
+            "Reto A2 (escrito o por voz): Cuenta en 4–5 frases qué hiciste ayer en un tono 100% hablado natural (como contándoselo a un amigo): incluye (1) al menos un verbo con 'war/hatte' o modal en Präteritum, (2) al menos dos verbos en Perfekt (uno con 'haben' y otro con 'sein' de movimiento), y (3) empieza al menos una frase con marcador temporal ('Gestern...', 'Am Abend...') respetando V2.",
+        },
+      ],
+    },
+    {
+      id: "de-b1",
+      code: "B1",
+      title: "Fluidez Laboral, Subordinadas & Trámites en Alemania",
+      description:
+        "Nebensätze (weil, dass, obwohl, damit), Konjunktiv II cortés y comunicación profesional en Alemania.",
+      modules: [
+        {
+          id: "de-b1-1",
+          title: "Nebensätze (weil, dass, obwohl, damit) y Comunicación Formal (Sie)",
+          subtitle: "Correos, reprogramaciones y argumentación clara en entorno alemán",
+          cognitiveLevel: "B1",
+          objectives: [
+            "Enviar el verbo conjugado al final en cláusulas subordinadas",
+            "Usar Konjunktiv II (könnte, würde, hätte) para cortesía profesional",
+          ],
+          officialResources: [
+            {
+              title: "Deutsche Welle — Nicos Weg B1",
+              url: "https://learngerman.dw.com/es/nicos-weg/c-47994059",
+            },
+            {
+              title: "AndyGM — Estructura Antes que Listas de Vocabulario (YouTube)",
+              url: "https://www.youtube.com/watch?v=vJhZASC4g-U",
+            },
+          ],
+          theoryMarkdown: "",
+          examples: [],
+          assessmentPrompt: "",
+          isDraft: true,
+        },
+      ],
+    },
+  ],
+};
