@@ -243,7 +243,9 @@ export type CornellLinkType =
   | "program"
   | "playbook"
   | "language"
-  | "leadership";
+  | "leadership"
+  | "book"
+  | "work";
 
 export interface CornellNote {
   id: string;

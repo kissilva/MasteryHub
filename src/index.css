@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg-canvas: #FBFBF9;
+    --bg-surface: #FFFFFF;
+    --bg-muted: #F4F3EF;
+    --border-subtle: #E5E3DC;
+    --ink-primary: #18181B;
+    --ink-secondary: #52525B;
+
+    /* Semantic WCAG 2.2 AA accents */
+    --accent-learn: #3730A3;
+    --accent-learn-hover: #312E81;
+    --accent-learn-soft: #EEF2FF;
+    --accent-learn-border: #C7D2FE;
+    --accent-learn-ink: #3730A3;
+
+    --accent-read: #0F766E;
+    --accent-read-hover: #115E59;
+    --accent-read-soft: #F0FDFA;
+    --accent-read-border: #99F6E4;
+    --accent-read-ink: #0F766E;
+
+    --accent-queue: #B45309;
+    --accent-queue-hover: #92400E;
+    --accent-queue-soft: #FFFBEB;
+    --accent-queue-border: #FDE68A;
+    --accent-queue-ink: #92400E;
+
+    --accent-done: #15803D;
+    --accent-done-soft: #F0FDF4;
+    --accent-done-border: #BBF7D0;
+    --accent-done-ink: #15803D;
+
+    --accent-danger: #B91C1C;
+    --accent-danger-soft: #FEF2F2;
+    --accent-danger-border: #FECACA;
+    --accent-danger-ink: #B91C1C;
+
+    --code-bg: #18181B;
+    --code-ink: #F4F4F5;
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+  }
+
+  [data-theme="sepia"] {
+    color-scheme: light;
+    --bg-canvas: #F4ECD8;
+    --bg-surface: #FAF4E6;
+    --bg-muted: #EAE0C8;
+    --border-subtle: #D8CCB2;
+    --ink-primary: #2B241B;
+    --ink-secondary: #5C4F3D;
+
+    --accent-learn: #3730A3;
+    --accent-learn-hover: #312E81;
+    --accent-learn-soft: #E8E6F5;
+    --accent-learn-border: #C4C0E8;
+    --accent-learn-ink: #312E81;
+
+    --accent-read: #0F766E;
+    --accent-read-hover: #115E59;
+    --accent-read-soft: #E1EFEA;
+    --accent-read-border: #A7D4CB;
+    --accent-read-ink: #115E59;
+
+    --accent-queue: #9A4407;
+    --accent-queue-hover: #7C3505;
+    --accent-queue-soft: #F3E4C6;
+    --accent-queue-border: #DEC28F;
+    --accent-queue-ink: #7C3505;
+
+    --accent-done: #166534;
+    --accent-done-soft: #E2EFE0;
+    --accent-done-border: #B5D4B2;
+    --accent-done-ink: #14532D;
+
+    --accent-danger: #991B1B;
+    --accent-danger-soft: #F6E2DF;
+    --accent-danger-border: #DFB5AE;
+    --accent-danger-ink: #991B1B;
+
+    --code-bg: #262018;
+    --code-ink: #F5EFE2;
+    --shadow-card: 0 1px 2px rgba(43, 36, 27, 0.05);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg-canvas: #121214;
+    --bg-surface: #1A1A1E;
+    --bg-muted: #242429;
+    --border-subtle: #2F2F37;
+    --ink-primary: #F4F4F5;
+    --ink-secondary: #A1A1AA;
+
+    --accent-learn: #4F46E5;
+    --accent-learn-hover: #4338CA;
+    --accent-learn-soft: #1E1B4B;
+    --accent-learn-border: #3730A3;
+    --accent-learn-ink: #C7D2FE;
+
+    --accent-read: #0F766E;
+    --accent-read-hover: #115E59;
+    --accent-read-soft: #112A29;
+    --accent-read-border: #115E59;
+    --accent-read-ink: #5EEAD4;
+
+    --accent-queue: #B45309;
+    --accent-queue-hover: #92400E;
+    --accent-queue-soft: #2C1E0B;
+    --accent-queue-border: #78350F;
+    --accent-queue-ink: #FCD34D;
+
+    --accent-done: #15803D;
+    --accent-done-soft: #12291B;
+    --accent-done-border: #166534;
+    --accent-done-ink: #86EFAC;
+
+    --accent-danger: #B91C1C;
+    --accent-danger-soft: #2F1517;
+    --accent-danger-border: #7F1D1D;
+    --accent-danger-ink: #FCA5A5;
+
+    --code-bg: #0B0B0D;
+    --code-ink: #E4E4E7;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-learn-soft);
+    color: var(--ink-primary);
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls (inputs >= 16px) */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.font-editorial {
+  font-family:
+    "Newsreader",
+    "Iowan Old Style",
+    "Palatino Linotype",
+    Georgia,
+    serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono-code {
+  font-family:
+    "JetBrains Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+}
+
+/* Editorial reading measure: 55-72ch, 17-18px, 1.65 line-height */
+.prose-reading {
+  max-width: 66ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-left {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.safe-right {
+  padding-right: env(safe-area-inset-right, 0px);
+}
