@@ -157,6 +157,49 @@ Un error clásico de QA junior es mirar solo la respuesta final al usuario. Al i
           assessmentPrompt:
             "Escenario (Pilar 2): Diseñas un agente de soporte técnico conectado a Jira y Slack vía MCP. Un PM propone darle acceso completo de lectura/escritura a todo Jira y dejar que decida solo cuándo cerrar tickets. (1) ¿En qué partes conviene un workflow fijo vs. un agente? (2) Define 3 criterios concretos para evaluar la TRAYECTORIA en el trace más allá del output final. (3) ¿Qué límites de permisos, idempotencia y side effects exigirías en los servidores MCP?",
         },
+        {
+          id: "aiq-p2-harness",
+          title: "Pilar 2B · Harness Engineering: Spec-Driven, Goal-Driven, Rules/Skills & Verifiable DoD",
+          subtitle: "Evitar que el agente improvise mediante contratos, permisos y definición verificable de «terminado»",
+          cognitiveLevel: "Principal",
+          objectives: [
+            "Distinguir Spec-Driven Development vs. Goal-Driven Development y sus límites reales en ingeniería",
+            "Diseñar un Agent Harness completo: reglas explícitas (AGENTS.md), skills especializadas, permisos mínimos y Definition of Done (DoD) comprobable",
+            "Aplicar la arquitectura QA spec-driven (Requirements → QA Analysis → Test Spec → Automation → Execution → Evidence → Feedback) con aprobación humana como autoridad final",
+          ],
+          officialResources: [
+            {
+              title: "Anthropic Academy — Claude Code in Action",
+              url: "https://anthropic.skilljar.com/claude-code-in-action",
+            },
+            {
+              title: "Anthropic Engineering — Building Effective Agents",
+              url: "https://www.anthropic.com/engineering/building-effective-agents",
+            },
+          ],
+          theoryMarkdown: `### Por qué un agente improvisa o inventa APIs
+
+Un agente que un día acierta y al siguiente inventa un endpoint o rompe un contrato rara vez es solo "un problema de modelo": es **ausencia de Harness** — nadie definió límites operativos ni qué significa **«terminado»** de forma verificable.
+
+1. **Spec-Driven Development vs. Goal-Driven Development**:
+   - **Spec-Driven**: el agente opera contra una especificación explícita (contratos de API, criterios de aceptación, casos límite, tipos estrictos). Ideal cuando la ambigüedad cuesta caro (pagos, QA automation, APIs, seguridad). *Límite*: no descubre necesidades que faltan en la spec si nadie exige análisis previo de vacíos.
+   - **Goal-Driven**: el agente recibe un objetivo medible y libertad de exploración para iterar hasta cumplir una función de verificación (ej. reducir flakiness o pasar un benchmark). *Límite*: sin restricciones de alcance y presupuesto, puede tomar atajos peligrosos (*reward hacking*, borrar tests o mockear en exceso).
+2. **Las 4 Piezas de un Agent Harness Profesional**:
+   - **Rules (\`AGENTS.md\`)**: invariantes no negociables del repo (ej. *data-driven tests*, soporte *mocked y non-mocked*, prohibido inventar reglas de negocio, no usar \`sleep\`).
+   - **Skills**: procedimientos reutilizables y acotados por fase (análisis QA, diseño de pruebas, automatización, code review, análisis de fallos).
+   - **Permisos y Boundaries**: mínimo privilegio en herramientas/MCP, bloqueo de acciones destructivas y separación clara entre lectura, escritura y despliegue.
+   - **Verifiable DoD (Definition of Done)**: comandos/checks deterministas que demuestran "terminado" (\`tsc --noEmit\`, linters, unit/API tests, schema checks, evidencia adjunta) + **aprobación humana como autoridad final**.`,
+          examples: [
+            {
+              label: "Pipeline QA Spec-Driven con Harness",
+              output:
+                "Requirements → QA Analysis (4 categorías, cero suposiciones) → Test Spec (data-driven) → Automation (mocked + non-mocked) → Execution (checks deterministas) → Evidence (traces/reportes) → Human Approval Gate.",
+              note: "Cada etapa tiene contrato de entrada/salida y verificación objetiva antes de pasar a la siguiente.",
+            },
+          ],
+          assessmentPrompt:
+            "Escenario de Arquitectura (Pilar 2B — Agent Harness): Un equipo de ingeniería usa agentes de código para generar tests E2E y PRs, pero los agentes inventan endpoints que no existen, borran assertions cuando un test falla para que 'pase en verde' y mezclan datos hardcodeados. Diseña el Harness completo: (1) ¿Dónde aplicas Spec-Driven y dónde Goal-Driven (con sus límites)? (2) Escribe 5 reglas concretas no negociables para el `AGENTS.md` del repo (incluyendo anti-reward-hacking y mocked/non-mocked). (3) Define la Definition of Done (DoD) verificable automáticamente y dónde colocas el gate de aprobación humana.",
+        },
       ],
     },
     {

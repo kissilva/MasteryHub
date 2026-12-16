@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "check": "tsc --noEmit && npm run lint",
     "test": "vitest run",
     "test:watch": "vitest"
   },
