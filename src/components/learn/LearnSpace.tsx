@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { z } from "zod";
 import {
   Check,
   CheckCircle2,
@@ -35,6 +36,14 @@ import {
   SELF_TALK_PHASES,
 } from "@/content";
 import { LEARNING_TRACKS, getAllTrackModules } from "@/tracks";
+import {
+  AI_FOR_QA_PASSING_SCORE,
+} from "@/tracks/ai-for-qa-roadmap";
+import {
+  buildRemediationArtifacts,
+  TrackEvaluationResponseSchema,
+  type TrackEvaluationResponse,
+} from "@/lib/track-evaluation";
 import { PlaybookMarkdown } from "@/components/learn/PlaybookMarkdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -113,6 +122,12 @@ export function LearnSpace({
     "en"
   );
   const [onlyFavoritePodcasts, setOnlyFavoritePodcasts] = useState(false);
+  const [evaluationDrafts, setEvaluationDrafts] = useState<Record<string, string>>({});
+  const [evaluatingModuleId, setEvaluatingModuleId] = useState<string | null>(null);
+  const [evaluationResults, setEvaluationResults] = useState<
+    Record<string, TrackEvaluationResponse>
+  >({});
+  const [evaluationErrors, setEvaluationErrors] = useState<Record<string, string>>({});
 
   // Leadership reflection form
   const [reflApplied, setReflApplied] = useState("");
@@ -200,6 +215,84 @@ export function LearnSpace({
         },
       };
     });
+  }
+
+  async function handleEvaluateTrackModule(moduleId: string) {
+    const responseText = evaluationDrafts[moduleId]?.trim() ?? "";
+    if (responseText.length < 20) {
+      setEvaluationErrors((current) => ({
+        ...current,
+        [moduleId]: "Escribe una respuesta de al menos 20 caracteres.",
+      }));
+      return;
+    }
+
+    setEvaluatingModuleId(moduleId);
+    setEvaluationErrors((current) => ({ ...current, [moduleId]: "" }));
+    try {
+      const response = await fetch("/api/evaluate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ moduleId, response: responseText }),
+      });
+      const payload: unknown = await response.json();
+      if (!response.ok) {
+        const errorPayload = z
+          .object({ error: z.string().optional() })
+          .safeParse(payload);
+        throw new Error(
+          errorPayload.success
+            ? errorPayload.data.error ?? "No se pudo evaluar la respuesta."
+            : "No se pudo evaluar la respuesta."
+        );
+      }
+
+      const result = TrackEvaluationResponseSchema.parse(payload);
+      const roadmapModule = getAllTrackModules(selectedTrack)
+        .find((entry) => entry.module.id === moduleId)?.module;
+      if (!roadmapModule) {
+        throw new Error("No se encontró la rúbrica del módulo seleccionado.");
+      }
+      setEvaluationResults((current) => ({ ...current, [moduleId]: result }));
+
+      const remediation = result.evaluation.passed
+        ? { gapLog: [], srsCards: [] }
+        : buildRemediationArtifacts(
+            selectedTrack.id,
+            moduleId,
+            roadmapModule.title,
+            result.evaluation.gaps,
+            result.evaluation.polishedResponse,
+            result.evaluation.nuanceNotes
+          );
+      onUpdateLearning((prev) => {
+        const mastered = prev.masteredTrackModules[selectedTrack.id] ?? [];
+        const nextMastered = result.evaluation.passed
+          ? mastered.includes(moduleId)
+            ? mastered
+            : [...mastered, moduleId]
+          : mastered.filter((id) => id !== moduleId);
+        return {
+          ...prev,
+          masteredTrackModules: {
+            ...prev.masteredTrackModules,
+            [selectedTrack.id]: nextMastered,
+          },
+          trackGapLog: [...(prev.trackGapLog ?? []), ...remediation.gapLog],
+          trackSrsCards: [...(prev.trackSrsCards ?? []), ...remediation.srsCards],
+        };
+      });
+    } catch (error) {
+      setEvaluationErrors((current) => ({
+        ...current,
+        [moduleId]:
+          error instanceof Error
+            ? error.message
+            : "La respuesta del evaluador no pasó la validación.",
+      }));
+    } finally {
+      setEvaluatingModuleId(null);
+    }
   }
 
   async function handleCreatePlaybook(e: React.FormEvent) {
@@ -776,12 +869,13 @@ export function LearnSpace({
   if (section === "tracks") {
     const masteredIds = learning.masteredTrackModules[selectedTrack.id] ?? [];
     const allModules = getAllTrackModules(selectedTrack);
+    const isAiForQaTrack = selectedTrack.id === "ai-for-qa-roadmap";
 
     return (
       <div className="space-y-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-learn-ink)]">
-            Aprender · 7 Rutas de Dominio
+            Aprender · {LEARNING_TRACKS.length} Rutas de Dominio
           </p>
           <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--ink-primary)] mt-0.5">
             Rutas de Dominio
@@ -819,6 +913,11 @@ export function LearnSpace({
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
+              {isAiForQaTrack && (
+                <Badge variant="learn" className="mb-2">
+                  Track técnico prioritario
+                </Badge>
+              )}
               <CardTitle className="text-xl">{selectedTrack.title}</CardTitle>
               <CardDescription>
                 {truncateWords(selectedTrack.subtitle, 20)}
@@ -840,6 +939,8 @@ export function LearnSpace({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {level.modules.map((mod) => {
                     const done = masteredIds.includes(mod.id);
+                    const requiresEvaluation =
+                      isAiForQaTrack || Boolean(mod.rubricCriteria);
                     return (
                       <div
                         key={mod.id}
@@ -852,13 +953,14 @@ export function LearnSpace({
                         <div>
                           <button
                             type="button"
-                            onClick={() =>
-                              toggleMasteredTrackModule(
-                                selectedTrack.id,
-                                mod.id
-                              )
-                            }
-                            className="flex w-full items-start gap-2.5 text-left cursor-pointer min-h-[44px]"
+                            disabled={requiresEvaluation}
+                            onClick={() => {
+                              if (!requiresEvaluation) {
+                                toggleMasteredTrackModule(selectedTrack.id, mod.id);
+                              }
+                            }}
+                            aria-pressed={done}
+                            className="flex w-full items-start gap-2.5 text-left min-h-[44px] disabled:cursor-default cursor-pointer"
                           >
                             {done ? (
                               <CheckCircle2 className="h-5 w-5 text-[var(--accent-done-ink)] shrink-0 mt-0.5" />
@@ -882,6 +984,102 @@ export function LearnSpace({
                             </ul>
                           )}
                         </div>
+                        {requiresEvaluation && (
+                          <div className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                            <div>
+                              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
+                                Evaluación · aprobación desde {AI_FOR_QA_PASSING_SCORE}%
+                              </p>
+                              <p className="mt-2 text-sm text-[var(--ink-primary)] leading-relaxed">
+                                {mod.assessmentPrompt}
+                              </p>
+                            </div>
+                            <details>
+                              <summary className="min-h-[40px] cursor-pointer text-xs font-semibold text-[var(--ink-secondary)]">
+                                Ver criterios y estándares de evaluación
+                              </summary>
+                              <ul className="mt-2 space-y-2 text-xs text-[var(--ink-secondary)]">
+                                {mod.rubricCriteria?.map((criterion) => (
+                                    <li key={criterion.id}>
+                                      <strong className="text-[var(--ink-primary)]">
+                                        {criterion.weightPercent}% · {criterion.label}
+                                      </strong>
+                                      <p>{criterion.passingStandard}</p>
+                                    </li>
+                                  ))}
+                              </ul>
+                            </details>
+                            <Textarea
+                              value={evaluationDrafts[mod.id] ?? ""}
+                              onChange={(event) =>
+                                setEvaluationDrafts((current) => ({
+                                  ...current,
+                                  [mod.id]: event.target.value,
+                                }))
+                              }
+                              placeholder="Desarrolla aquí tu respuesta técnica..."
+                              className="min-h-[150px]"
+                            />
+                            <Button
+                              size="sm"
+                              variant="learn"
+                              disabled={
+                                evaluatingModuleId === mod.id ||
+                                (evaluationDrafts[mod.id]?.trim().length ?? 0) < 20
+                              }
+                              onClick={() => void handleEvaluateTrackModule(mod.id)}
+                            >
+                              {evaluatingModuleId === mod.id
+                                ? "Evaluando con la rúbrica..."
+                                : "Enviar evaluación"}
+                            </Button>
+                            {evaluationErrors[mod.id] && (
+                              <p role="alert" className="text-xs text-[var(--accent-danger-ink)]">
+                                {evaluationErrors[mod.id]}
+                              </p>
+                            )}
+                            {evaluationResults[mod.id] && (
+                              <div className="rounded-lg border border-[var(--border-subtle)] p-3 space-y-2">
+                                <Badge
+                                  variant={
+                                    evaluationResults[mod.id].evaluation.passed
+                                      ? "done"
+                                      : "amber"
+                                  }
+                                >
+                                  {evaluationResults[mod.id].evaluation.score}/100 ·{" "}
+                                  {evaluationResults[mod.id].evaluation.passed
+                                    ? "Aprobado y desbloqueado"
+                                    : "No aprobado"}
+                                </Badge>
+                                {evaluationResults[mod.id].criterionAssessments.map(
+                                  (assessment) => (
+                                    <p
+                                      key={assessment.criterionId}
+                                      className="text-xs text-[var(--ink-secondary)]"
+                                    >
+                                      {assessment.score}% · {assessment.evidence}
+                                    </p>
+                                  )
+                                )}
+                                {evaluationResults[mod.id].evaluation.gaps.map((gap) => (
+                                  <p
+                                    key={gap.concept}
+                                    className="text-xs text-[var(--ink-secondary)]"
+                                  >
+                                    <strong>{gap.concept}:</strong> {gap.correction}
+                                  </p>
+                                ))}
+                                {evaluationResults[mod.id].evaluation.remediationExercise && (
+                                  <p className="text-xs text-[var(--ink-primary)]">
+                                    <strong>Ejercicio de refuerzo:</strong>{" "}
+                                    {evaluationResults[mod.id].evaluation.remediationExercise}
+                                  </p>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        )}
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
                           <div className="flex flex-wrap gap-2">
                             {mod.officialResources.slice(0, 2).map((res) => (

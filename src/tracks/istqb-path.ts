@@ -1,4 +1,8 @@
 import type { LearningTrack } from "./types";
+import {
+  istqbCtflV4Roadmap,
+  toIstqbLearningModule,
+} from "./istqb-ctfl-v4-roadmap";
 
 export const istqbPathTrack: LearningTrack = {
   id: "istqb-path",
@@ -114,17 +118,20 @@ STRICT ZERO-GAP RUBRIC:
             },
           ],
           assessmentPrompt:
-            "Escenario K2/K3: Un equipo automatizó 400 pruebas E2E hace un año y todas pasan en verde en cada release; sin embargo, los usuarios reportan que el flujo de pago con cupones falla y que la app no cumple con la nueva regulación fiscal, aunque técnicamente 'no tiene bugs' contra la especificación vieja. (1) Identifica qué DOS principios exactos de CTFL v4.0 explican esta situación y justifica cada uno. (2) Explica la diferencia exacta entre Confirmation Testing y Regression Testing cuando se corrija el fallo de cupones.",
+            istqbCtflV4Roadmap[0].assessmentPrompt,
+          rubricCriteria: istqbCtflV4Roadmap[0].rubricCriteria,
         },
+        toIstqbLearningModule(istqbCtflV4Roadmap[1]),
+        toIstqbLearningModule(istqbCtflV4Roadmap[2]),
         {
           id: "istqb-ctfl-2",
           title: "Equivalence Partitioning & Boundary Value Analysis (2-val / 3-val)",
           subtitle: "Capítulo 4 CTFL v4.0 · Nivel Cognitivo K3",
           cognitiveLevel: "K3",
           objectives: [
-            "Identificar particiones de equivalencia válidas e inválidas (Each Choice)",
-            "Calcular valores límite exactos en 2-value BVA y 3-value BVA (novedad clave en CTFL v4.0)",
-            "Justificar cobertura mínima de particiones y límites",
+            "Identificar particiones de equivalencia válidas e inválidas",
+            "Calcular valores límite exactos en 2-value BVA y 3-value BVA",
+            "Construir una tabla de decisión reducida para reglas combinatorias",
           ],
           officialResources: [
             {
@@ -158,16 +165,18 @@ Detecta defectos donde el desarrollador escribió \`==\` en lugar de \`>=\` o de
             },
           ],
           assessmentPrompt:
-            "Escenario K3: Un sistema de puntuación crediticia interna acepta valores enteros de 0 a 100 inclusive y los clasifica así: 0–49 = Rechazado, 50–74 = Revisión Manual, 75–100 = Aprobado. Cualquier entero <0 o >100 es inválido. (1) Enumera todas las particiones válidas e inválidas. (2) Calcula el conjunto mínimo exacto de valores para 2-value BVA y para 3-value BVA. (3) Justifica qué tipo de bug en el código detecta 3-value BVA que 2-value BVA podría dejar escapar.",
+            istqbCtflV4Roadmap[3].assessmentPrompt,
+          rubricCriteria: istqbCtflV4Roadmap[3].rubricCriteria,
         },
         {
           id: "istqb-ctfl-3",
-          title: "Decision Table, State Transition & White-Box Coverage",
-          subtitle: "Capítulo 4 CTFL v4.0 · Nivel Cognitivo K3",
+          title: "Caja Blanca, Técnicas de Experiencia y Cobertura",
+          subtitle: "Capítulo 4 CTFL v4.0 · Nivel Cognitivo K2–K3",
           cognitiveLevel: "K3",
           objectives: [
-            "Construir tablas de decisión colapsadas y calcular transiciones válidas/inválidas (0-switch)",
-            "Calcular Statement Coverage y Branch Coverage con precisión",
+            "Calcular cobertura de sentencias y ramas, incluyendo ramas implícitas",
+            "Aplicar error guessing, testing exploratorio y pruebas basadas en checklist",
+            "Diseñar sesiones exploratorias con charter y tiempo acotado",
           ],
           officialResources: [
             {
@@ -175,10 +184,15 @@ Detecta defectos donde el desarrollador escribió \`==\` en lugar de \`>=\` o de
               url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
             },
           ],
-          theoryMarkdown: "",
+          theoryMarkdown: [
+            `### Concepto\n${istqbCtflV4Roadmap[4].coreConcept}`,
+            `### Modelo mental\n${istqbCtflV4Roadmap[4].mentalModel}`,
+            `### Ejemplo aplicado\n${istqbCtflV4Roadmap[4].realWorldExample}`,
+            `### Error común\n${istqbCtflV4Roadmap[4].commonMistake}`,
+          ].join("\n\n"),
           examples: [],
-          assessmentPrompt: "",
-          isDraft: true,
+          assessmentPrompt: istqbCtflV4Roadmap[4].assessmentPrompt,
+          rubricCriteria: istqbCtflV4Roadmap[4].rubricCriteria,
         },
         {
           id: "istqb-ctfl-4",

@@ -13,12 +13,25 @@ import {
 } from "@/content";
 import { searchMasteryHub } from "@/lib/global-search";
 import {
+  AI_FOR_QA_PASSING_SCORE,
+  aiForQaRoadmap,
+  aiForQaTrack,
+} from "@/tracks/ai-for-qa-roadmap";
+import { LEARNING_TRACKS } from "@/tracks";
+import {
+  buildRemediationArtifacts,
+  calculateWeightedScore,
+} from "@/lib/track-evaluation";
+import {
   buildHabitExportPayload,
   enforceMaxActiveBooks,
   mergeLegacyHabitBackup,
   parseLegacyHabitJson,
 } from "@/lib/habit-import";
-import { canActivateAnotherBook } from "@/lib/mastery-repo";
+import {
+  canActivateAnotherBook,
+  createDefaultLearningState,
+} from "@/lib/mastery-repo";
 import type { BookItem, ReadingRouteItem, ReadingSeedPayload } from "@/lib/types";
 
 const readingSeed = JSON.parse(
@@ -42,6 +55,79 @@ const normalizedRoutes: ReadingRouteItem[] = readingSeed.routes.map(
     bookExternalId: r.bookId,
   })
 );
+
+describe("AI for QA · Evaluación estricta y remediación", () => {
+  it("registra el roadmap como primer track activo con umbral de aprobación del 80%", () => {
+    expect(LEARNING_TRACKS[0]).toBe(aiForQaTrack);
+    expect(aiForQaRoadmap).toHaveLength(5);
+    expect(aiForQaTrack.levels[0].modules).toHaveLength(5);
+    expect(AI_FOR_QA_PASSING_SCORE).toBe(80);
+  });
+
+  it("calcula el puntaje ponderado y rechaza rúbricas incompletas", () => {
+    const criteria = aiForQaRoadmap[0].rubricCriteria;
+    expect(
+      calculateWeightedScore(criteria, [
+        { criterionId: criteria[0].id, score: 100 },
+        { criterionId: criteria[1].id, score: 70 },
+        { criterionId: criteria[2].id, score: 100 },
+      ])
+    ).toBe(90);
+    expect(
+      calculateWeightedScore(criteria, [
+        { criterionId: criteria[0].id, score: 80 },
+        { criterionId: criteria[1].id, score: 70 },
+        { criterionId: criteria[2].id, score: 80 },
+      ])
+    ).toBe(77);
+    expect(() =>
+      calculateWeightedScore(criteria, [
+        { criterionId: criteria[0].id, score: 100 },
+        { criterionId: criteria[0].id, score: 100 },
+        { criterionId: criteria[2].id, score: 100 },
+      ])
+    ).toThrow(/rúbrica/);
+  });
+
+  it("crea GapLogEntry y SrsCard con la primera fecha Leitner al reprobar", () => {
+    const gap = {
+      concept: "Recall",
+      explanation: "No justificó el costo de falsos negativos.",
+      correction: "Prioriza Recall para detectar la mayor cantidad de fraude.",
+      flashcardFront: "¿Por qué priorizar Recall en alertas de fraude?",
+      flashcardBack: "Reduce falsos negativos potencialmente costosos.",
+    };
+    const artifacts = buildRemediationArtifacts(
+      "ai-for-qa-roadmap",
+      "ai-qa-m1-nondeterministic",
+      "Fundamentos de Testing IA",
+      [gap],
+      "Respuesta modelo",
+      "Aclaración",
+      new Date("2026-12-17T12:00:00.000Z")
+    );
+
+    expect(artifacts.gapLog).toHaveLength(1);
+    expect(artifacts.gapLog[0]).toMatchObject({
+      trackId: "ai-for-qa-roadmap",
+      moduleId: "ai-qa-m1-nondeterministic",
+      concept: "Recall",
+      resolved: false,
+      polishedResponse: "Respuesta modelo",
+    });
+    expect(artifacts.srsCards[0]).toMatchObject({
+      concept: "Recall",
+      front: gap.flashcardFront,
+      back: gap.flashcardBack,
+      box: 1,
+      nextReviewAt: "2026-12-18",
+      reviewCount: 0,
+      lapses: 0,
+    });
+    expect(createDefaultLearningState().trackGapLog).toEqual([]);
+    expect(createDefaultLearningState().trackSrsCards).toEqual([]);
+  });
+});
 
 describe("Mastery Hub · Integridad de datos y deduplicación", () => {
   it("mantiene exactamente 8 módulos y 32 sesiones deduplicadas en el Programa de Automatización", () => {

@@ -32,6 +32,8 @@ export function createDefaultLearningState(): LearningStateData {
     expressSprintChecked: {},
     courseStatus,
     masteredTrackModules: {},
+    trackGapLog: [],
+    trackSrsCards: [],
     languageHabits: {},
     languageMilestones: {},
     languageWeeklyChecks: {},

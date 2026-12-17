@@ -10,6 +10,14 @@ export interface ModuleExample {
   note?: string;
 }
 
+export interface RubricCriterion {
+  id: string;
+  label: string;
+  weightPercent: number;
+  passingStandard: string;
+  source: string;
+}
+
 export interface Module {
   id: string;
   title: string;
@@ -20,6 +28,7 @@ export interface Module {
   theoryMarkdown: string;
   examples: ModuleExample[];
   assessmentPrompt: string;
+  rubricCriteria?: RubricCriterion[];
   /** True when the module is a roadmap stub ready to be authored on-demand by Gemini */
   isDraft?: boolean;
 }
@@ -77,7 +86,7 @@ export interface EvaluationGap {
 
 export interface EvaluationResult {
   score: number;
-  passed: boolean; // true ONLY if score === 100
+  passed: boolean; // Determined by the active track's passing threshold.
   strengths: string[];
   gaps: EvaluationGap[];
   polishedResponse: string;

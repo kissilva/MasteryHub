@@ -4,7 +4,9 @@ import type {
   ItemStatus,
   LanguageMonthlyReflection,
   LeadershipReflection,
+  GapLogEntry,
   PlaybookEntry,
+  SrsCard,
 } from "@/types/learning";
 
 export type AppSpace = "today" | "read" | "learn" | "cornell";
@@ -125,6 +127,8 @@ export interface LearningStateData {
   expressSprintChecked: Record<string, boolean>;
   courseStatus: Record<string, ItemStatus>;
   masteredTrackModules: Record<string, string[]>;
+  trackGapLog?: GapLogEntry[];
+  trackSrsCards?: SrsCard[];
   languageHabits: Record<string, boolean>;
   languageMilestones: Record<string, boolean>;
   languageWeeklyChecks: Record<string, boolean>;

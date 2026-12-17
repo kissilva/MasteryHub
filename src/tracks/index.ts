@@ -1,4 +1,5 @@
 import type { LearningTrack, Module } from "./types";
+import { aiForQaTrack } from "./ai-for-qa-roadmap";
 import { englishProgressiveTrack } from "./english-progressive";
 import { istqbPathTrack } from "./istqb-path";
 import { systemsArchitectureTrack } from "./systems-architecture";
@@ -13,6 +14,7 @@ import { oratoryVocalPresenceTrack } from "./oratory-vocal-presence";
  * in `/src/tracks/` and append it to this array (or create one from the UI).
  */
 export const LEARNING_TRACKS: LearningTrack[] = [
+  aiForQaTrack,
   englishProgressiveTrack,
   istqbPathTrack,
   aiQualityEvalsTrack,
