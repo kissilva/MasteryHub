@@ -39,11 +39,28 @@ import { LEARNING_TRACKS, getAllTrackModules } from "@/tracks";
 import {
   AI_FOR_QA_PASSING_SCORE,
 } from "@/tracks/ai-for-qa-roadmap";
+import { englishImmersionMaps } from "@/tracks/english-immersion-maps";
+import { getVisualMapsForTrack } from "@/tracks/track-immersion-maps";
+import {
+  isActiveTrack,
+  MAX_ACTIVE_TRACKS,
+  WEEKLY_ACTIONABLE_BUDGET,
+} from "@/tracks/weekly-plans";
+import {
+  enqueueMapSrsCard,
+  hasMatchingMapSrsCard,
+} from "@/lib/mastery-repo";
 import {
   buildRemediationArtifacts,
   TrackEvaluationResponseSchema,
   type TrackEvaluationResponse,
 } from "@/lib/track-evaluation";
+import {
+  EnglishVisualMapCard,
+  type SendMapToSrsPayload,
+} from "@/components/learn/EnglishVisualMapCard";
+import { TrackVisualMapCard } from "@/components/learn/TrackVisualMapCard";
+import { QaInterviewPlaybookView } from "@/components/learn/QaInterviewPlaybookView";
 import { PlaybookMarkdown } from "@/components/learn/PlaybookMarkdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -113,6 +130,11 @@ export function LearnSpace({
     AUTOMATION_PROGRAM.modules[0].id
   );
   const [selectedTrackId, setSelectedTrackId] = useState(LEARNING_TRACKS[0].id);
+  const [showBacklogTracks, setShowBacklogTracks] = useState(false);
+  const [englishMapLevel, setEnglishMapLevel] = useState<
+    "all" | "B1" | "B2" | "C1"
+  >("all");
+  const [trackMapLevel, setTrackMapLevel] = useState<string>("all");
   const [selectedPlaybookId, setSelectedPlaybookId] = useState<string>(
     playbooks[0]?.id ?? ""
   );
@@ -213,6 +235,47 @@ export function LearnSpace({
             ? current.filter((id) => id !== moduleId)
             : [...current, moduleId],
         },
+      };
+    });
+  }
+
+  function toggleEnglishImmersionTask(resourceId: string) {
+    onUpdateLearning((prev) => ({
+      ...prev,
+      englishImmersionTasks: {
+        ...(prev.englishImmersionTasks ?? {}),
+        [resourceId]: !prev.englishImmersionTasks?.[resourceId],
+      },
+    }));
+  }
+
+  function toggleTrackImmersionTask(resourceId: string) {
+    onUpdateLearning((prev) => ({
+      ...prev,
+      trackImmersionTasks: {
+        ...(prev.trackImmersionTasks ?? {}),
+        [resourceId]: !prev.trackImmersionTasks?.[resourceId],
+      },
+    }));
+  }
+
+  function toggleInterviewChecklistItem(itemId: string) {
+    onUpdateLearning((prev) => ({
+      ...prev,
+      interviewChecklist: {
+        ...(prev.interviewChecklist ?? {}),
+        [itemId]: !prev.interviewChecklist?.[itemId],
+      },
+    }));
+  }
+
+  function handleSendEnglishMapToSrs(payload: SendMapToSrsPayload) {
+    onUpdateLearning((prev) => {
+      const result = enqueueMapSrsCard(prev.trackSrsCards, payload);
+      if (!result.added) return prev;
+      return {
+        ...prev,
+        trackSrsCards: result.cards,
       };
     });
   }
@@ -870,65 +933,51 @@ export function LearnSpace({
     const masteredIds = learning.masteredTrackModules?.[selectedTrack.id] ?? [];
     const allModules = getAllTrackModules(selectedTrack);
     const isAiForQaTrack = selectedTrack.id === "ai-for-qa-roadmap";
+    const isEnglishTrack = selectedTrack.id === "english-progressive";
+    const trackVisualMaps = getVisualMapsForTrack(selectedTrack.id);
+    const trackMapLevels = Array.from(
+      new Set(trackVisualMaps.map((m) => m.level))
+    );
+    const activeTrackMapLevel =
+      trackMapLevel === "all" || trackMapLevels.includes(trackMapLevel)
+        ? trackMapLevel
+        : "all";
+    const visibleTrackMaps =
+      activeTrackMapLevel === "all"
+        ? trackVisualMaps
+        : trackVisualMaps.filter((m) => m.level === activeTrackMapLevel);
+    const trackImmersionTasks = learning.trackImmersionTasks ?? {};
+    const totalTrackMapTasks = trackVisualMaps.reduce(
+      (sum, map) => sum + map.immersionHub.length,
+      0
+    );
+    const completedTrackMapTasks = trackVisualMaps.reduce(
+      (sum, map) =>
+        sum +
+        map.immersionHub.filter((res) => Boolean(trackImmersionTasks[res.id]))
+          .length,
+      0
+    );
+    const immersionTasks = learning.englishImmersionTasks ?? {};
+    const visibleEnglishMaps =
+      englishMapLevel === "all"
+        ? englishImmersionMaps
+        : englishImmersionMaps.filter((m) => m.level === englishMapLevel);
+    const totalEnglishTasks = englishImmersionMaps.reduce(
+      (sum, map) => sum + map.immersionHub.length,
+      0
+    );
+    const completedEnglishTasks = englishImmersionMaps.reduce(
+      (sum, map) =>
+        sum +
+        map.immersionHub.filter((res) => Boolean(immersionTasks[res.id]))
+          .length,
+      0
+    );
 
-    return (
+    const trackLevelsContent = (
       <div className="space-y-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-learn-ink)]">
-            Aprender · {LEARNING_TRACKS.length} Rutas de Dominio
-          </p>
-          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--ink-primary)] mt-0.5">
-            Rutas de Dominio
-          </h2>
-        </div>
-
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {LEARNING_TRACKS.map((track) => {
-            const count = getAllTrackModules(track).length;
-            const done = (learning.masteredTrackModules?.[track.id] ?? []).length;
-            const active = track.id === selectedTrack.id;
-            return (
-              <button
-                key={track.id}
-                type="button"
-                onClick={() => setSelectedTrackId(track.id)}
-                className={`shrink-0 min-h-[44px] rounded-xl border px-3.5 py-2 text-left transition cursor-pointer ${
-                  active
-                    ? "bg-[var(--accent-learn)] text-white border-[var(--accent-learn)]"
-                    : "bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-learn)]/60"
-                }`}
-              >
-                <div className="text-xs font-semibold flex items-center gap-1.5">
-                  <Layers className="h-3.5 w-3.5" />
-                  {track.title}
-                </div>
-                <div className="text-[11px] opacity-85">
-                  {done}/{count} módulos
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <Card>
-          <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              {isAiForQaTrack && (
-                <Badge variant="learn" className="mb-2">
-                  Track técnico prioritario
-                </Badge>
-              )}
-              <CardTitle className="text-xl">{selectedTrack.title}</CardTitle>
-              <CardDescription>
-                {truncateWords(selectedTrack.subtitle, 20)}
-              </CardDescription>
-            </div>
-            <Badge variant="learn">
-              {masteredIds.length}/{allModules.length} dominados
-            </Badge>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {selectedTrack.levels.map((level) => (
+        {selectedTrack.levels.map((level) => (
               <div key={level.id} className="space-y-3">
                 <div className="flex items-center gap-2">
                   <Badge variant="learn">{level.code}</Badge>
@@ -982,6 +1031,34 @@ export function LearnSpace({
                                 <li key={obj}>{truncateWords(obj, 12)}</li>
                               ))}
                             </ul>
+                          )}
+                          {mod.actionableLab && (
+                            <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-900">
+                                  Lab práctico · {mod.actionableLab.durationMinutes} min
+                                </p>
+                                <div className="flex flex-wrap gap-1">
+                                  {mod.actionableLab.stack.slice(0, 3).map((tech) => (
+                                    <Badge key={tech} variant="default">
+                                      {tech}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+                              <p className="text-xs font-semibold text-emerald-950">
+                                {mod.actionableLab.title}
+                              </p>
+                              <ul className="space-y-1 text-xs text-emerald-950/90 list-disc pl-4">
+                                {mod.actionableLab.steps.map((step) => (
+                                  <li key={step}>{step}</li>
+                                ))}
+                              </ul>
+                              <p className="text-xs text-emerald-900">
+                                <strong>Entregable:</strong>{" "}
+                                {mod.actionableLab.deliverable}
+                              </p>
+                            </div>
                           )}
                         </div>
                         {requiresEvaluation && (
@@ -1116,6 +1193,316 @@ export function LearnSpace({
                 </div>
               </div>
             ))}
+      </div>
+    );
+
+    const activeTracks = LEARNING_TRACKS.filter((t) => isActiveTrack(t.id));
+    const backlogTracks = LEARNING_TRACKS.filter((t) => !isActiveTrack(t.id));
+
+    return (
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-learn-ink)]">
+              Aprender · Máx. {MAX_ACTIVE_TRACKS} Rutas Activas
+            </p>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--ink-primary)] mt-0.5">
+              Rutas de Dominio
+            </h2>
+          </div>
+          {backlogTracks.length > 0 && (
+            <Button
+              variant={showBacklogTracks ? "learn" : "outline"}
+              size="sm"
+              onClick={() => setShowBacklogTracks((prev) => !prev)}
+            >
+              Backlog / Archivados ({backlogTracks.length})
+            </Button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-2 pb-1">
+          {activeTracks.map((track) => {
+            const count = getAllTrackModules(track).length;
+            const done = (learning.masteredTrackModules?.[track.id] ?? []).length;
+            const active = track.id === selectedTrack.id;
+            return (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() => {
+                  setSelectedTrackId(track.id);
+                  setTrackMapLevel("all");
+                }}
+                className={`shrink-0 min-h-[44px] rounded-xl border px-3.5 py-2 text-left transition cursor-pointer ${
+                  active
+                    ? "bg-[var(--accent-learn)] text-white border-[var(--accent-learn)]"
+                    : "bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-learn)]/60"
+                }`}
+              >
+                <div className="text-xs font-semibold flex items-center gap-1.5">
+                  <Layers className="h-3.5 w-3.5" />
+                  {track.title}
+                </div>
+                <div className="text-[11px] opacity-85">
+                  Activo · {done}/{count} módulos
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {showBacklogTracks && (
+          <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-muted)]/40 p-3.5 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+              Backlog / Archivados (fuera del foco diario de 2 tracks)
+            </p>
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {backlogTracks.map((track) => {
+                const count = getAllTrackModules(track).length;
+                const done = (learning.masteredTrackModules?.[track.id] ?? []).length;
+                const active = track.id === selectedTrack.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedTrackId(track.id);
+                      setTrackMapLevel("all");
+                    }}
+                    className={`shrink-0 min-h-[44px] rounded-xl border px-3.5 py-2 text-left transition cursor-pointer ${
+                      active
+                        ? "bg-[var(--accent-learn)] text-white border-[var(--accent-learn)]"
+                        : "bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-learn)]/60"
+                    }`}
+                  >
+                    <div className="text-xs font-semibold flex items-center gap-1.5">
+                      <Layers className="h-3.5 w-3.5" />
+                      {track.title}
+                    </div>
+                    <div className="text-[11px] opacity-85">
+                      Backlog · {done}/{count} módulos
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Plan Semanal Accionable (Presupuesto Fijo) */}
+        <Card>
+          <CardContent className="p-4">
+            <details className="group">
+              <summary className="flex min-h-[40px] items-center justify-between text-xs sm:text-sm font-semibold text-[var(--ink-primary)] cursor-pointer list-none">
+                <span>
+                  Plan Semanal Accionable (Presupuesto fijo · sin deuda acumulada)
+                </span>
+                <ChevronDown className="h-4 w-4 text-[var(--ink-secondary)] transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3">
+                {WEEKLY_ACTIONABLE_BUDGET.map((slot) => (
+                  <div
+                    key={slot.id}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[var(--accent-learn-ink)]">
+                        {slot.days}
+                      </span>
+                      <Badge variant="default">{slot.budgetMinutes} min</Badge>
+                    </div>
+                    <p className="text-xs font-semibold text-[var(--ink-primary)]">
+                      {slot.focus}
+                    </p>
+                    <p className="text-xs text-[var(--ink-secondary)] leading-snug">
+                      {slot.action}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              {isAiForQaTrack && (
+                <Badge variant="learn" className="mb-2">
+                  Track técnico prioritario
+                </Badge>
+              )}
+              <CardTitle className="text-xl">{selectedTrack.title}</CardTitle>
+              <CardDescription>
+                {truncateWords(selectedTrack.subtitle, 20)}
+              </CardDescription>
+            </div>
+            <Badge variant="learn">
+              {masteredIds.length}/{allModules.length} dominados
+            </Badge>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {isEnglishTrack ? (
+              <Tabs defaultValue="maps" className="space-y-5">
+                <TabsList>
+                  <TabsTrigger value="maps">
+                    Mapas Visuales e Inmersión ({englishImmersionMaps.length})
+                  </TabsTrigger>
+                  <TabsTrigger value="interview">
+                    Interview Playbook (C1)
+                  </TabsTrigger>
+                  <TabsTrigger value="modules">
+                    Módulos del track ({allModules.length})
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="maps" className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                      className="flex flex-wrap gap-2"
+                      role="group"
+                      aria-label="Filtrar mapas por nivel CEFR"
+                    >
+                      {(["all", "B1", "B2", "C1"] as const).map((lvl) => {
+                        const count =
+                          lvl === "all"
+                            ? englishImmersionMaps.length
+                            : englishImmersionMaps.filter(
+                                (m) => m.level === lvl
+                              ).length;
+                        const active = englishMapLevel === lvl;
+                        return (
+                          <button
+                            key={lvl}
+                            type="button"
+                            onClick={() => setEnglishMapLevel(lvl)}
+                            className={`min-h-[38px] rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer ${
+                              active
+                                ? "bg-[var(--accent-learn)] text-white border-[var(--accent-learn)]"
+                                : "bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-learn)]/60"
+                            }`}
+                          >
+                            {lvl === "all" ? `Todos (${count})` : `${lvl} (${count})`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <Badge variant="learn">
+                      {completedEnglishTasks}/{totalEnglishTasks} micro-tareas
+                    </Badge>
+                  </div>
+
+                  <div className="space-y-6">
+                    {visibleEnglishMaps.map((map) => (
+                      <EnglishVisualMapCard
+                        key={map.id}
+                        map={map}
+                        completedTasks={immersionTasks}
+                        onToggleTask={toggleEnglishImmersionTask}
+                        alreadyInSrs={hasMatchingMapSrsCard(
+                          learning.trackSrsCards,
+                          {
+                            trackId: "english-progressive",
+                            mapId: map.id,
+                            front: map.miniDrill.srsPrompt,
+                          }
+                        )}
+                        onSendToSrs={handleSendEnglishMapToSrs}
+                      />
+                    ))}
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="interview">
+                  <QaInterviewPlaybookView
+                    srsCards={learning.trackSrsCards}
+                    checklist={learning.interviewChecklist ?? {}}
+                    onToggleChecklist={toggleInterviewChecklistItem}
+                    onSendToSrs={handleSendEnglishMapToSrs}
+                  />
+                </TabsContent>
+
+                <TabsContent value="modules">{trackLevelsContent}</TabsContent>
+              </Tabs>
+            ) : trackVisualMaps.length > 0 ? (
+              <Tabs
+                key={selectedTrack.id}
+                defaultValue="modules"
+                className="space-y-5"
+              >
+                <TabsList>
+                  <TabsTrigger value="modules">
+                    Módulos del track ({allModules.length})
+                  </TabsTrigger>
+                  <TabsTrigger value="maps">
+                    Mapas Visuales e Inmersión ({trackVisualMaps.length})
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="modules">{trackLevelsContent}</TabsContent>
+
+                <TabsContent value="maps" className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                      className="flex flex-wrap gap-2"
+                      role="group"
+                      aria-label="Filtrar mapas por nivel"
+                    >
+                      {(["all", ...trackMapLevels] as const).map((lvl) => {
+                        const count =
+                          lvl === "all"
+                            ? trackVisualMaps.length
+                            : trackVisualMaps.filter((m) => m.level === lvl)
+                                .length;
+                        const active = activeTrackMapLevel === lvl;
+                        return (
+                          <button
+                            key={lvl}
+                            type="button"
+                            onClick={() => setTrackMapLevel(lvl)}
+                            className={`min-h-[38px] rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer ${
+                              active
+                                ? "bg-[var(--accent-learn)] text-white border-[var(--accent-learn)]"
+                                : "bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-learn)]/60"
+                            }`}
+                          >
+                            {lvl === "all"
+                              ? `Todos (${count})`
+                              : `${lvl} (${count})`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <Badge variant="learn">
+                      {completedTrackMapTasks}/{totalTrackMapTasks} micro-tareas
+                    </Badge>
+                  </div>
+
+                  <div className="space-y-6">
+                    {visibleTrackMaps.map((map) => (
+                      <TrackVisualMapCard
+                        key={map.id}
+                        map={map}
+                        completedTasks={trackImmersionTasks}
+                        onToggleTask={toggleTrackImmersionTask}
+                        alreadyInSrs={hasMatchingMapSrsCard(
+                          learning.trackSrsCards,
+                          {
+                            trackId: map.trackId,
+                            mapId: map.id,
+                            front: map.miniDrill.srsPrompt,
+                          }
+                        )}
+                        onSendToSrs={handleSendEnglishMapToSrs}
+                      />
+                    ))}
+                  </div>
+                </TabsContent>
+              </Tabs>
+            ) : (
+              trackLevelsContent
+            )}
           </CardContent>
         </Card>
       </div>

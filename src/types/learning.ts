@@ -18,6 +18,14 @@ export interface RubricCriterion {
   source: string;
 }
 
+export interface ActionableLab {
+  title: string;
+  durationMinutes: number;
+  stack: string[];
+  steps: string[];
+  deliverable: string;
+}
+
 export interface Module {
   id: string;
   title: string;
@@ -27,6 +35,7 @@ export interface Module {
   officialResources: OfficialResource[];
   theoryMarkdown: string;
   examples: ModuleExample[];
+  actionableLab?: ActionableLab;
   assessmentPrompt: string;
   rubricCriteria?: RubricCriterion[];
   /** True when the module is a roadmap stub ready to be authored on-demand by Gemini */

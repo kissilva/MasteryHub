@@ -119,6 +119,7 @@ STRICT ZERO-GAP RUBRIC:
           ],
           assessmentPrompt:
             istqbCtflV4Roadmap[0].assessmentPrompt,
+          actionableLab: istqbCtflV4Roadmap[0].actionableLab,
           rubricCriteria: istqbCtflV4Roadmap[0].rubricCriteria,
         },
         toIstqbLearningModule(istqbCtflV4Roadmap[1]),
@@ -166,6 +167,7 @@ Detecta defectos donde el desarrollador escribió \`==\` en lugar de \`>=\` o de
           ],
           assessmentPrompt:
             istqbCtflV4Roadmap[3].assessmentPrompt,
+          actionableLab: istqbCtflV4Roadmap[3].actionableLab,
           rubricCriteria: istqbCtflV4Roadmap[3].rubricCriteria,
         },
         {
@@ -191,6 +193,7 @@ Detecta defectos donde el desarrollador escribió \`==\` en lugar de \`>=\` o de
             `### Error común\n${istqbCtflV4Roadmap[4].commonMistake}`,
           ].join("\n\n"),
           examples: [],
+          actionableLab: istqbCtflV4Roadmap[4].actionableLab,
           assessmentPrompt: istqbCtflV4Roadmap[4].assessmentPrompt,
           rubricCriteria: istqbCtflV4Roadmap[4].rubricCriteria,
         },

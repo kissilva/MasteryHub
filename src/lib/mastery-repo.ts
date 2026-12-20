@@ -4,7 +4,14 @@ import { CORNELL_SEED_NOTES } from "@/content/cornell-seed";
 import { EXTERNAL_COURSES_CATALOG } from "@/content/career-plan";
 import { HABITO_SOSTENIBLE_GUIDE } from "@/content/reading-guides";
 import { LEARNING_TRACKS } from "@/tracks";
-import type { CornellNote, ItemStatus, PlaybookEntry } from "@/types/learning";
+import {
+  LEITNER_INTERVALS_DAYS,
+  type CornellNote,
+  type ItemStatus,
+  type PlaybookEntry,
+  type SrsCard,
+} from "@/types/learning";
+import { createClientId } from "./utils";
 import { getMasterySupabase } from "./supabase";
 import type {
   BookItem,
@@ -84,6 +91,10 @@ export function createDefaultLearningState(): LearningStateData {
     expressSprintChecked: {},
     courseStatus,
     masteredTrackModules,
+    englishImmersionTasks: {},
+    trackImmersionTasks: {},
+    interviewChecklist: {},
+    tenMinuteSessions: [],
     trackGapLog: [],
     trackSrsCards: [],
     languageHabits: {},
@@ -134,6 +145,21 @@ export function mergeLearningState(
       defaults.masteredTrackModules,
       saved.masteredTrackModules
     ),
+    englishImmersionTasks: mergeRecord(
+      defaults.englishImmersionTasks ?? {},
+      saved.englishImmersionTasks
+    ),
+    trackImmersionTasks: mergeRecord(
+      defaults.trackImmersionTasks ?? {},
+      saved.trackImmersionTasks
+    ),
+    interviewChecklist: mergeRecord(
+      defaults.interviewChecklist ?? {},
+      saved.interviewChecklist
+    ),
+    tenMinuteSessions: Array.isArray(saved.tenMinuteSessions)
+      ? saved.tenMinuteSessions
+      : defaults.tenMinuteSessions,
     trackGapLog: Array.isArray(saved.trackGapLog)
       ? saved.trackGapLog
       : defaults.trackGapLog,
@@ -709,6 +735,77 @@ export async function saveLearningStateToSupabase(
     { onConflict: "user_id" }
   );
   if (error) throw error;
+}
+
+export interface MapSrsCardInput {
+  trackId: string;
+  mapId: string;
+  mapTitle?: string;
+  front: string;
+  back: string;
+}
+
+function normalizeSrsKey(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+export function hasMatchingMapSrsCard(
+  existingCards: readonly SrsCard[] | undefined,
+  payload: Pick<MapSrsCardInput, "trackId" | "mapId" | "front">
+): boolean {
+  if (!Array.isArray(existingCards) || existingCards.length === 0) return false;
+  const normalizedFront = normalizeSrsKey(payload.front);
+  return existingCards.some(
+    (card) =>
+      (card.trackId === payload.trackId && card.moduleId === payload.mapId) ||
+      normalizeSrsKey(card.front) === normalizedFront
+  );
+}
+
+export function enqueueMapSrsCard(
+  existingCards: readonly SrsCard[] | undefined,
+  payload: MapSrsCardInput,
+  now = new Date()
+): { cards: SrsCard[]; added: boolean; card: SrsCard } {
+  const current = Array.isArray(existingCards) ? [...existingCards] : [];
+  const normalizedFront = normalizeSrsKey(payload.front);
+  const duplicate = current.find(
+    (card) =>
+      (card.trackId === payload.trackId && card.moduleId === payload.mapId) ||
+      normalizeSrsKey(card.front) === normalizedFront
+  );
+
+  if (duplicate) {
+    return { cards: current, added: false, card: duplicate };
+  }
+
+  const createdAt = now.toISOString();
+  const nextReviewDate = new Date(now);
+  nextReviewDate.setUTCDate(
+    nextReviewDate.getUTCDate() + LEITNER_INTERVALS_DAYS[0]
+  );
+
+  const card: SrsCard = {
+    id: createClientId("srs"),
+    trackId: payload.trackId,
+    moduleId: payload.mapId,
+    moduleTitle: payload.mapTitle?.trim() || payload.mapId,
+    concept: payload.mapTitle?.trim() || payload.mapId,
+    front: payload.front.trim(),
+    back: payload.back.trim(),
+    box: 1,
+    nextReviewAt: nextReviewDate.toISOString().slice(0, 10),
+    lastReviewedAt: null,
+    createdAt,
+    reviewCount: 0,
+    lapses: 0,
+  };
+
+  return {
+    cards: [...current, card],
+    added: true,
+    card,
+  };
 }
 
 export function canActivateAnotherBook(

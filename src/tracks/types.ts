@@ -1,4 +1,5 @@
 export type {
+  ActionableLab,
   DiagnosticQuestion,
   LearningTrack,
   Module,

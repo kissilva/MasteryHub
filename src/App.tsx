@@ -575,6 +575,22 @@ export default function App() {
                 },
               }));
             }}
+            onCompleteTenMinuteSession={(entry) => {
+              handleUpdateLearning((prev) => ({
+                ...prev,
+                tenMinuteSessions: [
+                  {
+                    id: createClientId("tenmin"),
+                    date: getTodayIsoDate(),
+                    kind: entry.kind,
+                    title: entry.title,
+                    minutes: 10,
+                  },
+                  ...(prev.tenMinuteSessions ?? []),
+                ],
+              }));
+              notify("Sesión Modo 10 min registrada · Racha activa.");
+            }}
             onNavigate={handleNavigate}
             onCreateCornell={handleCreateCornellFromItem}
             onOpenCornellNote={(noteId) => {

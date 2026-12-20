@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -10,6 +10,8 @@ import {
   NotebookPen,
   Plus,
   Search,
+  Volume2,
+  Zap,
 } from "lucide-react";
 import {
   AUTOMATION_PROGRAM,
@@ -18,6 +20,17 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  calculateActiveStreakDays,
+  pickTenMinuteAction,
+} from "@/lib/ten-minute-mode";
 import type {
   AppSpace,
   BookItem,
@@ -27,6 +40,7 @@ import type {
   ReadSection,
   ReadingRouteItem,
   ReadingSession,
+  TenMinuteActionKind,
 } from "@/lib/types";
 import {
   getTodayIsoDate,
@@ -47,6 +61,10 @@ interface TodayHomeProps {
   onOpenBookInRead: (bookId: string) => void;
   onToggleProgramSession: (sessionId: string) => void;
   onToggleLanguageWeekly: (key: string) => void;
+  onCompleteTenMinuteSession?: (entry: {
+    kind: TenMinuteActionKind;
+    title: string;
+  }) => void;
   onNavigate: (
     space: AppSpace,
     sub?: LearnSection | ReadSection
@@ -67,6 +85,7 @@ export function TodayHome({
   onOpenBookInRead,
   onToggleProgramSession,
   onToggleLanguageWeekly,
+  onCompleteTenMinuteSession,
   onNavigate,
   onCreateCornell,
   onOpenCornellNote,
@@ -74,6 +93,37 @@ export function TodayHome({
 }: TodayHomeProps) {
   const todayIso = getTodayIsoDate();
   const weekDates = useMemo(() => getWeekDates(), []);
+  const [tenMinOpen, setTenMinOpen] = useState(false);
+  const [revealedSrsIds, setRevealedSrsIds] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [tenMinDrillOption, setTenMinDrillOption] = useState<number | null>(
+    null
+  );
+
+  const tenMinuteAction = useMemo(
+    () =>
+      pickTenMinuteAction({
+        learning,
+        books,
+        todayIso,
+      }),
+    [books, learning, todayIso]
+  );
+
+  const tenMinuteStreak = useMemo(
+    () => calculateActiveStreakDays(learning.tenMinuteSessions, todayIso),
+    [learning.tenMinuteSessions, todayIso]
+  );
+
+  const speakEnglish = (text: string) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  };
 
   const activeBooks = useMemo(
     () => books.filter((b) => b.status === "Leyendo").slice(0, 2),
@@ -190,20 +240,249 @@ export function TodayHome({
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          className="inline-flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--ink-secondary)]/50 transition cursor-pointer sm:min-w-[260px]"
-        >
-          <span className="flex items-center gap-2">
-            <Search className="h-4 w-4 shrink-0" />
-            <span>Buscar libro, curso o nota…</span>
-          </span>
-          <kbd className="hidden sm:inline-block rounded-md bg-[var(--bg-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)] border border-[var(--border-subtle)]">
-            ⌘K
-          </kbd>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="learn"
+            onClick={() => {
+              setRevealedSrsIds({});
+              setTenMinDrillOption(null);
+              setTenMinOpen(true);
+            }}
+          >
+            <Zap className="h-4 w-4" />
+            Modo 10 min
+            {tenMinuteStreak > 0 && (
+              <span className="ml-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px]">
+                {tenMinuteStreak}d
+              </span>
+            )}
+          </Button>
+
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="inline-flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--ink-secondary)]/50 transition cursor-pointer sm:min-w-[260px]"
+          >
+            <span className="flex items-center gap-2">
+              <Search className="h-4 w-4 shrink-0" />
+              <span>Buscar libro, curso o nota…</span>
+            </span>
+            <kbd className="hidden sm:inline-block rounded-md bg-[var(--bg-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)] border border-[var(--border-subtle)]">
+              ⌘K
+            </kbd>
+          </button>
+        </div>
       </header>
+
+      <Dialog open={tenMinOpen} onOpenChange={setTenMinOpen}>
+        <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Zap className="h-5 w-5 text-[var(--accent-learn-ink)]" />
+              Modo 10 min · Energía Baja
+            </DialogTitle>
+            <DialogDescription>
+              1 sola micro-acción de alto retorno elegida automáticamente para
+              mantener tu racha sin parálisis de elección ni deuda acumulada.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <Badge variant="learn">10 min</Badge>
+                {tenMinuteStreak > 0 && (
+                  <Badge variant="done">Racha: {tenMinuteStreak} días</Badge>
+                )}
+              </div>
+              <h4 className="mt-2 font-semibold text-base text-[var(--ink-primary)]">
+                {tenMinuteAction.title}
+              </h4>
+              <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                {tenMinuteAction.subtitle}
+              </p>
+            </div>
+
+            {tenMinuteAction.kind === "srs" && (
+              <div className="space-y-2.5">
+                {tenMinuteAction.cards.map((card) => {
+                  const revealed = Boolean(revealedSrsIds[card.id]);
+                  return (
+                    <div
+                      key={card.id}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="learn">Caja {card.box}</Badge>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setRevealedSrsIds((prev) => ({
+                              ...prev,
+                              [card.id]: !prev[card.id],
+                            }))
+                          }
+                          className="text-xs font-semibold text-[var(--accent-learn-ink)] hover:underline cursor-pointer"
+                        >
+                          {revealed ? "Ocultar respuesta" : "Ver respuesta"}
+                        </button>
+                      </div>
+                      <p className="text-sm font-medium text-[var(--ink-primary)]">
+                        {card.front}
+                      </p>
+                      {revealed && (
+                        <p className="rounded-lg bg-[var(--bg-muted)] p-2.5 text-xs text-[var(--ink-primary)] whitespace-pre-line">
+                          {card.back}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {tenMinuteAction.kind === "english-drill" && (
+              <div className="space-y-3">
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 text-center">
+                  <p className="text-[11px] font-semibold uppercase text-indigo-700">
+                    Fórmula ({tenMinuteAction.map.level})
+                  </p>
+                  <p className="mt-1 font-mono text-xs font-bold text-indigo-950">
+                    {tenMinuteAction.map.coreFormula}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {tenMinuteAction.map.realExamples.map((ex) => (
+                    <div
+                      key={ex.phrase}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 flex items-start justify-between gap-2"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-[var(--ink-primary)]">
+                          {ex.phrase}
+                        </p>
+                        <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
+                          {ex.focusTip}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakEnglish(ex.phrase)}
+                        className="shrink-0 inline-flex items-center gap-1 rounded-md bg-sky-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-sky-700 cursor-pointer"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                        Audio
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 space-y-2">
+                  <p className="text-xs font-bold text-amber-950">
+                    Mini-Reto: {tenMinuteAction.map.miniDrill.prompt}
+                  </p>
+                  {tenMinuteAction.map.miniDrill.options.map((opt, idx) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setTenMinDrillOption(idx)}
+                      className={`block w-full rounded-lg border px-3 py-2 text-left text-xs transition cursor-pointer ${
+                        tenMinDrillOption === idx
+                          ? idx === tenMinuteAction.map.miniDrill.correctIndex
+                            ? "border-emerald-500 bg-emerald-100 font-semibold text-emerald-950"
+                            : "border-rose-500 bg-rose-100 text-rose-950"
+                          : "border-slate-200 bg-white text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                  {tenMinDrillOption !== null && (
+                    <p className="text-xs font-medium text-slate-800 pt-1">
+                      {tenMinuteAction.map.miniDrill.explanation}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {tenMinuteAction.kind === "interview-question" && (
+              <div className="space-y-3">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 flex items-start justify-between gap-2">
+                  <p className="text-sm font-medium text-[var(--ink-primary)]">
+                    &ldquo;{tenMinuteAction.question.question}&rdquo;
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      speakEnglish(tenMinuteAction.question.question)
+                    }
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-sky-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-sky-700 cursor-pointer"
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                    Audio
+                  </button>
+                </div>
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
+                  <p className="text-xs font-semibold uppercase text-emerald-900 mb-1.5">
+                    3 Puntos Clave (responde en voz alta en 90s)
+                  </p>
+                  <ul className="space-y-1.5 text-xs text-emerald-950">
+                    {tenMinuteAction.question.keyBullets.map((b) => (
+                      <li key={b}>• {b}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            {tenMinuteAction.kind === "reading" && (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2">
+                <p className="text-sm text-[var(--ink-primary)]">
+                  {tenMinuteAction.book
+                    ? `Lee 10 minutos de «${tenMinuteAction.book.title}» (${tenMinuteAction.book.format}).`
+                    : "Abre cualquier lectura pendiente de Entre páginas y lee 10 minutos sin presión."}
+                </p>
+                {tenMinuteAction.book && (
+                  <Button
+                    variant="read"
+                    size="sm"
+                    onClick={() => {
+                      if (tenMinuteAction.book) {
+                        void onLogQuick15(tenMinuteAction.book);
+                      }
+                      setTenMinOpen(false);
+                    }}
+                  >
+                    <Clock className="h-4 w-4" />
+                    Registrar +15 min en lectura
+                  </Button>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap justify-end gap-2 pt-2 border-t border-[var(--border-subtle)]">
+              <Button variant="outline" onClick={() => setTenMinOpen(false)}>
+                Cerrar
+              </Button>
+              <Button
+                variant="learn"
+                onClick={() => {
+                  onCompleteTenMinuteSession?.({
+                    kind: tenMinuteAction.kind,
+                    title: tenMinuteAction.title,
+                  });
+                  setTenMinOpen(false);
+                }}
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                Completar sesión (10 min)
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Section 1: Active Reading (Max 2 slots, 1-tap +15 min, zero guilt) */}
       <section aria-labelledby="today-reading-heading" className="space-y-3">

@@ -1,4 +1,4 @@
-import type { Module, RubricCriterion } from "@/types/learning";
+import type { ActionableLab, Module, RubricCriterion } from "@/types/learning";
 
 export const ISTQB_CTFL_V4_PASSING_SCORE = 80;
 
@@ -11,6 +11,7 @@ export interface AuditedRoadmapModule {
   mentalModel: string;
   realWorldExample: string;
   commonMistake: string;
+  actionableLab: ActionableLab;
   assessmentPrompt: string;
   rubricCriteria: [RubricCriterion, RubricCriterion, RubricCriterion];
 }
@@ -29,6 +30,16 @@ export const istqbCtflV4Roadmap: AuditedRoadmapModule[] = [
     mentalModel: "Error humano -> defecto -> fallo observable.",
     realWorldExample: "Un cálculo UTC mal definido causa transacciones duplicadas al cruzar medianoche.",
     commonMistake: "Prometer 100% libre de bugs o confundir testing con depuración.",
+    actionableLab: {
+      title: "Clasificación Error-Defecto-Fallo en 3 bugs móviles reales",
+      durationMinutes: 20,
+      stack: ["Appium", "Jira / Bug Triage", "ISTQB CTFL"],
+      steps: [
+        "Toma 3 incidentes recientes de tu app móvil y separa Error humano, Defecto en artefacto y Fallo observable.",
+        "Asocia cada caso con al menos 2 de los 7 principios ISTQB para justificar priorización de riesgo.",
+      ],
+      deliverable: "Tabla de triage con cadena causal + nota de comunicación al PO.",
+    },
     assessmentPrompt: "Un PO pide garantizar 0 bugs ejecutando todas las combinaciones. Responde en máximo 200 palabras usando 3 principios ISTQB y explica error, defecto y fallo.",
     rubricCriteria: [
       { id: "m1-c1", label: "Cadena Error-Defecto-Fallo", weightPercent: 35, passingStandard: "Distingue los conceptos con un ejemplo concreto.", source: "ISTQB CTFL 1.2.3" },
@@ -45,6 +56,16 @@ export const istqbCtflV4Roadmap: AuditedRoadmapModule[] = [
     mentalModel: "Pirámide de riesgo y feedback rápido.",
     realWorldExample: "Revisar criterios de aceptación antes de escribir el checkout evita retrabajo E2E.",
     commonMistake: "Confundir re-testing de confirmación con regresión.",
+    actionableLab: {
+      title: "Shift-Left + Smoke Regression en Playwright/TypeScript",
+      durationMinutes: 25,
+      stack: ["Playwright", "TypeScript", "CI/CD"],
+      steps: [
+        "Audita 1 historia de usuario antes de desarrollo y redacta 3 criterios de aceptación testeables.",
+        "Separa 1 test de confirmación puntual y 3 tests de regresión críticos etiquetados @smoke.",
+      ],
+      deliverable: "Checklist Shift-Left + spec etiquetado con confirmación vs. regresión.",
+    },
     assessmentPrompt: "Corrigieron un bug de intereses en pagos. Diseña una estrategia con nivel inicial, confirmación vs. regresión y una acción Shift-Left.",
     rubricCriteria: [
       { id: "m2-c1", label: "Niveles de prueba", weightPercent: 35, passingStandard: "Prioriza niveles rápidos y aislados antes de E2E.", source: "ISTQB CTFL 2.2.1" },
@@ -61,6 +82,16 @@ export const istqbCtflV4Roadmap: AuditedRoadmapModule[] = [
     mentalModel: "Inspección de planos antes de construir.",
     realWorldExample: "SonarQube detecta secretos y una revisión técnica descubre estados de error ausentes.",
     commonMistake: "Usar revisión formal para evaluar el desempeño personal del autor.",
+    actionableLab: {
+      title: "Análisis estático (ESLint/TS/MobSF) + revisión técnica de PR",
+      durationMinutes: 20,
+      stack: ["TypeScript", "ESLint", "MobSF"],
+      steps: [
+        "Ejecuta tsc --noEmit + lint y detecta al menos 2 defectos estáticos sin correr la app.",
+        "Redacta una guía de revisión formal de 4 roles (moderador, autor, revisores, escriba) para un RFC.",
+      ],
+      deliverable: "Checklist de revisión técnica + reporte de hallazgos estáticos.",
+    },
     assessmentPrompt: "Diseña un plan con una herramienta estática y una revisión formal, roles clave y dos defectos propios del enfoque.",
     rubricCriteria: [
       { id: "m3-c1", label: "Análisis vs. revisión", weightPercent: 30, passingStandard: "Asigna herramientas al código y revisión humana a artefactos.", source: "ISTQB CTFL 3.1.2" },
@@ -77,6 +108,16 @@ export const istqbCtflV4Roadmap: AuditedRoadmapModule[] = [
     mentalModel: "Comprimir el espacio de pruebas y probar los límites.",
     realWorldExample: "Para $10.000–$5.000.000, BVA prueba 9.999, 10.000, 5.000.000 y 5.000.001.",
     commonMistake: "Crear casos redundantes dentro de una misma partición.",
+    actionableLab: {
+      title: "Tests parametrizados EP + 2/3-value BVA en TypeScript",
+      durationMinutes: 25,
+      stack: ["TypeScript", "Vitest", "Playwright"],
+      steps: [
+        "Modela el rango de compra [$10.000, $200.000] con particiones válidas/inválidas y límites BVA.",
+        "Implementa un test.each en Vitest cubriendo todos los límites adyacentes y la tabla de decisión reducida.",
+      ],
+      deliverable: "Archivo de tests parametrizados con 100% cobertura de fronteras BVA.",
+    },
     assessmentPrompt: "Compra $50.000–$200.000 con Prime o >$200.000 obtiene envío gratis. Menos de $10.000 se rechaza. Da particiones, BVA de 2 valores y tabla reducida.",
     rubricCriteria: [
       { id: "m4-c1", label: "Particiones", weightPercent: 35, passingStandard: "Define particiones completas, válidas e inválidas.", source: "ISTQB CTFL 4.2.1" },
@@ -93,6 +134,16 @@ export const istqbCtflV4Roadmap: AuditedRoadmapModule[] = [
     mentalModel: "Mapa vs. terreno: caminos medidos frente a riesgos explorados.",
     realWorldExample: "Un if sin else puede lograr 100% sentencias y solo 50% ramas.",
     commonMistake: "Tratar exploración como clics aleatorios sin charter.",
+    actionableLab: {
+      title: "Cobertura de ramas + Test Charter móvil de 25 min",
+      durationMinutes: 25,
+      stack: ["TypeScript", "Appium / Dispositivo Real", "Exploratory QA"],
+      steps: [
+        "Revisa una función con if sin else y escribe el caso faltante para subir Branch Coverage al 100%.",
+        "Ejecuta un Test Charter acotado sobre cortes de red y revocación de permisos en dispositivo real.",
+      ],
+      deliverable: "Test unitario de rama implícita + notas del Test Charter con hallazgos.",
+    },
     assessmentPrompt: "Explica sentencias vs. ramas y diseña un Test Charter de 45 minutos para red y permisos en app móvil.",
     rubricCriteria: [
       { id: "m5-c1", label: "Cobertura", weightPercent: 40, passingStandard: "Explica la subsunción y las ramas implícitas.", source: "ISTQB CTFL 4.3" },
@@ -137,6 +188,7 @@ export function toIstqbLearningModule(roadmapModule: AuditedRoadmapModule): Modu
     examples: [
       { label: "Ejemplo aplicado", output: roadmapModule.realWorldExample },
     ],
+    actionableLab: roadmapModule.actionableLab,
     assessmentPrompt: roadmapModule.assessmentPrompt,
     rubricCriteria: roadmapModule.rubricCriteria,
   };

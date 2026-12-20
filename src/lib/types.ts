@@ -119,6 +119,20 @@ export interface ReadingSeedPayload {
   routes: RawSeedRoute[];
 }
 
+export type TenMinuteActionKind =
+  | "srs"
+  | "english-drill"
+  | "interview-question"
+  | "reading";
+
+export interface TenMinuteSession {
+  id: string;
+  date: string; // YYYY-MM-DD
+  kind: TenMinuteActionKind;
+  title: string;
+  minutes: 10;
+}
+
 export interface LearningStateData {
   programCompletedSessions: string[];
   programCheckedItems: Record<string, boolean>;
@@ -127,6 +141,10 @@ export interface LearningStateData {
   expressSprintChecked: Record<string, boolean>;
   courseStatus: Record<string, ItemStatus>;
   masteredTrackModules: Record<string, string[]>;
+  englishImmersionTasks?: Record<string, boolean>;
+  trackImmersionTasks?: Record<string, boolean>;
+  interviewChecklist?: Record<string, boolean>;
+  tenMinuteSessions?: TenMinuteSession[];
   trackGapLog?: GapLogEntry[];
   trackSrsCards?: SrsCard[];
   languageHabits: Record<string, boolean>;
