@@ -1028,9 +1028,58 @@ export function LearnSpace({
                           {mod.objectives.length > 0 && (
                             <ul className="mt-2.5 pl-11 space-y-1 text-xs text-[var(--ink-secondary)] list-disc">
                               {mod.objectives.slice(0, 3).map((obj) => (
-                                <li key={obj}>{truncateWords(obj, 12)}</li>
+                                <li key={obj}>{truncateWords(obj, 16)}</li>
                               ))}
                             </ul>
+                          )}
+                          {(mod.theoryMarkdown.trim().length > 0 ||
+                            mod.examples.length > 0) && (
+                            <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 group">
+                              <summary className="flex min-h-[36px] items-center justify-between text-xs font-semibold text-[var(--accent-learn-ink)] cursor-pointer list-none">
+                                <span>
+                                  Explicación del tema y ejemplos
+                                </span>
+                                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                              </summary>
+                              <div className="mt-3 space-y-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                                {mod.theoryMarkdown.trim().length > 0 && (
+                                  <PlaybookMarkdown
+                                    content={mod.theoryMarkdown}
+                                  />
+                                )}
+                                {mod.examples.length > 0 && (
+                                  <div className="space-y-2 pt-1">
+                                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                                      Ejemplos aplicados
+                                    </p>
+                                    {mod.examples.map((ex) => (
+                                      <div
+                                        key={`${ex.label}-${ex.output}`}
+                                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1"
+                                      >
+                                        <p className="font-semibold text-[var(--ink-primary)]">
+                                          {ex.label}
+                                        </p>
+                                        {ex.input && (
+                                          <p className="text-[var(--ink-secondary)]">
+                                            <strong>Escenario:</strong>{" "}
+                                            {ex.input}
+                                          </p>
+                                        )}
+                                        <p className="text-[var(--ink-primary)]">
+                                          {ex.output}
+                                        </p>
+                                        {ex.note && (
+                                          <p className="text-[var(--ink-secondary)] italic">
+                                            Nota: {ex.note}
+                                          </p>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </details>
                           )}
                           {mod.actionableLab && (
                             <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2">
@@ -1158,19 +1207,26 @@ export function LearnSpace({
                           </div>
                         )}
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
-                          <div className="flex flex-wrap gap-2">
-                            {mod.officialResources.slice(0, 2).map((res) => (
-                              <a
-                                key={res.url}
-                                href={res.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex min-h-[44px] items-center gap-1 text-xs font-medium text-[var(--accent-learn-ink)] hover:underline"
-                              >
-                                {res.title}
-                                <ExternalLink className="h-3.5 w-3.5" />
-                              </a>
-                            ))}
+                          <div className="space-y-1">
+                            {mod.officialResources.length > 0 && (
+                              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                                Recursos adjuntos ({mod.officialResources.length})
+                              </p>
+                            )}
+                            <div className="flex flex-wrap gap-x-3 gap-y-1">
+                              {mod.officialResources.map((res) => (
+                                <a
+                                  key={res.url}
+                                  href={res.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[var(--accent-learn-ink)] hover:underline"
+                                >
+                                  {res.title}
+                                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                                </a>
+                              ))}
+                            </div>
                           </div>
                           <Button
                             size="sm"

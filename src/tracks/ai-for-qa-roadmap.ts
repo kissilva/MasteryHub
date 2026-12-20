@@ -1,5 +1,10 @@
 // src/tracks/ai-for-qa-roadmap.ts
-import type { ActionableLab, LearningTrack, Module } from "./types";
+import type {
+  ActionableLab,
+  LearningTrack,
+  Module,
+  OfficialResource,
+} from "./types";
 import { AI_FOR_QA_PASSING_SCORE } from "@/lib/track-evaluation";
 
 export { AI_FOR_QA_PASSING_SCORE } from "@/lib/track-evaluation";
@@ -17,6 +22,7 @@ export interface AuditedRoadmapModule {
   title: string;
   objectives: string[];
   source: string;
+  officialResources?: OfficialResource[];
   coreConcept: string;
   mentalModel: string;
   realWorldExample: string;
@@ -36,6 +42,16 @@ export const aiForQaRoadmap: AuditedRoadmapModule[] = [
       'Detectar data drift y concept drift antes de que degraden la calidad en producción.',
     ],
     source: 'ISTQB CT-AI Syllabus — Chapters 1, 5 & 7 (Quality Characteristics, ML Metrics & Testing AI)',
+    officialResources: [
+      {
+        title: 'ISTQB CT-AI Official Certification & Syllabus',
+        url: 'https://istqb.org/certifications/artificial-intelligence-tester/',
+      },
+      {
+        title: 'Google ML Crash Course — Classification Metrics',
+        url: 'https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall',
+      },
+    ],
     coreConcept:
       'Un sistema de IA no produce una única salida correcta por entrada; produce una distribución de probabilidad. Probarlo exige evaluar tasas de éxito sobre conjuntos representativos, tolerancias semánticas y estabilidad frente a perturbaciones.',
     mentalModel:
@@ -93,6 +109,16 @@ export const aiForQaRoadmap: AuditedRoadmapModule[] = [
       'Diseñar evaluadores LLM-as-a-Judge calibrados contra juicio humano para evitar sesgos.',
     ],
     source: 'RAGAS / DeepEval Evaluation Frameworks & Modern LLM-as-a-Judge Best Practices',
+    officialResources: [
+      {
+        title: 'RAGAS — RAG Evaluation Metrics Docs',
+        url: 'https://docs.ragas.io/',
+      },
+      {
+        title: 'DeepEval — LLM Evaluation Framework',
+        url: 'https://docs.confident-ai.com/',
+      },
+    ],
     coreConcept:
       'Los Evals son la suite de regresión de un sistema generativo. En RAG, la calidad se divide en dos capas independientes: recuperación (¿trajimos los fragmentos correctos?) y generación (¿la respuesta es fiel al contexto sin alucinar?).',
     mentalModel:
@@ -150,6 +176,16 @@ export const aiForQaRoadmap: AuditedRoadmapModule[] = [
       'Evaluar y restringir Excessive Agency en agentes conectados a herramientas o MCP (LLM06).',
     ],
     source: 'OWASP Top 10 for Large Language Model Applications (2025) & ISTQB CT-AI Section 7.4',
+    officialResources: [
+      {
+        title: 'OWASP Top 10 for LLM Applications',
+        url: 'https://genai.owasp.org/llm-top-10/',
+      },
+      {
+        title: 'OWASP MASVS — Mobile Application Security',
+        url: 'https://mas.owasp.org/MASVS/',
+      },
+    ],
     coreConcept:
       'En aplicaciones con LLMs, las instrucciones y los datos comparten el mismo canal de texto. Sin fronteras estrictas de confianza y privilegios mínimos, un atacante puede secuestrar el flujo de control del modelo o abusar de sus herramientas.',
     mentalModel:
@@ -207,6 +243,16 @@ export const aiForQaRoadmap: AuditedRoadmapModule[] = [
       'Establecer gates de revisión humana (HITL) para evitar falsos positivos y deuda técnica automatizada.',
     ],
     source: 'ISTQB CT-AI Syllabus — Chapter 11 (Using AI for Testing)',
+    officialResources: [
+      {
+        title: 'Playwright Best Practices',
+        url: 'https://playwright.dev/docs/best-practices',
+      },
+      {
+        title: 'WebdriverIO & Appium Documentation',
+        url: 'https://webdriver.io/docs/gettingstarted',
+      },
+    ],
     coreConcept:
       'La IA acelera el diseño de casos, la generación de datos sintéticos y el mantenimiento de suites, pero introducir autonomía sin control en la ejecución puede enmascarar defectos funcionales reales bajo una falsa sensación de verde.',
     mentalModel:
@@ -264,6 +310,16 @@ export const aiForQaRoadmap: AuditedRoadmapModule[] = [
       'Diseñar trazabilidad y observabilidad en producción para auditar decisiones multi-agente.',
     ],
     source: 'Modern Agentic Evals Practices, MCP Tool Contract Testing & OWASP LLM06/LLM10',
+    officialResources: [
+      {
+        title: 'Model Context Protocol (MCP) Docs',
+        url: 'https://modelcontextprotocol.io/',
+      },
+      {
+        title: 'Anthropic — Building Effective Agents',
+        url: 'https://www.anthropic.com/engineering/building-effective-agents',
+      },
+    ],
     coreConcept:
       'En sistemas agénticos, la calidad ya no depende solo de la respuesta final, sino de la trayectoria completa: qué herramientas eligió el agente, con qué parámetros, cuántos pasos tomó y cómo se recuperó ante fallos externos.',
     mentalModel:
@@ -336,7 +392,7 @@ export const aiForQaTrack: LearningTrack = {
         subtitle: roadmapModule.coreConcept,
         cognitiveLevel: "Senior",
         objectives: roadmapModule.objectives,
-        officialResources: [],
+        officialResources: roadmapModule.officialResources ?? [],
         theoryMarkdown: [
           `### Concepto central\n\n${roadmapModule.coreConcept}`,
           `### Modelo mental\n\n${roadmapModule.mentalModel}`,

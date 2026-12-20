@@ -659,7 +659,7 @@ export function TodayHome({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => onNavigate("learn", "programs")}
+            onClick={() => onNavigate("learn", "tracks")}
             className="text-[var(--accent-learn-ink)]"
           >
             Ver rutas

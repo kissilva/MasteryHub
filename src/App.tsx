@@ -63,7 +63,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [syncMode, setSyncMode] = useState<SyncMode>("local");
   const [activeSpace, setActiveSpace] = useState<AppSpace>("today");
-  const [learnSection, setLearnSection] = useState<LearnSection>("programs");
+  const [learnSection, setLearnSection] = useState<LearnSection>("tracks");
   const [readSection, setReadSection] = useState<ReadSection>("today");
   const [theme, setTheme] = useState<ReadingTheme>(() => readInitialTheme());
 

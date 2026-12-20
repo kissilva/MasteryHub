@@ -428,9 +428,9 @@ describe("Estándar Editorial de Estudio Minimalista · Ergonomía Desktop + iPh
     expect(screen.getByText("El cerebro del niño")).toBeInTheDocument();
     expect(screen.getByText("Duérmete, niño")).toBeInTheDocument();
 
-    // Switch to Aprender
+    // Switch to Aprender (defaults to Rutas de Dominio)
     fireEvent.click(within(mobileNav).getByText("Aprender"));
-    expect(screen.getByText("Programas y Carrera")).toBeInTheDocument();
+    expect(screen.getByText("Rutas de Dominio")).toBeInTheDocument();
 
     // Switch to Notas Cornell and verify 300-char Summary limit + mobile tabs
     fireEvent.click(within(mobileNav).getByText("Notas"));
