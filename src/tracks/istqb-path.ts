@@ -90,33 +90,10 @@ STRICT ZERO-GAP RUBRIC:
               url: "https://glossary.istqb.org/",
             },
           ],
-          theoryMarkdown: `### Cadena Causal en CTFL v4.0
-
-1. **Error (Mistake)**: Acción humana que produce un resultado incorrecto (ej. presión de tiempo, requisito ambiguo, falta de experiencia).
-2. **Defect (Fault / Bug)**: Imperfección en un producto de trabajo (requisito, diseño, código) que puede causar un fallo al ejecutarse.
-3. **Failure**: Evento en el que un componente o sistema no realiza una función requerida dentro de límites especificados (ocurre en ejecución, aunque también pueden existir fallos por condiciones ambientales como radiación o firmware).
-4. **Root Cause**: Razón fundamental por la que ocurrió el problema; eliminarla previene recurrencia.
-
-### Testing vs. Debugging (CTFL v4.0)
-- **Testing**: Identifica fallos (testing dinámico) o defectos directamente en artefactos (testing estático).
-- **Debugging**: Proceso de desarrollo para encontrar, analizar y eliminar la causa de un fallo (reproducción → diagnóstico → corrección). Luego QA realiza **Confirmation Testing** (re-test) y **Regression Testing**.
-
-### Los 7 Principios Clave
-1. Testing muestra la presencia de defectos, no su ausencia.
-2. Testing exhaustivo es imposible (se usa análisis de riesgo y técnicas de diseño).
-3. Testing temprano ahorra tiempo y dinero (*shift-left*).
-4. Los defectos se agrupan (*defect clustering* / Pareto).
-5. Las pruebas se desgastan (*tests wear out* — antes "paradoja del pesticida").
-6. Testing depende del contexto.
-7. Falacia de la ausencia de defectos (*absence-of-defects fallacy*).`,
-          examples: [
-            {
-              label: "Escenario K2 — Tests Wear Out",
-              input: "Una suite de regresión automatizada pasa 100% verde durante 6 sprints, pero aparecen bugs en producción.",
-              output:
-                "Aplica el principio #5 ('Tests wear out' en CTFL v4.0): repetir exactamente los mismos casos deja de encontrar nuevos defectos. Se requiere revisar/actualizar casos, variar datos y combinar con pruebas exploratorias.",
-            },
-          ],
+          theoryMarkdown:
+            istqbCtflV4Roadmap[0].detailedTheoryMarkdown ??
+            istqbCtflV4Roadmap[0].coreConcept,
+          examples: istqbCtflV4Roadmap[0].examples ?? [],
           assessmentPrompt:
             istqbCtflV4Roadmap[0].assessmentPrompt,
           actionableLab: istqbCtflV4Roadmap[0].actionableLab,
@@ -140,31 +117,10 @@ STRICT ZERO-GAP RUBRIC:
               url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
             },
           ],
-          theoryMarkdown: `### Equivalence Partitioning (EP) y BVA en CTFL v4.0
-
-En **CTFL v4.0**, el syllabus distingue explícitamente dos versiones de **Boundary Value Analysis (BVA)** para valores ordenados (enteros, fechas, rangos):
-
-- **2-value BVA**: Para cada valor límite, se prueba **el límite** y **su vecino inmediato en la partición adyacente** (2 valores por frontera).
-  - Rango válido \`[10, 50]\` (enteros):
-    - Frontera inferior (10): \`9, 10\`
-    - Frontera superior (50): \`50, 51\`
-    - Total mínimo: **4 valores** (\`9, 10, 50, 51\`).
-- **3-value BVA**: Para cada valor límite, se prueba **el límite** y **ambos vecinos** (anterior y posterior), es decir 3 valores por frontera.
-  - Rango válido \`[10, 50]\`:
-    - Frontera inferior (10): \`9, 10, 11\`
-    - Frontera superior (50): \`49, 50, 51\`
-    - Total mínimo: **6 valores** (\`9, 10, 11, 49, 50, 51\`).
-
-### ¿Por qué importa 3-value BVA?
-Detecta defectos donde el desarrollador escribió \`==\` en lugar de \`>=\` o desplazó el operador un paso (\`x > 10\` pasa \`11\` pero falla \`10\`; \`x == 10\` pasa \`10\` pero falla \`11\`).`,
-          examples: [
-            {
-              label: "Cálculo rápido K3",
-              input: "Descuento por cantidad de ítems: 1–5 (0%), 6–10 (10%), 11–20 (20%). Máximo permitido: 20.",
-              output:
-                "Particiones válidas: [1..5], [6..10], [11..20]. Inválidas: <=0 y >=21. En 2-value BVA: 0, 1, 5, 6, 10, 11, 20, 21 (8 valores).",
-            },
-          ],
+          theoryMarkdown:
+            istqbCtflV4Roadmap[3].detailedTheoryMarkdown ??
+            istqbCtflV4Roadmap[3].coreConcept,
+          examples: istqbCtflV4Roadmap[3].examples ?? [],
           assessmentPrompt:
             istqbCtflV4Roadmap[3].assessmentPrompt,
           actionableLab: istqbCtflV4Roadmap[3].actionableLab,
@@ -186,13 +142,10 @@ Detecta defectos donde el desarrollador escribió \`==\` en lugar de \`>=\` o de
               url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
             },
           ],
-          theoryMarkdown: [
-            `### Concepto\n${istqbCtflV4Roadmap[4].coreConcept}`,
-            `### Modelo mental\n${istqbCtflV4Roadmap[4].mentalModel}`,
-            `### Ejemplo aplicado\n${istqbCtflV4Roadmap[4].realWorldExample}`,
-            `### Error común\n${istqbCtflV4Roadmap[4].commonMistake}`,
-          ].join("\n\n"),
-          examples: [],
+          theoryMarkdown:
+            istqbCtflV4Roadmap[4].detailedTheoryMarkdown ??
+            istqbCtflV4Roadmap[4].coreConcept,
+          examples: istqbCtflV4Roadmap[4].examples ?? [],
           actionableLab: istqbCtflV4Roadmap[4].actionableLab,
           assessmentPrompt: istqbCtflV4Roadmap[4].assessmentPrompt,
           rubricCriteria: istqbCtflV4Roadmap[4].rubricCriteria,
