@@ -5,8 +5,8 @@ interface PlaybookMarkdownProps {
 }
 
 function renderInline(text: string): React.ReactNode[] {
-  // Tokenize inline **bold** and `code` safely without HTML injection
-  const regex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  // Tokenize inline **bold**, *italic*, and `code` safely without HTML injection
+  const regex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
   const parts = text.split(regex);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
@@ -23,14 +23,44 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="font-mono-code rounded-md bg-[var(--bg-muted)] border border-[var(--border-subtle)] px-1.5 py-0.5 text-[0.85em] text-[var(--accent-learn-ink)]"
+          className="font-mono-code break-words rounded-md bg-[var(--bg-muted)] border border-[var(--border-subtle)] px-1.5 py-0.5 text-[0.85em] text-[var(--accent-learn-ink)]"
         >
           {part.slice(1, -1)}
         </code>
       );
     }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={idx} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
     return <React.Fragment key={idx}>{part}</React.Fragment>;
   });
+}
+
+function isTableRow(line: string): boolean {
+  const t = line.trim();
+  return t.startsWith("|") && t.endsWith("|") && t.includes("|");
+}
+
+function isTableSeparator(line: string): boolean {
+  const t = line.trim();
+  if (!isTableRow(t)) return false;
+  const cells = t
+    .slice(1, -1)
+    .split("|")
+    .map((c) => c.trim());
+  return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c));
+}
+
+function parseTableCells(line: string): string[] {
+  return line
+    .trim()
+    .slice(1, -1)
+    .split("|")
+    .map((c) => c.trim());
 }
 
 export function PlaybookMarkdown({ content }: PlaybookMarkdownProps) {
@@ -68,6 +98,18 @@ export function PlaybookMarkdown({ content }: PlaybookMarkdownProps) {
     }
 
     // Headings
+    if (trimmed.startsWith("#### ")) {
+      blocks.push(
+        <h5
+          key={`h5-${i}`}
+          className="text-sm font-semibold text-[var(--ink-primary)] pt-1.5"
+        >
+          {renderInline(trimmed.slice(5))}
+        </h5>
+      );
+      i += 1;
+      continue;
+    }
     if (trimmed.startsWith("### ")) {
       blocks.push(
         <h4
@@ -90,6 +132,60 @@ export function PlaybookMarkdown({ content }: PlaybookMarkdownProps) {
         </h3>
       );
       i += 1;
+      continue;
+    }
+
+    // Markdown tables (responsive horizontal scroll on iPhone/iPad)
+    if (
+      isTableRow(trimmed) &&
+      i + 1 < lines.length &&
+      isTableSeparator(lines[i + 1])
+    ) {
+      const headers = parseTableCells(trimmed);
+      i += 2; // skip header + separator
+      const rows: string[][] = [];
+      while (i < lines.length && isTableRow(lines[i])) {
+        rows.push(parseTableCells(lines[i]));
+        i += 1;
+      }
+      blocks.push(
+        <div
+          key={`table-${i}`}
+          className="w-full overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+        >
+          <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-muted)]/70">
+                {headers.map((header, hIdx) => (
+                  <th
+                    key={hIdx}
+                    className="px-3 py-2 font-semibold text-[var(--ink-primary)]"
+                  >
+                    {renderInline(header)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rIdx) => (
+                <tr
+                  key={rIdx}
+                  className="border-b border-[var(--border-subtle)] last:border-b-0"
+                >
+                  {row.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className="px-3 py-2 align-top text-[var(--ink-primary)]"
+                    >
+                      {renderInline(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
       continue;
     }
 
@@ -141,6 +237,7 @@ export function PlaybookMarkdown({ content }: PlaybookMarkdownProps) {
       lines[i].trim() &&
       !lines[i].trim().startsWith("#") &&
       !lines[i].trim().startsWith("```") &&
+      !isTableRow(lines[i]) &&
       !/^[-*•]\s+/.test(lines[i].trim()) &&
       !/^\d+\.\s+/.test(lines[i].trim())
     ) {
@@ -154,5 +251,5 @@ export function PlaybookMarkdown({ content }: PlaybookMarkdownProps) {
     );
   }
 
-  return <div className="prose-reading space-y-3">{blocks}</div>;
+  return <div className="prose-reading min-w-0 break-words space-y-3">{blocks}</div>;
 }

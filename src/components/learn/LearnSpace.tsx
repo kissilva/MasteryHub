@@ -1008,7 +1008,7 @@ export function LearnSpace({
     const trackLevelsContent = (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Índice de lecciones por nivel */}
-        <aside className="lg:col-span-4 space-y-4">
+        <aside className="lg:col-span-4 min-w-0 space-y-4">
           {selectedTrack.levels.map((level) => (
             <div key={level.id} className="space-y-2">
               <div className="flex items-center gap-2">
@@ -1052,7 +1052,7 @@ export function LearnSpace({
 
         {/* Modo Lección: lectura completa abierta */}
         {activeMod && activeModuleEntry && (
-          <article className="lg:col-span-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 sm:p-6 space-y-6">
+          <article className="lg:col-span-8 min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 sm:p-6 space-y-6">
             {/* Header de la lección */}
             <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
               <div className="space-y-1.5">
