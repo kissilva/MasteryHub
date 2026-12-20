@@ -60,6 +60,7 @@ import {
   type SendMapToSrsPayload,
 } from "@/components/learn/EnglishVisualMapCard";
 import { TrackVisualMapCard } from "@/components/learn/TrackVisualMapCard";
+import { EnglishCefrCurriculumView } from "@/components/learn/EnglishCefrCurriculumView";
 import { QaInterviewPlaybookView } from "@/components/learn/QaInterviewPlaybookView";
 import { PlaybookMarkdown } from "@/components/learn/PlaybookMarkdown";
 import { Badge } from "@/components/ui/badge";
@@ -130,6 +131,9 @@ export function LearnSpace({
     AUTOMATION_PROGRAM.modules[0].id
   );
   const [selectedTrackId, setSelectedTrackId] = useState(LEARNING_TRACKS[0].id);
+  const [selectedModuleIdByTrack, setSelectedModuleIdByTrack] = useState<
+    Record<string, string>
+  >({});
   const [showBacklogTracks, setShowBacklogTracks] = useState(false);
   const [englishMapLevel, setEnglishMapLevel] = useState<
     "all" | "B1" | "B2" | "C1"
@@ -975,280 +979,389 @@ export function LearnSpace({
       0
     );
 
+    const activeModuleId =
+      selectedModuleIdByTrack[selectedTrack.id] ?? allModules[0]?.module.id;
+    const activeModuleEntry =
+      allModules.find((entry) => entry.module.id === activeModuleId) ??
+      allModules[0];
+    const activeMod = activeModuleEntry?.module;
+    const activeFlatIndex = activeModuleEntry?.flatIndex ?? 0;
+    const prevModEntry =
+      activeFlatIndex > 0 ? allModules[activeFlatIndex - 1] : null;
+    const nextModEntry =
+      activeFlatIndex < allModules.length - 1
+        ? allModules[activeFlatIndex + 1]
+        : null;
+
+    const selectModule = (moduleId: string) => {
+      setSelectedModuleIdByTrack((prev) => ({
+        ...prev,
+        [selectedTrack.id]: moduleId,
+      }));
+    };
+
+    const activeModDone = activeMod ? masteredIds.includes(activeMod.id) : false;
+    const activeModRequiresEvaluation = activeMod
+      ? isAiForQaTrack || Boolean(activeMod.rubricCriteria)
+      : false;
+
     const trackLevelsContent = (
-      <div className="space-y-6">
-        {selectedTrack.levels.map((level) => (
-              <div key={level.id} className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <Badge variant="learn">{level.code}</Badge>
-                  <h4 className="font-semibold text-base text-[var(--ink-primary)]">
-                    {level.title}
-                  </h4>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  {level.modules.map((mod) => {
-                    const done = masteredIds.includes(mod.id);
-                    const requiresEvaluation =
-                      isAiForQaTrack || Boolean(mod.rubricCriteria);
-                    return (
-                      <div
-                        key={mod.id}
-                        className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 ${
-                          done
-                            ? "border-[var(--accent-done-border)] bg-[var(--accent-done-soft)]/60"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
-                        }`}
-                      >
-                        <div>
-                          <button
-                            type="button"
-                            disabled={requiresEvaluation}
-                            onClick={() => {
-                              if (!requiresEvaluation) {
-                                toggleMasteredTrackModule(selectedTrack.id, mod.id);
-                              }
-                            }}
-                            aria-pressed={done}
-                            className="flex w-full items-start gap-2.5 text-left min-h-[44px] disabled:cursor-default cursor-pointer"
-                          >
-                            {done ? (
-                              <CheckCircle2 className="h-5 w-5 text-[var(--accent-done-ink)] shrink-0 mt-0.5" />
-                            ) : (
-                              <Circle className="h-5 w-5 text-[var(--ink-secondary)] shrink-0 mt-0.5" />
-                            )}
-                            <span className="font-semibold text-sm text-[var(--ink-primary)] leading-snug">
-                              {mod.title}
-                            </span>
-                          </button>
-                          {mod.subtitle && (
-                            <p className="text-xs text-[var(--ink-secondary)] pl-7">
-                              {truncateWords(mod.subtitle, 20)}
-                            </p>
-                          )}
-                          {mod.objectives.length > 0 && (
-                            <ul className="mt-2.5 pl-11 space-y-1 text-xs text-[var(--ink-secondary)] list-disc">
-                              {mod.objectives.slice(0, 3).map((obj) => (
-                                <li key={obj}>{truncateWords(obj, 16)}</li>
-                              ))}
-                            </ul>
-                          )}
-                          {(mod.theoryMarkdown.trim().length > 0 ||
-                            mod.examples.length > 0) && (
-                            <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 group">
-                              <summary className="flex min-h-[36px] items-center justify-between text-xs font-semibold text-[var(--accent-learn-ink)] cursor-pointer list-none">
-                                <span>
-                                  Explicación del tema y ejemplos
-                                </span>
-                                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-                              </summary>
-                              <div className="mt-3 space-y-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
-                                {mod.theoryMarkdown.trim().length > 0 && (
-                                  <PlaybookMarkdown
-                                    content={mod.theoryMarkdown}
-                                  />
-                                )}
-                                {mod.examples.length > 0 && (
-                                  <div className="space-y-2 pt-1">
-                                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-                                      Ejemplos aplicados
-                                    </p>
-                                    {mod.examples.map((ex) => (
-                                      <div
-                                        key={`${ex.label}-${ex.output}`}
-                                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1"
-                                      >
-                                        <p className="font-semibold text-[var(--ink-primary)]">
-                                          {ex.label}
-                                        </p>
-                                        {ex.input && (
-                                          <p className="text-[var(--ink-secondary)]">
-                                            <strong>Escenario:</strong>{" "}
-                                            {ex.input}
-                                          </p>
-                                        )}
-                                        <p className="text-[var(--ink-primary)]">
-                                          {ex.output}
-                                        </p>
-                                        {ex.note && (
-                                          <p className="text-[var(--ink-secondary)] italic">
-                                            Nota: {ex.note}
-                                          </p>
-                                        )}
-                                      </div>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            </details>
-                          )}
-                          {mod.actionableLab && (
-                            <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2">
-                              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-900">
-                                  Lab práctico · {mod.actionableLab.durationMinutes} min
-                                </p>
-                                <div className="flex flex-wrap gap-1">
-                                  {mod.actionableLab.stack.slice(0, 3).map((tech) => (
-                                    <Badge key={tech} variant="default">
-                                      {tech}
-                                    </Badge>
-                                  ))}
-                                </div>
-                              </div>
-                              <p className="text-xs font-semibold text-emerald-950">
-                                {mod.actionableLab.title}
-                              </p>
-                              <ul className="space-y-1 text-xs text-emerald-950/90 list-disc pl-4">
-                                {mod.actionableLab.steps.map((step) => (
-                                  <li key={step}>{step}</li>
-                                ))}
-                              </ul>
-                              <p className="text-xs text-emerald-900">
-                                <strong>Entregable:</strong>{" "}
-                                {mod.actionableLab.deliverable}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                        {requiresEvaluation && (
-                          <div className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                            <div>
-                              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
-                                Evaluación · aprobación desde {AI_FOR_QA_PASSING_SCORE}%
-                              </p>
-                              <p className="mt-2 text-sm text-[var(--ink-primary)] leading-relaxed">
-                                {mod.assessmentPrompt}
-                              </p>
-                            </div>
-                            <details>
-                              <summary className="min-h-[40px] cursor-pointer text-xs font-semibold text-[var(--ink-secondary)]">
-                                Ver criterios y estándares de evaluación
-                              </summary>
-                              <ul className="mt-2 space-y-2 text-xs text-[var(--ink-secondary)]">
-                                {mod.rubricCriteria?.map((criterion) => (
-                                    <li key={criterion.id}>
-                                      <strong className="text-[var(--ink-primary)]">
-                                        {criterion.weightPercent}% · {criterion.label}
-                                      </strong>
-                                      <p>{criterion.passingStandard}</p>
-                                    </li>
-                                  ))}
-                              </ul>
-                            </details>
-                            <Textarea
-                              value={evaluationDrafts[mod.id] ?? ""}
-                              onChange={(event) =>
-                                setEvaluationDrafts((current) => ({
-                                  ...current,
-                                  [mod.id]: event.target.value,
-                                }))
-                              }
-                              placeholder="Desarrolla aquí tu respuesta técnica..."
-                              className="min-h-[150px]"
-                            />
-                            <Button
-                              size="sm"
-                              variant="learn"
-                              disabled={
-                                evaluatingModuleId === mod.id ||
-                                (evaluationDrafts[mod.id]?.trim().length ?? 0) < 20
-                              }
-                              onClick={() => void handleEvaluateTrackModule(mod.id)}
-                            >
-                              {evaluatingModuleId === mod.id
-                                ? "Evaluando con la rúbrica..."
-                                : "Enviar evaluación"}
-                            </Button>
-                            {evaluationErrors[mod.id] && (
-                              <p role="alert" className="text-xs text-[var(--accent-danger-ink)]">
-                                {evaluationErrors[mod.id]}
-                              </p>
-                            )}
-                            {evaluationResults[mod.id] && (
-                              <div className="rounded-lg border border-[var(--border-subtle)] p-3 space-y-2">
-                                <Badge
-                                  variant={
-                                    evaluationResults[mod.id].evaluation.passed
-                                      ? "done"
-                                      : "amber"
-                                  }
-                                >
-                                  {evaluationResults[mod.id].evaluation.score}/100 ·{" "}
-                                  {evaluationResults[mod.id].evaluation.passed
-                                    ? "Aprobado y desbloqueado"
-                                    : "No aprobado"}
-                                </Badge>
-                                {evaluationResults[mod.id].criterionAssessments.map(
-                                  (assessment) => (
-                                    <p
-                                      key={assessment.criterionId}
-                                      className="text-xs text-[var(--ink-secondary)]"
-                                    >
-                                      {assessment.score}% · {assessment.evidence}
-                                    </p>
-                                  )
-                                )}
-                                {evaluationResults[mod.id].evaluation.gaps.map((gap) => (
-                                  <p
-                                    key={gap.concept}
-                                    className="text-xs text-[var(--ink-secondary)]"
-                                  >
-                                    <strong>{gap.concept}:</strong> {gap.correction}
-                                  </p>
-                                ))}
-                                {evaluationResults[mod.id].evaluation.remediationExercise && (
-                                  <p className="text-xs text-[var(--ink-primary)]">
-                                    <strong>Ejercicio de refuerzo:</strong>{" "}
-                                    {evaluationResults[mod.id].evaluation.remediationExercise}
-                                  </p>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        )}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
-                          <div className="space-y-1">
-                            {mod.officialResources.length > 0 && (
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-                                Recursos adjuntos ({mod.officialResources.length})
-                              </p>
-                            )}
-                            <div className="flex flex-wrap gap-x-3 gap-y-1">
-                              {mod.officialResources.map((res) => (
-                                <a
-                                  key={res.url}
-                                  href={res.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[var(--accent-learn-ink)] hover:underline"
-                                >
-                                  {res.title}
-                                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                                </a>
-                              ))}
-                            </div>
-                          </div>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() =>
-                              onCreateCornell({
-                                linkType: "module",
-                                linkId: `${selectedTrack.id}:${mod.id}`,
-                                linkLabel: `${selectedTrack.title} · ${mod.title}`,
-                              })
-                            }
-                          >
-                            <NotebookPen className="h-4 w-4" />
-                            Cornell
-                          </Button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Índice de lecciones por nivel */}
+        <aside className="lg:col-span-4 space-y-4">
+          {selectedTrack.levels.map((level) => (
+            <div key={level.id} className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Badge variant="learn">{level.code}</Badge>
+                <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--ink-secondary)]">
+                  {level.title}
+                </h4>
               </div>
-            ))}
+              <div className="space-y-1.5">
+                {level.modules.map((mod) => {
+                  const done = masteredIds.includes(mod.id);
+                  const isCurrent = activeMod?.id === mod.id;
+                  return (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      onClick={() => selectModule(mod.id)}
+                      className={`w-full text-left rounded-xl border p-3 transition cursor-pointer flex items-start gap-2.5 ${
+                        isCurrent
+                          ? "border-[var(--accent-learn)] bg-[var(--accent-learn-soft)]"
+                          : done
+                            ? "border-[var(--accent-done-border)] bg-[var(--accent-done-soft)]/40 hover:bg-[var(--accent-done-soft)]/70"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-muted)]/60"
+                      }`}
+                    >
+                      {done ? (
+                        <CheckCircle2 className="h-4 w-4 text-[var(--accent-done-ink)] shrink-0 mt-0.5" />
+                      ) : (
+                        <Circle className="h-4 w-4 text-[var(--ink-secondary)] shrink-0 mt-0.5" />
+                      )}
+                      <span className="text-xs sm:text-sm font-medium text-[var(--ink-primary)] leading-snug">
+                        {mod.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </aside>
+
+        {/* Modo Lección: lectura completa abierta */}
+        {activeMod && activeModuleEntry && (
+          <article className="lg:col-span-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 sm:p-6 space-y-6">
+            {/* Header de la lección */}
+            <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant="learn">{activeModuleEntry.levelCode}</Badge>
+                  {activeMod.cognitiveLevel && (
+                    <Badge variant="default">{activeMod.cognitiveLevel}</Badge>
+                  )}
+                  <Badge variant={activeModDone ? "done" : "default"}>
+                    Lección {activeFlatIndex + 1}/{allModules.length}
+                  </Badge>
+                </div>
+                <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[var(--ink-primary)] leading-snug">
+                  {activeMod.title}
+                </h3>
+                {activeMod.subtitle && (
+                  <p className="text-sm text-[var(--ink-secondary)]">
+                    {activeMod.subtitle}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {!activeModRequiresEvaluation && (
+                  <Button
+                    size="sm"
+                    variant={activeModDone ? "secondary" : "learn"}
+                    onClick={() =>
+                      toggleMasteredTrackModule(selectedTrack.id, activeMod.id)
+                    }
+                  >
+                    {activeModDone ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4 text-[var(--accent-done-ink)]" />
+                        Dominado
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="h-4 w-4" />
+                        Marcar dominado
+                      </>
+                    )}
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    onCreateCornell({
+                      linkType: "module",
+                      linkId: `${selectedTrack.id}:${activeMod.id}`,
+                      linkLabel: `${selectedTrack.title} · ${activeMod.title}`,
+                    })
+                  }
+                >
+                  <NotebookPen className="h-4 w-4" />
+                  Nota Cornell
+                </Button>
+              </div>
+            </header>
+
+            {/* Objetivos completos */}
+            {activeMod.objectives.length > 0 && (
+              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
+                  Objetivos de esta lección
+                </p>
+                <ul className="space-y-1.5 text-sm text-[var(--ink-primary)] list-disc pl-5">
+                  {activeMod.objectives.map((obj) => (
+                    <li key={obj} className="leading-relaxed">
+                      {obj}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Explicación completa abierta */}
+            {activeMod.theoryMarkdown.trim().length > 0 && (
+              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
+                  Explicación del tema
+                </p>
+                <PlaybookMarkdown content={activeMod.theoryMarkdown} />
+              </section>
+            )}
+
+            {/* Ejemplos resueltos */}
+            {activeMod.examples.length > 0 && (
+              <section className="space-y-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                  Ejemplos aplicados ({activeMod.examples.length})
+                </p>
+                <div className="space-y-2.5">
+                  {activeMod.examples.map((ex) => (
+                    <div
+                      key={`${ex.label}-${ex.output}`}
+                      className="rounded-xl border border-sky-200 bg-sky-50/50 p-4 space-y-1.5 text-sm"
+                    >
+                      <p className="font-semibold text-sky-950">{ex.label}</p>
+                      {ex.input && (
+                        <p className="text-xs text-slate-700">
+                          <strong>Escenario:</strong> {ex.input}
+                        </p>
+                      )}
+                      <p className="text-slate-900 leading-relaxed">
+                        {ex.output}
+                      </p>
+                      {ex.note && (
+                        <p className="text-xs text-sky-900 italic">
+                          Nota: {ex.note}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Lab práctico */}
+            {activeMod.actionableLab && (
+              <section className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
+                    Lab práctico · {activeMod.actionableLab.durationMinutes} min
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeMod.actionableLab.stack.map((tech) => (
+                      <Badge key={tech} variant="default">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-sm font-bold text-emerald-950">
+                  {activeMod.actionableLab.title}
+                </p>
+                <ol className="space-y-1.5 text-sm text-emerald-950/90 list-decimal pl-5">
+                  {activeMod.actionableLab.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                <p className="text-xs text-emerald-900 pt-1">
+                  <strong>Entregable:</strong>{" "}
+                  {activeMod.actionableLab.deliverable}
+                </p>
+              </section>
+            )}
+
+            {/* Recursos adjuntos */}
+            {activeMod.officialResources.length > 0 && (
+              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                  Recursos adjuntos ({activeMod.officialResources.length})
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {activeMod.officialResources.map((res) => (
+                    <a
+                      key={res.url}
+                      href={res.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--accent-learn-border)] bg-[var(--accent-learn-soft)] px-3 text-xs font-medium text-[var(--accent-learn-ink)] hover:opacity-90"
+                    >
+                      {res.title}
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Evaluación con rúbrica o Active Recall */}
+            {activeModRequiresEvaluation ? (
+              <section className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
+                    Evaluación · aprobación desde {AI_FOR_QA_PASSING_SCORE}%
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--ink-primary)] leading-relaxed">
+                    {activeMod.assessmentPrompt}
+                  </p>
+                </div>
+                <details>
+                  <summary className="min-h-[40px] cursor-pointer text-xs font-semibold text-[var(--ink-secondary)]">
+                    Ver criterios y estándares de evaluación
+                  </summary>
+                  <ul className="mt-2 space-y-2 text-xs text-[var(--ink-secondary)]">
+                    {activeMod.rubricCriteria?.map((criterion) => (
+                      <li key={criterion.id}>
+                        <strong className="text-[var(--ink-primary)]">
+                          {criterion.weightPercent}% · {criterion.label}
+                        </strong>
+                        <p>{criterion.passingStandard}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+                <Textarea
+                  value={evaluationDrafts[activeMod.id] ?? ""}
+                  onChange={(event) =>
+                    setEvaluationDrafts((current) => ({
+                      ...current,
+                      [activeMod.id]: event.target.value,
+                    }))
+                  }
+                  placeholder="Desarrolla aquí tu respuesta técnica..."
+                  className="min-h-[150px]"
+                />
+                <Button
+                  size="sm"
+                  variant="learn"
+                  disabled={
+                    evaluatingModuleId === activeMod.id ||
+                    (evaluationDrafts[activeMod.id]?.trim().length ?? 0) < 20
+                  }
+                  onClick={() => void handleEvaluateTrackModule(activeMod.id)}
+                >
+                  {evaluatingModuleId === activeMod.id
+                    ? "Evaluando con la rúbrica..."
+                    : "Enviar evaluación"}
+                </Button>
+                {evaluationErrors[activeMod.id] && (
+                  <p
+                    role="alert"
+                    className="text-xs text-[var(--accent-danger-ink)]"
+                  >
+                    {evaluationErrors[activeMod.id]}
+                  </p>
+                )}
+                {evaluationResults[activeMod.id] && (
+                  <div className="rounded-lg border border-[var(--border-subtle)] p-3 space-y-2">
+                    <Badge
+                      variant={
+                        evaluationResults[activeMod.id].evaluation.passed
+                          ? "done"
+                          : "amber"
+                      }
+                    >
+                      {evaluationResults[activeMod.id].evaluation.score}/100 ·{" "}
+                      {evaluationResults[activeMod.id].evaluation.passed
+                        ? "Aprobado y desbloqueado"
+                        : "No aprobado"}
+                    </Badge>
+                    {evaluationResults[activeMod.id].criterionAssessments.map(
+                      (assessment) => (
+                        <p
+                          key={assessment.criterionId}
+                          className="text-xs text-[var(--ink-secondary)]"
+                        >
+                          {assessment.score}% · {assessment.evidence}
+                        </p>
+                      )
+                    )}
+                    {evaluationResults[activeMod.id].evaluation.gaps.map(
+                      (gap) => (
+                        <p
+                          key={gap.concept}
+                          className="text-xs text-[var(--ink-secondary)]"
+                        >
+                          <strong>{gap.concept}:</strong> {gap.correction}
+                        </p>
+                      )
+                    )}
+                    {evaluationResults[activeMod.id].evaluation
+                      .remediationExercise && (
+                      <p className="text-xs text-[var(--ink-primary)]">
+                        <strong>Ejercicio de refuerzo:</strong>{" "}
+                        {
+                          evaluationResults[activeMod.id].evaluation
+                            .remediationExercise
+                        }
+                      </p>
+                    )}
+                  </div>
+                )}
+              </section>
+            ) : activeMod.assessmentPrompt.trim().length > 0 ? (
+              <section className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-1.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber-950">
+                  Reto de Active Recall (Autoevaluación)
+                </p>
+                <p className="text-sm text-slate-900 leading-relaxed">
+                  {activeMod.assessmentPrompt}
+                </p>
+              </section>
+            ) : null}
+
+            {/* Navegación secuencial */}
+            <footer className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={!prevModEntry}
+                onClick={() => prevModEntry && selectModule(prevModEntry.module.id)}
+              >
+                ← Lección anterior
+              </Button>
+              <Button
+                size="sm"
+                variant="learn"
+                disabled={!nextModEntry}
+                onClick={() => nextModEntry && selectModule(nextModEntry.module.id)}
+              >
+                Siguiente lección →
+              </Button>
+            </footer>
+          </article>
+        )}
       </div>
     );
 
@@ -1400,18 +1513,28 @@ export function LearnSpace({
           </CardHeader>
           <CardContent className="space-y-6">
             {isEnglishTrack ? (
-              <Tabs defaultValue="maps" className="space-y-5">
-                <TabsList>
+              <Tabs defaultValue="cefr" className="space-y-5">
+                <TabsList className="flex-wrap">
+                  <TabsTrigger value="cefr">
+                    Currículo A1–C2 (Completo)
+                  </TabsTrigger>
                   <TabsTrigger value="maps">
-                    Mapas Visuales e Inmersión ({englishImmersionMaps.length})
+                    Mapas Visuales ({englishImmersionMaps.length})
                   </TabsTrigger>
                   <TabsTrigger value="interview">
                     Interview Playbook (C1)
                   </TabsTrigger>
                   <TabsTrigger value="modules">
-                    Módulos del track ({allModules.length})
+                    Lecciones QA ({allModules.length})
                   </TabsTrigger>
                 </TabsList>
+
+                <TabsContent value="cefr">
+                  <EnglishCefrCurriculumView
+                    srsCards={learning.trackSrsCards}
+                    onSendToSrs={handleSendEnglishMapToSrs}
+                  />
+                </TabsContent>
 
                 <TabsContent value="maps" className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">

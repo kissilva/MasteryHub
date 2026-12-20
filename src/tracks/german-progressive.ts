@@ -249,8 +249,9 @@ Decir en conversación *"Ich aß einen Apfel"* suena como una novela de 1850. En
           subtitle: "Correos, reprogramaciones y argumentación clara en entorno alemán",
           cognitiveLevel: "B1",
           objectives: [
-            "Enviar el verbo conjugado al final en cláusulas subordinadas",
-            "Usar Konjunktiv II (könnte, würde, hätte) para cortesía profesional",
+            "Enviar el verbo conjugado al final en cláusulas subordinadas (Nebensätze) con coma obligatoria",
+            "Usar Konjunktiv II (könnte, würde, hätte) para cortesía profesional sin sonar seco",
+            "Redactar correos y mensajes formales con registro Sie (saludo, cuerpo con subordinada, propuesta y cierre)",
           ],
           officialResources: [
             {
@@ -261,11 +262,70 @@ Decir en conversación *"Ich aß einen Apfel"* suena como una novela de 1850. En
               title: "AndyGM — Estructura Antes que Listas de Vocabulario (YouTube)",
               url: "https://www.youtube.com/watch?v=vJhZASC4g-U",
             },
+            {
+              title: "Goethe-Institut — B1 Prüfungsziele & Briefe schreiben",
+              url: "https://www.goethe.de/de/spr/kup/prf/prf/gb1.html",
+            },
           ],
-          theoryMarkdown: "",
-          examples: [],
-          assessmentPrompt: "",
-          isDraft: true,
+          theoryMarkdown: `### 1. La Regla de Oro de las Subordinadas (*Nebensätze*)
+
+En cuanto aparece un conector subordinante (**\`weil\`**, **\`dass\`**, **\`obwohl\`**, **\`damit\`**, **\`wenn\`**), ocurren **2 cosas obligatorias**:
+1. Siempre va **coma** antes del conector.
+2. El **verbo conjugado salta al final absoluto** de la subordinada.
+
+- **\`weil\` (porque — causa)**: \`Ich kann heute nicht kommen, weil ich ein wichtiges Meeting **habe**.\`
+- **\`dass\` (que — información/opinión)**: \`Ich hoffe, dass wir den Termin verschieben **können**.\`
+- **\`obwohl\` (aunque — contraste)**: \`Ich komme ins Büro, obwohl ich wenig Zeit **habe**.\`
+- **\`damit\` (para que — propósito con cambio de sujeto)**: \`Ich schicke Ihnen die Logs, damit Ihr Team das Problem schneller lösen **kann**.\`
+
+> **¡Truco de inversión si empiezas por la subordinada!** Si la *Nebensatz* va primero, actúa como **Posición 1** entera → el verbo de la oración principal va justo después de la coma (**Verbo–Coma–Verbo**):
+> - ✅ \`Weil ich heute ein wichtiges Meeting **habe, kann** ich leider nicht kommen.\`
+
+### 2. Cortesía Profesional en Alemania (*Konjunktiv II* + *Sie*)
+
+En alemán, usar imperativo o \`Ich will\` en correos formales suena brusco. Usa **Konjunktiv II** (\`könnte, würde, hätte, wäre\`):
+- \`Könnten wir den Termin auf Donnerstag verschieben?\` (*¿Podríamos mover la cita al jueves?*)
+- \`Wäre es möglich, um 14:00 Uhr zu telefonieren?\` (*¿Sería posible hablar por teléfono a las 14:00?*)
+- \`Ich würde mich sehr über eine kurze Rückmeldung freuen.\` (*Agradecería mucho una breve respuesta.*)
+
+### 3. Plantilla de Correo Formal (*Sie*)
+- **Saludo**: \`Sehr geehrte Frau Müller,\` / \`Sehr geehrter Herr Weber,\` / \`Guten Tag Frau Klein,\` (moderno en tech).
+- **Cierre**: \`Vielen Dank im Voraus für Ihr Verständnis.\` + \`Mit freundlichen Grüßen,\` (nunca punto tras el nombre).
+
+### 4. Errores Típicos de Hispanohablantes en B1
+- ❌ *"..., weil ich habe keine Zeit."* → ✅ *"..., weil ich keine Zeit habe."*
+- ❌ Olvidar la mayúscula en **\`Sie\` / \`Ihnen\` / \`Ihr\`** en trato formal (siempre mayúscula).
+- ❌ Confundir \`denn\` (posición 0, orden normal) con \`weil\` (verbo al final). En B1 hablado/escrito, domina \`weil\` con verbo al final.`,
+          examples: [
+            {
+              label: "Correo Formal · Reprogramar Cita Médica (Sie + weil + Konjunktiv II)",
+              input: "Avisar a la Dra. Weber que hoy no puedes ir porque tienes una reunión urgente, y proponer jueves o viernes.",
+              output:
+                "Guten Tag Frau Dr. Weber,\n\nleider muss ich meinen heutigen Termin um 15:00 Uhr absagen, weil ich kurzfristig ein wichtiges Meeting bei der Arbeit habe. Könnten wir den Termin auf Donnerstagvormittag oder Freitagnachmittag verschieben? Es wäre super, wenn das klappen würde.\n\nVielen Dank im Voraus für Ihr Verständnis!\nMit freundlichen Grüßen\nAlex Silva",
+              note: "Usa coma + 'weil ... habe', Konjunktiv II ('Könnten wir...', 'Es wäre...'), mayúsculas en 'Ihr' y cierre formal limpio.",
+            },
+            {
+              label: "Entorno Laboral · Explicar Dependencia con obwohl y damit",
+              input: "Explicar a un colega formal (Herr Klein) que aunque el fix está listo, envías los detalles para que su equipo valide staging.",
+              output:
+                "Hallo Herr Klein,\n\nobwohl der Fix für das Login-Problem schon fertig ist, können wir noch nicht releasen, weil die Staging-Umgebung heute instabil war. Ich schicke Ihnen hier die Logs, damit Ihr Team den Fehler schneller prüfen kann. Ich würde mich freuen, wenn wir morgen um 10:00 Uhr kurz sprechen könnten.\n\nViele Grüße\nAlex",
+              note: "Muestra 'Obwohl ... ist, können wir...' (Verbo–Coma–Verbo), 'damit ... kann' y Konjunktiv II cortés.",
+            },
+          ],
+          actionableLab: {
+            title: "Taller de 2 Correos Formales B1 (Médico + Trabajo en Alemania)",
+            durationMinutes: 25,
+            stack: ["Editor de texto", "Grabador de voz (lectura en voz alta)"],
+            steps: [
+              "Redacta un correo formal (Sie) a una oficina o clínica en Alemania reprogramando una cita usando obligatoriamente 'weil' y 'Könnten wir...'.",
+              "Redacta un segundo mensaje formal a un colega (Herr/Frau...) usando una subordinada al inicio ('Obwohl...' o 'Weil...') aplicando la regla Verbo–Coma–Verbo y una cláusula con 'damit'.",
+              "Revisa en ambos textos: (1) mayúscula en TODOS los sustantivos y en Sie/Ihnen/Ihr, (2) coma antes de cada conector subordinante, y (3) verbo conjugado al final de cada Nebensatz.",
+              "Lee ambos correos en voz alta para automatizar el ritmo de esperar al verbo final.",
+            ],
+            deliverable: "2 correos formales B1 verificados (0 errores de verbo final, 0 errores de mayúsculas, tono Sie natural).",
+          },
+          assessmentPrompt:
+            "Reto B1 (escrito o por voz): Escribe un mensaje formal (trato Sie) a 'Frau Schneider' (tu contacto en una empresa alemana) explicando que: (1) lamentablemente no puedes asistir a la entrevista técnica de hoy a las 16:00 porque surgió un incidente urgente en tu trabajo (usa 'weil'), (2) aunque hoy estás bloqueado, tienes disponibilidad mañana por la mañana o el jueves a las 11:00 (usa 'obwohl' iniciando la frase con Verbo–Coma–Verbo), (3) preguntas con Konjunktiv II si sería posible mover la reunión, y (4) cierras profesionalmente agradeciendo su comprensión.",
         },
       ],
     },
