@@ -3,6 +3,7 @@ import { BUILTIN_PLAYBOOKS } from "@/content/playbooks";
 import { CORNELL_SEED_NOTES } from "@/content/cornell-seed";
 import { EXTERNAL_COURSES_CATALOG } from "@/content/career-plan";
 import { HABITO_SOSTENIBLE_GUIDE } from "@/content/reading-guides";
+import { LEARNING_TRACKS } from "@/tracks";
 import type { CornellNote, ItemStatus, PlaybookEntry } from "@/types/learning";
 import { getMasterySupabase } from "./supabase";
 import type {
@@ -18,10 +19,61 @@ import type {
 
 const LOCAL_STORAGE_KEY = "mastery_hub_unified_state_v2";
 
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function mergeRecord<T>(
+  defaults: Record<string, T>,
+  saved: unknown
+): Record<string, T> {
+  if (!isPlainRecord(saved)) return { ...defaults };
+  return {
+    ...defaults,
+    ...(saved as Record<string, T>),
+  };
+}
+
+function mergeMasteredTrackModules(
+  defaults: Record<string, string[]>,
+  saved: unknown
+): Record<string, string[]> {
+  const merged: Record<string, string[]> = {};
+  for (const [trackId, moduleIds] of Object.entries(defaults)) {
+    merged[trackId] = [...moduleIds];
+  }
+  if (!isPlainRecord(saved)) return merged;
+
+  for (const [trackId, value] of Object.entries(saved)) {
+    if (Array.isArray(value)) {
+      merged[trackId] = value.filter((id): id is string => typeof id === "string");
+    }
+  }
+  return merged;
+}
+
+function mergeCatalogByKey<T>(
+  staticItems: T[],
+  savedItems: T[] | undefined | null,
+  getKey: (item: T) => string
+): T[] {
+  if (!Array.isArray(savedItems) || savedItems.length === 0) {
+    return staticItems;
+  }
+  const seenKeys = new Set(savedItems.map(getKey));
+  const missingStatic = staticItems.filter((item) => !seenKeys.has(getKey(item)));
+  return missingStatic.length > 0 ? [...savedItems, ...missingStatic] : savedItems;
+}
+
 export function createDefaultLearningState(): LearningStateData {
   const courseStatus: Record<string, ItemStatus> = {};
   for (const course of EXTERNAL_COURSES_CATALOG) {
     courseStatus[course.id] = course.defaultStatus;
+  }
+
+  const masteredTrackModules: Record<string, string[]> = {};
+  for (const track of LEARNING_TRACKS) {
+    masteredTrackModules[track.id] = [];
   }
 
   return {
@@ -31,7 +83,7 @@ export function createDefaultLearningState(): LearningStateData {
     demoProjectStatus: {},
     expressSprintChecked: {},
     courseStatus,
-    masteredTrackModules: {},
+    masteredTrackModules,
     trackGapLog: [],
     trackSrsCards: [],
     languageHabits: {},
@@ -48,6 +100,76 @@ export function createDefaultLearningState(): LearningStateData {
     leadershipCheckedItems: {},
     leadershipMonthlyThemeId: "comp-eq",
     leadershipReflections: [],
+  };
+}
+
+export function mergeLearningState(
+  saved?: Partial<LearningStateData> | null
+): LearningStateData {
+  const defaults = createDefaultLearningState();
+  if (!isPlainRecord(saved)) return defaults;
+
+  return {
+    programCompletedSessions: Array.isArray(saved.programCompletedSessions)
+      ? saved.programCompletedSessions
+      : defaults.programCompletedSessions,
+    programCheckedItems: mergeRecord(
+      defaults.programCheckedItems,
+      saved.programCheckedItems
+    ),
+    careerTaskStatus: mergeRecord(
+      defaults.careerTaskStatus,
+      saved.careerTaskStatus
+    ),
+    demoProjectStatus: mergeRecord(
+      defaults.demoProjectStatus,
+      saved.demoProjectStatus
+    ),
+    expressSprintChecked: mergeRecord(
+      defaults.expressSprintChecked,
+      saved.expressSprintChecked
+    ),
+    courseStatus: mergeRecord(defaults.courseStatus, saved.courseStatus),
+    masteredTrackModules: mergeMasteredTrackModules(
+      defaults.masteredTrackModules,
+      saved.masteredTrackModules
+    ),
+    trackGapLog: Array.isArray(saved.trackGapLog)
+      ? saved.trackGapLog
+      : defaults.trackGapLog,
+    trackSrsCards: Array.isArray(saved.trackSrsCards)
+      ? saved.trackSrsCards
+      : defaults.trackSrsCards,
+    languageHabits: mergeRecord(defaults.languageHabits, saved.languageHabits),
+    languageMilestones: mergeRecord(
+      defaults.languageMilestones,
+      saved.languageMilestones
+    ),
+    languageWeeklyChecks: mergeRecord(
+      defaults.languageWeeklyChecks,
+      saved.languageWeeklyChecks
+    ),
+    languageMonthlyReflection: isPlainRecord(saved.languageMonthlyReflection)
+      ? {
+          ...defaults.languageMonthlyReflection,
+          ...saved.languageMonthlyReflection,
+        }
+      : defaults.languageMonthlyReflection,
+    podcastFavorites: Array.isArray(saved.podcastFavorites)
+      ? saved.podcastFavorites
+      : defaults.podcastFavorites,
+    leadershipCheckedItems: mergeRecord(
+      defaults.leadershipCheckedItems,
+      saved.leadershipCheckedItems
+    ),
+    leadershipMonthlyThemeId:
+      typeof saved.leadershipMonthlyThemeId === "string" &&
+      saved.leadershipMonthlyThemeId.trim().length > 0
+        ? saved.leadershipMonthlyThemeId
+        : defaults.leadershipMonthlyThemeId,
+    leadershipReflections: Array.isArray(saved.leadershipReflections)
+      ? saved.leadershipReflections
+      : defaults.leadershipReflections,
   };
 }
 
@@ -103,31 +225,20 @@ export async function loadLocalWorkspaceState(): Promise<MasteryWorkspaceState> 
     const parsed = JSON.parse(raw) as Partial<MasteryWorkspaceState>;
 
     return {
-      books:
-        Array.isArray(parsed.books) && parsed.books.length > 0
-          ? parsed.books
-          : fallback.books,
-      works:
-        Array.isArray(parsed.works) && parsed.works.length > 0
-          ? parsed.works
-          : fallback.works,
-      routes:
-        Array.isArray(parsed.routes) && parsed.routes.length > 0
-          ? parsed.routes
-          : fallback.routes,
+      books: mergeCatalogByKey(fallback.books, parsed.books, (b) => b.id),
+      works: mergeCatalogByKey(fallback.works, parsed.works, (w) => w.id),
+      routes: mergeCatalogByKey(fallback.routes, parsed.routes, (r) => r.code),
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
-      playbooks:
-        Array.isArray(parsed.playbooks) && parsed.playbooks.length > 0
-          ? parsed.playbooks
-          : fallback.playbooks,
+      playbooks: mergeCatalogByKey(
+        fallback.playbooks,
+        parsed.playbooks,
+        (pb) => pb.id
+      ),
       cornellNotes:
         Array.isArray(parsed.cornellNotes) && parsed.cornellNotes.length > 0
           ? parsed.cornellNotes
           : fallback.cornellNotes,
-      learning: {
-        ...fallback.learning,
-        ...(parsed.learning ?? {}),
-      },
+      learning: mergeLearningState(parsed.learning),
     };
   } catch {
     return fallback;
@@ -431,17 +542,14 @@ export async function loadSupabaseWorkspaceState(): Promise<MasteryWorkspaceStat
   const remoteState = (
     learningRes.data as unknown as { state?: Partial<LearningStateData> } | null
   )?.state;
-  const learning: LearningStateData = {
-    ...createDefaultLearningState(),
-    ...(remoteState ?? {}),
-  };
+  const learning: LearningStateData = mergeLearningState(remoteState);
 
   return {
-    books: resolvedBooks,
-    works,
-    routes,
+    books: mergeCatalogByKey(fallback.books, resolvedBooks, (b) => b.id),
+    works: mergeCatalogByKey(fallback.works, works, (w) => w.id),
+    routes: mergeCatalogByKey(fallback.routes, routes, (r) => r.code),
     sessions,
-    playbooks,
+    playbooks: mergeCatalogByKey(fallback.playbooks, playbooks, (pb) => pb.id),
     cornellNotes,
     learning,
   };

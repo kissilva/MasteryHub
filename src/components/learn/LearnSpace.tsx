@@ -865,9 +865,9 @@ export function LearnSpace({
     );
   }
 
-  // --- SECTION: MASTERY TRACKS (7 TRACKS) ---
+  // --- SECTION: MASTERY TRACKS ---
   if (section === "tracks") {
-    const masteredIds = learning.masteredTrackModules[selectedTrack.id] ?? [];
+    const masteredIds = learning.masteredTrackModules?.[selectedTrack.id] ?? [];
     const allModules = getAllTrackModules(selectedTrack);
     const isAiForQaTrack = selectedTrack.id === "ai-for-qa-roadmap";
 
@@ -885,7 +885,7 @@ export function LearnSpace({
         <div className="flex gap-2 overflow-x-auto pb-1">
           {LEARNING_TRACKS.map((track) => {
             const count = getAllTrackModules(track).length;
-            const done = (learning.masteredTrackModules[track.id] ?? []).length;
+            const done = (learning.masteredTrackModules?.[track.id] ?? []).length;
             const active = track.id === selectedTrack.id;
             return (
               <button

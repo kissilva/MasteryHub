@@ -296,6 +296,7 @@ export const aiForQaTrack: LearningTrack = {
           },
         ],
         assessmentPrompt: roadmapModule.assessmentPrompt,
+        rubricCriteria: roadmapModule.rubricCriteria,
       })),
     },
   ],

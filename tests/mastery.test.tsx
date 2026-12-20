@@ -31,6 +31,8 @@ import {
 import {
   canActivateAnotherBook,
   createDefaultLearningState,
+  loadLocalWorkspaceState,
+  mergeLearningState,
 } from "@/lib/mastery-repo";
 import type { BookItem, ReadingRouteItem, ReadingSeedPayload } from "@/lib/types";
 
@@ -61,6 +63,11 @@ describe("AI for QA · Evaluación estricta y remediación", () => {
     expect(LEARNING_TRACKS[0]).toBe(aiForQaTrack);
     expect(aiForQaRoadmap).toHaveLength(5);
     expect(aiForQaTrack.levels[0].modules).toHaveLength(5);
+    expect(
+      aiForQaTrack.levels[0].modules.every(
+        (mod) => Array.isArray(mod.rubricCriteria) && mod.rubricCriteria.length === 3
+      )
+    ).toBe(true);
     expect(AI_FOR_QA_PASSING_SCORE).toBe(80);
   });
 
@@ -438,6 +445,91 @@ describe("Estándar Editorial de Estudio Minimalista · Ergonomía Desktop + iPh
       screen.getByRole("tablist", { name: "Secciones de la nota Cornell" })
     ).toBeInTheDocument();
 
+    vi.unstubAllGlobals();
+  });
+
+  it("hace merge de catálogo estático y progreso viejo en localStorage sin vaciar tracks ni cursos", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => readingSeed,
+      }))
+    );
+
+    const legacySaved = {
+      books: [],
+      works: [],
+      routes: [],
+      playbooks: [
+        {
+          id: "pb-custom-user",
+          title: "Playbook personal",
+          subtitle: "Guardado antes de nuevos tracks",
+          category: "tooling",
+          tags: ["personal"],
+          contentMarkdown: "# Mi guía",
+          commands: [],
+          isCustom: true,
+          updatedAt: "2026-12-01T00:00:00.000Z",
+        },
+      ],
+      learning: {
+        programCompletedSessions: ["m1-s1"],
+        courseStatus: { [EXTERNAL_COURSES_CATALOG[0].id]: "done" },
+        masteredTrackModules: {
+          "istqb-path": ["istqb-ctfl-1"],
+        },
+      },
+    };
+    window.localStorage.setItem(
+      "mastery_hub_unified_state_v2",
+      JSON.stringify(legacySaved)
+    );
+
+    const hydrated = await loadLocalWorkspaceState();
+
+    // Preserves saved progress & custom playbook
+    expect(hydrated.learning.programCompletedSessions).toEqual(["m1-s1"]);
+    expect(hydrated.learning.masteredTrackModules["istqb-path"]).toEqual([
+      "istqb-ctfl-1",
+    ]);
+    expect(hydrated.learning.courseStatus[EXTERNAL_COURSES_CATALOG[0].id]).toBe(
+      "done"
+    );
+    expect(hydrated.playbooks.some((pb) => pb.id === "pb-custom-user")).toBe(
+      true
+    );
+
+    // Ensures static catalog items & new tracks are always present
+    for (const track of LEARNING_TRACKS) {
+      expect(Array.isArray(hydrated.learning.masteredTrackModules[track.id])).toBe(
+        true
+      );
+    }
+    expect(Object.keys(hydrated.learning.courseStatus).length).toBe(
+      EXTERNAL_COURSES_CATALOG.length
+    );
+    expect(hydrated.playbooks.length).toBeGreaterThanOrEqual(
+      BUILTIN_PLAYBOOKS.length + 1
+    );
+    expect(hydrated.books.length).toBe(readingSeed.books.length);
+    expect(hydrated.routes.length).toBe(readingSeed.routes.length);
+
+    // Defensive merge when nested fields are null/missing
+    const defensivelyMerged = mergeLearningState({
+      masteredTrackModules: undefined,
+      courseStatus: undefined,
+      trackGapLog: undefined,
+      trackSrsCards: undefined,
+    });
+    expect(defensivelyMerged.masteredTrackModules["ai-for-qa-roadmap"]).toEqual(
+      []
+    );
+    expect(defensivelyMerged.trackGapLog).toEqual([]);
+    expect(defensivelyMerged.trackSrsCards).toEqual([]);
+
+    window.localStorage.removeItem("mastery_hub_unified_state_v2");
     vi.unstubAllGlobals();
   });
 });
