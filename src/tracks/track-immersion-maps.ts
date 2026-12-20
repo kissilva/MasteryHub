@@ -20,7 +20,7 @@ export interface TrackVisualMap {
   immersionHub: ImmersionResource[];
   miniDrill: MiniDrill;
   source: string;
-  speechLang: "en-US" | "de-DE" | "es-ES";
+  speechLang: "en-US" | "de-DE" | "es-ES" | "pt-BR" | "ja-JP";
 }
 
 export const TRACK_IMMERSION_MAPS_BY_TRACK: Record<string, TrackVisualMap[]> = {
@@ -1518,6 +1518,1459 @@ export const TRACK_IMMERSION_MAPS_BY_TRACK: Record<string, TrackVisualMap[]> = {
       },
       source: "Goethe-Institut B1 — Kasussystem & Nebensätze",
       speechLang: "de-DE",
+    },
+  ],
+
+  "pmbok-scrum-master": [
+    {
+      id: "pmbok-map-scrum-flow",
+      trackId: "pmbok-scrum-master",
+      level: "Scrum · PMBOK 7",
+      topic: "Empirismo Ágil, Entrega de Valor y Gestión de Riesgos",
+      coreFormula:
+        "Outcome > Output · Sprint Goal + DoD Real + Gestión Temprana de Riesgos",
+      whenToUse: [
+        "Evitar burocracia ágil y enfocar los eventos de Scrum en inspección y adaptación real.",
+        "Priorizar trabajo combinando valor de negocio, riesgo técnico y dependencias.",
+        "Medir salud del equipo con Cycle Time, WIP y calidad en producción.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "En vez de preguntar qué hizo cada persona ayer, revisamos el tablero de derecha a izquierda para desbloquear el Sprint Goal.",
+          ipaHint: "Daily orientada a flujo",
+          focusTip: "Reduce la Daily a <15 min y elimina el reporte de estatus.",
+        },
+        {
+          phrase:
+            "Combinamos hitos de cumplimiento regulatorio (predictivo) con entregas iterativas quincenales (ágil).",
+          ipaHint: "Enfoque Híbrido PMBOK 7",
+          focusTip: "PMBOK 7 adapta el ciclo de vida a la incertidumbre real del proyecto.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Usar Story Points para comparar velocidad entre equipos o evaluar individuos.",
+          right: "Usar métricas de flujo (Cycle Time, Throughput, Defect Escape Rate) a nivel sistema.",
+          why: "Cuando una métrica de estimación se vuelve meta, pierde validez (Ley de Goodhart).",
+        },
+        {
+          wrong: "Llamar 'terminada' una historia sin pruebas ni criterios de accesibilidad.",
+          right: "Mantener una Definition of Done compartida y no negociable.",
+          why: "El trabajo a medias crea deuda oculta que explota antes del release.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "pmbok-res-1",
+          category: "article",
+          title: "The Scrum Guide (2020)",
+          creatorOrSource: "scrumguides.org",
+          targetSkill: "reading",
+          whyItWorks: "Son solo 13 páginas; elimina el 90% de mitos sobre Scrum.",
+          activeTask: "Lee los 5 eventos y contrasta 2 hábitos actuales de tu equipo contra la guía oficial.",
+        },
+        {
+          id: "pmbok-res-2",
+          category: "book",
+          title: "PMBOK Guide 7th Edition — 12 Principles",
+          creatorOrSource: "PMI",
+          targetSkill: "reading",
+          whyItWorks: "Cambia el foco de procesos mecánicos a entrega de valor y liderazgo.",
+          activeTask: "Elige 3 principios y escribe cómo se aplican a un release móvil.",
+        },
+        {
+          id: "pmbok-res-3",
+          category: "podcast",
+          title: "Scrum Master Toolbox Podcast",
+          creatorOrSource: "Vasco Duarte",
+          targetSkill: "listening",
+          whyItWorks: "Casos cortos (15 min) de facilitación y resolución de conflictos reales.",
+          activeTask: "Escucha 1 episodio y anota 1 pregunta poderosa para tu próxima retrospectiva.",
+        },
+        {
+          id: "pmbok-res-4",
+          category: "app",
+          title: "Linear / Jira Cycle Time Board",
+          creatorOrSource: "Workflow Tool",
+          targetSkill: "vocabulary",
+          whyItWorks: "Visualizar WIP y cuellos de botella revela dónde se frena la entrega.",
+          activeTask: "Mide cuántos tickets llevan >5 días en 'In Review' o 'In QA'.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cuál es el propósito principal de la Daily Scrum según la Scrum Guide 2020?",
+        options: [
+          "Rendir cuentas al Scrum Master o Project Manager sobre horas trabajadas.",
+          "Inspeccionar el progreso hacia el Sprint Goal y adaptar el plan de las próximas 24h.",
+          "Reestimar todos los Story Points del Product Backlog.",
+        ],
+        correctIndex: 1,
+        explanation: "La Daily es una sesión de sincronización de los Developers para inspeccionar avance hacia el Sprint Goal y desbloquear impedimentos.",
+        srsPrompt: "Scrum Guide 2020: ¿Para qué sirve la Daily Scrum y cuál es el anti-patrón más común?",
+        srsAnswer: "Inspeccionar progreso hacia el Sprint Goal y adaptar el plan del día. Anti-patrón: convertirla en reporte de estatus para un jefe.",
+      },
+      source: "Scrum Guide 2020 & PMI PMBOK 7th Edition",
+      speechLang: "es-ES",
+    },
+    {
+      id: "pmbok-map-stakeholders-risk",
+      trackId: "pmbok-scrum-master",
+      level: "Liderazgo · Riesgo",
+      topic: "Gestión de Stakeholders, Incertidumbre y Retrospectivas Accionables",
+      coreFormula:
+        "Mapa Poder/Interés + Registro de Riesgos + 1 Experimento Medible por Sprint",
+      whenToUse: [
+        "Alinear expectativas con negocio cuando cambia el alcance o surge un bloqueante.",
+        "Convertir retrospectivas repetitivas en 1 sola acción con dueño y fecha.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Si añadimos esta funcionalidad al sprint, necesitamos sacar otra de tamaño equivalente para proteger la calidad.",
+          ipaHint: "Trade-off transparente de alcance",
+          focusTip: "Nunca absorbas alcance extra reduciendo pruebas en silencio.",
+        },
+        {
+          phrase:
+            "En esta retrospectiva elegimos solo 1 experimento concreto para probar durante los próximos 14 días.",
+          ipaHint: "Mejora continua sin dispersión",
+          focusTip: "Cinco acciones sin dueño nunca se ejecutan; una con responsable sí.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Salir de la retrospectiva con 8 acciones genéricas ('comunicarnos mejor').",
+          right: "Definir 1 acción específica, observable y con dueño para el siguiente sprint.",
+          why: "Sin dueño ni criterio de verificación, la retrospectiva pierde credibilidad.",
+        },
+        {
+          wrong: "Comunicar retrasos solo el día anterior a la entrega.",
+          right: "Escalar riesgos temprano con 2 opciones de mitigación claras.",
+          why: "A los stakeholders les molesta la sorpresa, no la gestión temprana de riesgos.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "pmbok-res-5",
+          category: "book",
+          title: "Agile Retrospectives",
+          creatorOrSource: "Esther Derby & Diana Larsen",
+          targetSkill: "reading",
+          whyItWorks: "Estructura probada de 5 fases para retrospectivas que generan cambios.",
+          activeTask: "Diseña una retro de 45 min con 1 sola acción medible al cierre.",
+        },
+        {
+          id: "pmbok-res-6",
+          category: "article",
+          title: "Atlassian Agile Coach — Risk & Dependency Management",
+          creatorOrSource: "atlassian.com/agile",
+          targetSkill: "reading",
+          whyItWorks: "Guías prácticas aplicables de inmediato a equipos de software.",
+          activeTask: "Mapea las 3 dependencias externas más riesgosas de tu proyecto actual.",
+        },
+        {
+          id: "pmbok-res-7",
+          category: "app",
+          title: "Miro / FigJam — Power/Interest Grid",
+          creatorOrSource: "Web",
+          targetSkill: "vocabulary",
+          whyItWorks: "Visualiza qué stakeholders requieren comunicación cercana vs. resumen ejecutivo.",
+          activeTask: "Ubica a tus 5 stakeholders clave en la matriz Poder × Interés.",
+        },
+        {
+          id: "pmbok-res-8",
+          category: "article",
+          title: "Mountain Goat Software — Backlog Prioritization",
+          creatorOrSource: "Mike Cohn",
+          targetSkill: "reading",
+          whyItWorks: "Criterios claros para ordenar por valor, riesgo y aprendizaje.",
+          activeTask: "Ordena 5 tareas pendientes aplicando Cost of Delay simple.",
+        },
+      ],
+      miniDrill: {
+        prompt: "Tu equipo lleva 3 retrospectivas quejándose del mismo problema sin mejoras. ¿Qué ajuste tiene mayor impacto?",
+        options: [
+          "Extender la retrospectiva a 2 horas para discutir más quejas.",
+          "Limitar la salida a 1 solo experimento concreto con dueño y revisión al inicio del siguiente sprint.",
+          "Cancelar las retrospectivas por un trimestre.",
+        ],
+        correctIndex: 1,
+        explanation: "Un solo experimento medible con responsable convierte la conversación en cambio real.",
+        srsPrompt: "¿Cómo evitar retrospectivas estériles que repiten las mismas quejas?",
+        srsAnswer: "Definir máximo 1 experimento concreto y medible por sprint con dueño explícito y revisarlo al inicio de la siguiente retrospectiva.",
+      },
+      source: "PMBOK 7 Stakeholder/Uncertainty Domains & Agile Retrospectives",
+      speechLang: "es-ES",
+    },
+  ],
+
+  "finanzas-impuestos-co": [
+    {
+      id: "fin-map-patrimonio-base",
+      trackId: "finanzas-impuestos-co",
+      level: "Patrimonio",
+      topic: "Arquitectura Financiera: Flujo de Caja, Fondo de Emergencia e Indexación",
+      coreFormula:
+        "Ingresos - Ahorro Automático = Gasto · Deuda Cara (0) → Fondo (6m) → ETFs Diversificados",
+      whenToUse: [
+        "Ordenar tus finanzas mensuales sin depender de fuerza de voluntad.",
+        "Decidir prioridad entre pagar deuda, ahorrar en liquidez o invertir a largo plazo.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Pagar una tarjeta al 28% EA equivale a obtener un retorno garantizado y libre de impuestos del 28% anual.",
+          ipaHint: "Matemática de deuda vs. inversión",
+          focusTip: "Ninguna inversión segura supera consistentemente el costo de deuda de consumo.",
+        },
+        {
+          phrase:
+            "El fondo de emergencia (6 meses de gastos esenciales) va en liquidez de bajo riesgo, nunca en acciones volátiles.",
+          ipaHint: "Liquidez primero",
+          focusTip: "Evita tener que vender inversiones en pérdida ante una urgencia.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Invertir en cripto/acciones individuales sin tener fondo de emergencia ni deudas saldadas.",
+          right: "Seguir el orden: presupuesto → deuda cara a 0 → fondo 6m → ETFs globales de bajo costo.",
+          why: "Sin colchón de liquidez cualquier imprevisto te obliga a liquidar en el peor momento.",
+        },
+        {
+          wrong: "Dejar el ahorro 'para lo que sobre a fin de mes'.",
+          right: "Automatizar el ahorro el mismo día que entra el ingreso.",
+          why: "El gasto tiende a expandirse para consumir todo el saldo visible.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "fin-res-1",
+          category: "book",
+          title: "La psicología del dinero",
+          creatorOrSource: "Morgan Housel",
+          targetSkill: "reading",
+          whyItWorks: "Enfatiza comportamiento, margen de seguridad e interés compuesto real.",
+          activeTask: "Anota 3 reglas personales de gasto e inversión que puedas sostener por 10 años.",
+        },
+        {
+          id: "fin-res-2",
+          category: "article",
+          title: "Bogleheads — Filosofía de Inversión Indexada",
+          creatorOrSource: "bogleheads.org",
+          targetSkill: "reading",
+          whyItWorks: "Base empírica contra comisiones altas y promesas vendehumo.",
+          activeTask: "Compara la comisión (TER) de un ETF global (<0.20%) vs. un fondo tradicional (>1.5%).",
+        },
+        {
+          id: "fin-res-3",
+          category: "podcast",
+          title: "Mis Propias Finanzas / Finanzas con Propósito",
+          creatorOrSource: "Colombia",
+          targetSkill: "listening",
+          whyItWorks: "Contexto real de tasas, FICs, cuentas remuneradas y mercado colombiano.",
+          activeTask: "Escucha 1 episodio sobre cuentas remuneradas/FICs y valida tasas reales vigentes.",
+        },
+        {
+          id: "fin-res-4",
+          category: "app",
+          title: "Hoja de Patrimonio Neto (Net Worth Tracker)",
+          creatorOrSource: "Google Sheets / Excel",
+          targetSkill: "vocabulary",
+          whyItWorks: "Medir activos menos pasivos 1 vez al mes da claridad objetiva sin obsesión diaria.",
+          activeTask: "Registra tu foto mensual de activos líquidos, inversiones y pasivos.",
+        },
+      ],
+      miniDrill: {
+        prompt: "Tienes $5M COP libres y una deuda de tarjeta de crédito al 27% EA. ¿Qué decisión tiene mayor retorno garantizado?",
+        options: [
+          "Invertir en un CDT al 10% EA y pagar solo el mínimo de la tarjeta.",
+          "Abonar directamente a capital de la tarjeta al 27% EA.",
+          "Comprar acciones especulativas buscando duplicar en 1 mes.",
+        ],
+        correctIndex: 1,
+        explanation: "Eliminar deuda al 27% EA garantiza un ahorro equivalente al 27% anual libre de riesgo e impuestos.",
+        srsPrompt: "¿Cuál es el orden saludable de prioridades en finanzas personales?",
+        srsAnswer: "1) Flujo de caja positivo, 2) Eliminar deuda cara, 3) Fondo de emergencia líquido (6 meses), 4) Inversión diversificada de bajo costo (ETFs).",
+      },
+      source: "Bogleheads & Personal Finance Fundamentals",
+      speechLang: "es-ES",
+    },
+    {
+      id: "fin-map-impuestos-co",
+      trackId: "finanzas-impuestos-co",
+      level: "Fiscal CO",
+      topic: "Impuestos Colombia (Persona Natural, Seguridad Social e Ingresos USD)",
+      coreFormula:
+        "Soportes Mensuales + Deducciones Legales + Revisión Anual con Contador (DIAN)",
+      whenToUse: [
+        "Planear antes del 31 de diciembre (no en agosto cuando ya no se puede optimizar nada).",
+        "Calcular tu ingreso neto real al comparar una oferta laboral COP vs. contractor USD.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Antes de aceptar una oferta USD como independiente, descuenta seguridad social (IBC), impuestos, vacaciones no pagas y prima.",
+          ipaHint: "Comparación neto-a-neto",
+          focusTip: "Un bruto USD más alto puede equivaler a menos neto si no haces la cuenta completa.",
+        },
+        {
+          phrase:
+            "Guarda mensualmente certificados de retención, aportes PILA, medicina prepagada y extractos para tu contador.",
+          ipaHint: "Higiene tributaria sin estrés",
+          focusTip: "Nota: valida siempre tu declaración y régimen con un contador público en Colombia.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Esperar a la semana del vencimiento DIAN para buscar cómo bajar impuestos.",
+          right: "Hacer planeación tributaria con contador en octubre/noviembre del año gravable.",
+          why: "Las deducciones legales (AFC, prepagada, dependientes) solo aplican dentro del año fiscal.",
+        },
+        {
+          wrong: "Gastar todo el ingreso como independiente sin apartar provisión de impuestos.",
+          right: "Separar cada mes un porcentaje fijo en cuenta remunerada para la renta anual.",
+          why: "Evita descapitalizarte o endeudarte al llegar la fecha de declaración.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "fin-res-5",
+          category: "article",
+          title: "DIAN — Calendario Tributario Persona Natural",
+          creatorOrSource: "dian.gov.co",
+          targetSkill: "reading",
+          whyItWorks: "Fuente oficial de topes UVT y fechas según los últimos dígitos del NIT/cédula.",
+          activeTask: "Anota tu fecha de vencimiento anual y crea recordatorio 60 días antes.",
+        },
+        {
+          id: "fin-res-6",
+          category: "article",
+          title: "Guía Comparativa: Contrato Laboral vs. Prestación de Servicios (CO)",
+          creatorOrSource: "Actualícese / Gerencie",
+          targetSkill: "reading",
+          whyItWorks: "Clarifica IBC (40%), salud, pensión, ARL y prestaciones sociales.",
+          activeTask: "Arma una calculadora simple comparando salario integral/ordinario vs. tarifa USD.",
+        },
+        {
+          id: "fin-res-7",
+          category: "app",
+          title: "Carpeta Fiscal Mensual (Drive/Local)",
+          creatorOrSource: "Organización personal",
+          targetSkill: "vocabulary",
+          whyItWorks: "Elimina horas buscando certificados en agosto.",
+          activeTask: "Crea las subcarpetas del año actual y guarda tus últimos 2 soportes.",
+        },
+        {
+          id: "fin-res-8",
+          category: "news",
+          title: "Actualícese — Tributario Personas Naturales",
+          creatorOrSource: "actualicese.com",
+          targetSkill: "reading",
+          whyItWorks: "Resume cambios normativos relevantes en Colombia sin leer gacetas enteras.",
+          activeTask: "Revisa 1 resumen anual de topes UVT y confirma dudas con tu contador.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cuándo es el momento correcto para hacer planeación tributaria legal de tu renta en Colombia?",
+        options: [
+          "La misma semana en que vence tu declaración en agosto/septiembre.",
+          "Antes de cerrar el año fiscal (octubre–diciembre), validando deducciones y provisiones con un contador.",
+          "Solo si ganas más de $500M COP al año.",
+        ],
+        correctIndex: 1,
+        explanation: "Las decisiones deducibles aplican únicamente dentro del año gravable que cierra el 31 de diciembre.",
+        srsPrompt: "¿Qué costos ocultos debes descontar al comparar una oferta contractor USD vs. contrato laboral en Colombia?",
+        srsAnswer: "Seguridad social independiente (salud, pensión, ARL sobre IBC), provisión de renta, vacaciones no pagas, prima, cesantías y costos de monetización.",
+      },
+      source: "Criterio Fiscal Colombia (DIAN) — Validar siempre con Contador Público",
+      speechLang: "es-ES",
+    },
+  ],
+
+  "derecho-tech-practico": [
+    {
+      id: "der-map-contratos-ip",
+      trackId: "derecho-tech-practico",
+      level: "Contratos · IP",
+      topic: "Lectura de Contratos Tech: IP, NDA, Non-Compete y B2B",
+      coreFormula:
+        "Alcance de IP (solo trabajo pago) + Exclusión Side Projects + Preaviso Claro",
+      whenToUse: [
+        "Revisar ofertas laborales o contratos remotos B2B antes de firmar.",
+        "Proteger tus proyectos personales (como Mastery Hub) de cesiones abusivas de IP.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Antes de firmar, solicita un anexo de 'Prior Inventions / Excluded Projects' para proteger tus proyectos personales.",
+          ipaHint: "Protección de Side Projects",
+          focusTip: "Lo que no queda por escrito en el contrato puede generar ambigüedad legal después.",
+        },
+        {
+          phrase:
+            "Revisa cláusulas de terminación (notice period), moneda de pago, quién asume fees bancarios y ley aplicable.",
+          ipaHint: "Checklist B2B Internacional",
+          focusTip: "Nota: guía educativa preventiva; consulta un abogado ante dudas contractuales.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Firmar una cláusula de cesión total de IP sin excluir proyectos hechos fuera de horario y equipo propio.",
+          right: "Aclarar por escrito que la IP cedida cubre solo entregables del rol y excluir proyectos propios.",
+          why: "Evita que un empleador reclame derechos sobre herramientas personales.",
+        },
+        {
+          wrong: "Firmar un non-compete global de 2 años sin compensación.",
+          right: "Negociar acotarlo a clientes directos específicos o sustituirlo por NDA + non-solicitation.",
+          why: "Un non-compete excesivamente amplio puede limitar tu empleabilidad futura.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "der-res-1",
+          category: "article",
+          title: "GitHub — Balanced Employee IP Agreement (BEIPA)",
+          creatorOrSource: "github.com/github/balanced-employee-ip-agreement",
+          targetSkill: "reading",
+          whyItWorks: "Referencia de industria sobre cómo redactar cláusulas justas de propiedad intelectual.",
+          activeTask: "Identifica las 3 protecciones clave que ofrece BEIPA para proyectos personales.",
+        },
+        {
+          id: "der-res-2",
+          category: "article",
+          title: "Ley 1581 de 2012 (Habeas Data Colombia) — Resumen SIC",
+          creatorOrSource: "sic.gov.co",
+          targetSkill: "reading",
+          whyItWorks: "Explica autorización, finalidad y derechos sobre datos personales.",
+          activeTask: "Anota 3 reglas de protección de datos aplicables a entornos de QA y logs.",
+        },
+        {
+          id: "der-res-3",
+          category: "book",
+          title: "Legal Literacy for Software Engineers (Guías prácticas)",
+          creatorOrSource: "Open Source Guides / OSS Licensing",
+          targetSkill: "reading",
+          whyItWorks: "Clarifica licencias MIT/Apache/GPL, NDA y contratos de software.",
+          activeTask: "Diferencia en 2 líneas una licencia permisiva (MIT) frente a copyleft (GPL).",
+        },
+        {
+          id: "der-res-4",
+          category: "app",
+          title: "Checklist Pre-Firma de Contratos (10 Puntos)",
+          creatorOrSource: "Nota Cornell personal",
+          targetSkill: "vocabulary",
+          whyItWorks: "Te da un protocolo repetible cada vez que cambies de empresa o cliente.",
+          activeTask: "Guarda tus 10 puntos de verificación contractual en Notas Cornell.",
+        },
+      ],
+      miniDrill: {
+        prompt: "Al revisar un contrato remoto de ingeniería, ¿qué cláusula protege tus proyectos personales hechos en tiempo y equipo propios?",
+        options: [
+          "Un NDA genérico sin fechas.",
+          "Un anexo de 'Prior Inventions / Excluded Projects' y alcance de IP acotado al trabajo contratado.",
+          "Aceptar verbalmente en la llamada sin dejarlo en el documento.",
+        ],
+        correctIndex: 1,
+        explanation: "Dejar explícita la exclusión de proyectos personales y acotar la IP al alcance del rol evita conflictos futuros.",
+        srsPrompt: "¿Qué 5 puntos debes auditar siempre antes de firmar un contrato tech B2B o laboral?",
+        srsAnswer: "1) Alcance de IP + exclusión de side projects, 2) NDA y límites de non-compete, 3) Moneda/fechas/fees de pago, 4) Preaviso y terminación, 5) Jurisdicción y ley aplicable.",
+      },
+      source: "Alfabetización Legal Tech & Ley 1581 (No sustituye asesoría jurídica)",
+      speechLang: "es-ES",
+    },
+    {
+      id: "der-map-datos-qa",
+      trackId: "derecho-tech-practico",
+      level: "Datos · Privacidad",
+      topic: "Privacidad en Software, QA y Derechos del Consumidor",
+      coreFormula:
+        "Minimización + Datos Sintéticos en QA + Consentimiento Informado (Ley 1581 / GDPR)",
+      whenToUse: [
+        "Evitar fugas de PII en reportes de bugs, capturas de pantalla y entornos de staging.",
+        "Ejercer tus derechos de garantía, retracto y Habeas Data en la vida diaria.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Nunca adjuntes capturas con cédulas, tokens o tarjetas reales en tickets de Jira ni en prompts de LLM.",
+          ipaHint: "Higiene PII en QA",
+          focusTip: "Usa datos sintéticos o enmascara siempre antes de subir evidencia.",
+        },
+        {
+          phrase:
+            "En compras online en Colombia existe derecho de retracto dentro de los 5 días hábiles en bienes/servicios aplicables.",
+          ipaHint: "Estatuto del Consumidor (Ley 1480)",
+          focusTip: "Conocer tus derechos básicos ahorra dinero y tiempo ante reclamos.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Pegar logs de producción con datos personales reales en un chat público de IA.",
+          right: "Anonimizar PII/secretos antes de analizar cualquier log con herramientas externas.",
+          why: "Puede constituir una brecha de seguridad y violación contractual grave.",
+        },
+        {
+          wrong: "Reclamar verbalmente sin dejar radicado ni soporte escrito.",
+          right: "Dejar trazabilidad escrita (PQR / radicado / correo) con fecha y evidencia.",
+          why: "El radicado activa plazos legales de respuesta obligatoria.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "der-res-5",
+          category: "article",
+          title: "SIC — Estatuto del Consumidor (Ley 1480)",
+          creatorOrSource: "sic.gov.co",
+          targetSkill: "reading",
+          whyItWorks: "Resume garantía legal, retracto y reversión de pagos en comercio electrónico.",
+          activeTask: "Anota los 3 escenarios donde aplica reversión de pago o retracto.",
+        },
+        {
+          id: "der-res-6",
+          category: "article",
+          title: "GDPR Principles for Engineers",
+          creatorOrSource: "gdpr.eu",
+          targetSkill: "reading",
+          whyItWorks: "Clave al trabajar con clientes europeos o apps globales.",
+          activeTask: "Resume los 3 principios más relevantes para QA: minimización, limitación de almacenamiento y seguridad.",
+        },
+        {
+          id: "der-res-7",
+          category: "app",
+          title: "Faker.js (Datos Sintéticos)",
+          creatorOrSource: "fakerjs.dev",
+          targetSkill: "vocabulary",
+          whyItWorks: "Genera identidades y tarjetas ficticias seguras para pruebas automatizadas.",
+          activeTask: "Reemplaza datos reales de prueba por generadores sintéticos en un test.",
+        },
+        {
+          id: "der-res-8",
+          category: "news",
+          title: "IAPP Privacy News",
+          creatorOrSource: "iapp.org",
+          targetSkill: "reading",
+          whyItWorks: "Casos reales de multas por mal manejo de datos y IA.",
+          activeTask: "Lee 1 caso reciente y anota qué control técnico habría prevenido el incidente.",
+        },
+      ],
+      miniDrill: {
+        prompt: "Al reportar un bug móvil en Jira o analizar un log con un LLM, ¿qué práctica es obligatoria?",
+        options: [
+          "Adjuntar el dump completo de producción sin filtrar para facilitar la depuración.",
+          "Enmascarar PII, tokens y datos sensibles usando datos sintéticos o anonimizados.",
+          "Solo borrar el nombre pero dejar cédula y JWT intactos.",
+        ],
+        correctIndex: 1,
+        explanation: "Nunca deben exponerse datos personales reales ni credenciales en trackers de bugs o herramientas externas.",
+        srsPrompt: "¿Qué regla de privacidad aplica en QA sobre datos de prueba y logs?",
+        srsAnswer: "Minimización y datos sintéticos: nunca usar PII real ni secretos en staging, tickets de Jira o prompts de IA; anonimizar siempre antes de compartir.",
+      },
+      source: "Ley 1581, Ley 1480 & GDPR Engineering Hygiene",
+      speechLang: "es-ES",
+    },
+  ],
+
+  "portuguese-progressive": [
+    {
+      id: "pt-map-portunol-killers",
+      trackId: "portuguese-progressive",
+      level: "A1–B1",
+      topic: "Adiós Portuñol: Contracciones Obligatorias y Falsos Amigos",
+      coreFormula:
+        "em + o/a = no/na · de + o/a = do/da · por + o/a = pelo/pela",
+      whenToUse: [
+        "Hablar portugués brasileño auténtico sin traducir literal del español.",
+        "Evitar malentendidos graciosos o incómodos por falsos amigos.",
+      ],
+      realExamples: [
+        {
+          phrase: "Hoje acordei cedo, fui para o escritório de metrô e trabalhei no projeto.",
+          ipaHint: "acordei (desperté) · escritório (oficina) · no (en el)",
+          focusTip: "Nunca digas 'en el' -> siempre contrae a 'no' (em + o).",
+        },
+        {
+          phrase: "Esse prato não está esquisito, está delicioso — só o molho é diferente.",
+          ipaHint: "esquisito = raro/extraño (NO exquisito)",
+          focusTip: "La 's' intervocálica suena /z/ vibrante y 'r' inicial suena suave como /h/.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Eu trabalho em a oficina de tecnologia.",
+          right: "Eu trabalho no escritório de tecnologia.",
+          why: "'Em + a' es incorrecto sin contraer, y 'oficina' en portugués significa taller mecánico.",
+        },
+        {
+          wrong: "A comida estava muito exquisita (queriendo elogiar).",
+          right: "A comida estava deliciosa / ótima.",
+          why: "'Esquisito' significa raro o extraño en portugués.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "pt-res-1",
+          category: "podcast",
+          title: "Fala Gringo / Brasileiro Pod",
+          creatorOrSource: "Brasil (pt-BR)",
+          targetSkill: "listening",
+          whyItWorks: "Portugués brasileño natural con transcripción y explicaciones culturales.",
+          activeTask: "Escucha 8 minutos y anota 5 contracciones (no, na, do, da, pelo).",
+        },
+        {
+          id: "pt-res-2",
+          category: "song",
+          title: "Águas de Março / Garota de Ipanema",
+          creatorOrSource: "Tom Jobim & Elis Regina",
+          targetSkill: "pronunciation",
+          whyItWorks: "Excelente para interiorizar vocales nasales (-ão) y cadencia brasileña.",
+          activeTask: "Haz shadowing de 1 minuto marcando la nasalización de -ão.",
+        },
+        {
+          id: "pt-res-3",
+          category: "series",
+          title: "3% / Sintonia (Audio pt-BR + subs PT)",
+          creatorOrSource: "Netflix",
+          targetSkill: "listening",
+          whyItWorks: "Ritmo real de conversación brasileña contemporánea.",
+          activeTask: "Mira 10 minutos con subtítulos en portugués y extrae 3 expresiones cotidianas.",
+        },
+        {
+          id: "pt-res-4",
+          category: "news",
+          title: "Nexo Jornal / G1 Tecnologia",
+          creatorOrSource: "nexojornal.com.br",
+          targetSkill: "reading",
+          whyItWorks: "Vocabulario profesional claro de tecnología y actualidad.",
+          activeTask: "Lee 1 nota corta y resúmela en voz alta en 3 frases sin portuñol.",
+        },
+      ],
+      miniDrill: {
+        prompt: 'Elige la traducción correcta al portugués brasileño: "Trabajo en la oficina de desarrollo."',
+        options: [
+          "Trabalho em a oficina de desenvolvimento.",
+          "Trabalho no escritório de desenvolvimento.",
+          "Trabalho na oficina de desenvolvimento.",
+        ],
+        correctIndex: 1,
+        explanation: "'Oficina' es 'escritório' (masculino), por lo que 'em + o' se contrae obligatoriamente a 'no escritório'.",
+        srsPrompt: 'Portugués BR: "Trabajo en la oficina de tecnología y me desperté temprano hoy."',
+        srsAnswer: "Trabalho no escritório de tecnologia e acordei cedo hoje.",
+      },
+      source: "CELPE-Bras & Contrastive Portuguese for Spanish Speakers",
+      speechLang: "pt-BR",
+    },
+    {
+      id: "pt-map-workplace-b2",
+      trackId: "portuguese-progressive",
+      level: "B1–B2",
+      topic: "Portugués Profesional Tech: Reuniones, Pretérito Perfeito y Futuro",
+      coreFormula:
+        "Vou + Infinitivo (futuro natural) · Ter que / Precisar · A gente + 3ª pers. sing.",
+      whenToUse: [
+        "Participar en dailies o colaboraciones con equipos de Brasil (muy común en LATAM tech).",
+        "Sonar natural usando 'a gente' y 'vou + infinitivo' en lugar de formas rígidas.",
+      ],
+      realExamples: [
+        {
+          phrase: "A gente já corrigiu o bug no ambiente de homologação e vai subir o release amanhã.",
+          ipaHint: "A gente (= nós) + verbo en singular · homologação = staging",
+          focusTip: "En Brasil se usa 'ambiente de homologação' para staging.",
+        },
+        {
+          phrase: "Precisamos alinhar os testes automatizados antes de liberar a versão.",
+          ipaHint: "alinhar = alinear · liberar = desplegar/lanzar",
+          focusTip: "Pronuncia la 'd'/'t' antes de 'i'/'e' final con palatalización suave (/dʒi/, /tʃi/).",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "A gente vamos testar amanhã.",
+          right: "A gente vai testar amanhã.",
+          why: "'A gente' significa 'nosotros', pero siempre conjuga el verbo en 3ª persona singular (vai).",
+        },
+        {
+          wrong: "Eu tenho que hacer o teste agora.",
+          right: "Eu preciso fazer o teste agora.",
+          why: "Evita mezclar verbos en español ('hacer' -> 'fazer'); 'precisar' suena muy natural en trabajo.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "pt-res-5",
+          category: "podcast",
+          title: "Hipsters Ponto Tech",
+          creatorOrSource: "Alura (Brasil)",
+          targetSkill: "listening",
+          whyItWorks: "Podcast líder de ingeniería, QA y arquitectura en portugués brasileño.",
+          activeTask: "Escucha 10 minutos y anota 4 términos tech en portugués (homologação, implantação, etc.).",
+        },
+        {
+          id: "pt-res-6",
+          category: "article",
+          title: "Nubank Engineering Blog (PT)",
+          creatorOrSource: "building.nubank.com.br",
+          targetSkill: "reading",
+          whyItWorks: "Vocabulario real de banca móvil, QA y arquitectura en Brasil.",
+          activeTask: "Lee 1 artículo y graba un resumen de 45 segundos en portugués.",
+        },
+        {
+          id: "pt-res-7",
+          category: "app",
+          title: "YouGlish Portuguese (BR)",
+          creatorOrSource: "youglish.com/portuguese",
+          targetSkill: "pronunciation",
+          whyItWorks: "Escucha frases reales pronunciadas por brasileños nativos.",
+          activeTask: "Busca 'a gente vai' y 'homologação' y repite 5 clips.",
+        },
+        {
+          id: "pt-res-8",
+          category: "book",
+          title: "O Alquimista (Lectura fluida en PT)",
+          creatorOrSource: "Paulo Coelho",
+          targetSkill: "reading",
+          whyItWorks: "Prosa directa y accesible para ganar velocidad de lectura en portugués.",
+          activeTask: "Lee 5 páginas en voz alta cuidando la pronunciación de 'r' y vocales nasales.",
+        },
+      ],
+      miniDrill: {
+        prompt: 'Elige la frase correcta en portugués brasileño hablado: "Nosotros vamos a probar la app mañana."',
+        options: [
+          "A gente vamos testar o app amanhã.",
+          "A gente vai testar o app amanhã.",
+          "Nós vai testar o app amanhã.",
+        ],
+        correctIndex: 1,
+        explanation: "'A gente' equivale a 'nós' pero exige verbo en tercera persona singular ('vai').",
+        srsPrompt: 'Portugués BR Tech: "Nosotros ya probamos el flujo en staging y vamos a lanzar mañana."',
+        srsAnswer: "A gente já testou o fluxo em homologação e vai lançar amanhã.",
+      },
+      source: "Brazilian Tech Portuguese & CELPE-Bras B2",
+      speechLang: "pt-BR",
+    },
+  ],
+
+  "japanese-progressive": [
+    {
+      id: "jp-map-kana-particles",
+      trackId: "japanese-progressive",
+      level: "JLPT N5",
+      topic: "Base Japonés desde 0: Hiragana, Orden SOV y Partículas は / を / で",
+      coreFormula:
+        "[Tema] は + [Lugar] で + [Objeto] を + [Verbo ます] (Verbo SIEMPRE al final)",
+      whenToUse: [
+        "Construir tus primeras frases reales sin traducir el orden del español.",
+        "Preparar una base sólida de lectura antes de comenzar clases con profesor.",
+      ],
+      realExamples: [
+        {
+          phrase: "わたしは エンジニア です。にほんごを べんきょうします。",
+          ipaHint: "Watashi wa enjinia desu. Nihongo o benkyou shimasu.",
+          focusTip: "La partícula は se escribe 'ha' pero se pronuncia 'wa' cuando marca el tema.",
+        },
+        {
+          phrase: "カフェで コーヒーを のみます。",
+          ipaHint: "Kafe de koohii o nomimasu.",
+          focusTip: "'で' marca el lugar donde ocurre la acción; 'を' marca el objeto directo.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Quedarse meses estudiando solo con romaji (letras latinas).",
+          right: "Aprender Hiragana en 2 semanas y leer siempre en kana.",
+          why: "El romaji distorsiona la pronunciación y bloquea el acceso a materiales reales.",
+        },
+        {
+          wrong: "Poner el verbo en medio de la frase como en español.",
+          right: "Colocar SIEMPRE el verbo al final de la oración japonesa.",
+          why: "El japonés es estrictamente SOV (Sujeto-Objeto-Verbo).",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "jp-res-1",
+          category: "article",
+          title: "Tofugu — Learn Hiragana & Katakana Mnemonics",
+          creatorOrSource: "tofugu.com",
+          targetSkill: "reading",
+          whyItWorks: "Mnemotecnias visuales que permiten dominar Hiragana en pocos días.",
+          activeTask: "Completa 2 filas de Hiragana y haz el quiz de reconocimiento sin romaji.",
+        },
+        {
+          id: "jp-res-2",
+          category: "app",
+          title: "Bunpro / WaniKani / Anki Core",
+          creatorOrSource: "Web / Mobile",
+          targetSkill: "vocabulary",
+          whyItWorks: "Repetición espaciada especializada para kana, gramática N5 y kanji.",
+          activeTask: "Configura 10 tarjetas diarias de Hiragana/vocabulario N5.",
+        },
+        {
+          id: "jp-res-3",
+          category: "movie",
+          title: "Mi Vecino Totoro / El Viaje de Chihiro (Studio Ghibli)",
+          creatorOrSource: "Hayao Miyazaki",
+          targetSkill: "listening",
+          whyItWorks: "Japonés claro, expresivo y culturalmente rico (conecta con tu libro de Ghibli).",
+          activeTask: "Mira 10 minutos en audio original detectando saludos y partículas 'desu/masu'.",
+        },
+        {
+          id: "jp-res-4",
+          category: "podcast",
+          title: "Nihongo con Teppei (Beginner)",
+          creatorOrSource: "Teppei Sensei",
+          targetSkill: "listening",
+          whyItWorks: "Episodios de 4 minutos en japonés lento y natural desde el día 1.",
+          activeTask: "Escucha 1 episodio corto y repite en voz alta 3 frases sencillas.",
+        },
+      ],
+      miniDrill: {
+        prompt: '¿Qué partícula marca el objeto directo en "コーヒー ___ のみます" (bebo café)?',
+        options: ["は (wa)", "を (o)", "の (no)"],
+        correctIndex: 1,
+        explanation: "La partícula を (o) marca el objeto directo que recibe la acción del verbo.",
+        srsPrompt: "Japonés N5: ¿Cuál es el orden de oración y qué marcan las partículas は y を?",
+        srsAnswer: "Orden SOV (verbo siempre al final). は (wa) marca el tema y を (o) marca el objeto directo.",
+      },
+      source: "JLPT N5 Foundations & Tofugu Kana Guide",
+      speechLang: "ja-JP",
+    },
+    {
+      id: "jp-map-survival-polite",
+      trackId: "japanese-progressive",
+      level: "JLPT N5 · Viaje",
+      topic: "Frases de Supervivencia, Cortesía y Katakana en Tecnología",
+      coreFormula:
+        "すみません (Disculpa) + [Objeto] を ください (Por favor) · Katakana = préstamos extranjeros",
+      whenToUse: [
+        "Leer menús, estaciones y términos tech escritos en Katakana (アプリ = app, テスト = test).",
+        "Comunicarte con respeto básico en Japón o con un profesor nativo.",
+      ],
+      realExamples: [
+        {
+          phrase: "すみません、みずを ください。",
+          ipaHint: "Sumimasen, mizu o kudasai.",
+          focusTip: "Esta estructura sirve para pedir cualquier cosa con educación.",
+        },
+        {
+          phrase: "もう いちど おねがいします。",
+          ipaHint: "Mou ichido onegaishimasu. (Una vez más, por favor)",
+          focusTip: "Frase indispensable para aprovechar al máximo tus futuras clases con profesor.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Ignorar Katakana y estudiar solo Hiragana.",
+          right: "Aprender Katakana justo después de Hiragana.",
+          why: "Casi toda la terminología tech, menús y marcas en Japón está en Katakana.",
+        },
+        {
+          wrong: "Alargar o acortar vocales sin cuidado (ej. おばさん tía vs. おばあさん abuela).",
+          right: "Respetar la duración exacta de vocales largas y consonantes dobles (っ).",
+          why: "En japonés la duración cambia completamente el significado de la palabra.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "jp-res-5",
+          category: "article",
+          title: "NHK World — Easy Japanese (Hablemos en Japonés)",
+          creatorOrSource: "nhk.or.jp",
+          targetSkill: "listening",
+          whyItWorks: "Curso gratuito oficial con audio nativo y diálogos de vida diaria.",
+          activeTask: "Completa la lección 1 y repite las 3 frases de cortesía.",
+        },
+        {
+          id: "jp-res-6",
+          category: "app",
+          title: "Kana Quiz (Katakana Tech Words)",
+          creatorOrSource: "Web / App",
+          targetSkill: "reading",
+          whyItWorks: "Leer palabras conocidas (テスト, コーヒー, ホテル) acelera el Katakana.",
+          activeTask: "Decodifica 10 palabras de tecnología o comida escritas en Katakana.",
+        },
+        {
+          id: "jp-res-7",
+          category: "series",
+          title: "Midnight Diner (Shinya Shokudo)",
+          creatorOrSource: "Netflix",
+          targetSkill: "listening",
+          whyItWorks: "Diálogos calmados, reales y cotidianos en torno a comida y cultura japonesa.",
+          activeTask: "Identifica 3 expresiones de cortesía en un episodio.",
+        },
+        {
+          id: "jp-res-8",
+          category: "book",
+          title: "Genki I (Manual estándar N5)",
+          creatorOrSource: "The Japan Times",
+          targetSkill: "reading",
+          whyItWorks: "El estándar mundial cuando decidas continuar con profesor.",
+          activeTask: "Revisa el índice de Genki I para alinear tus primeras 5 metas con tutor.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Para qué se usa principalmente el silabario Katakana en japonés moderno?",
+        options: [
+          "Para escribir partículas gramaticales únicamente.",
+          "Para palabras extranjeras, tecnología, nombres foráneos y onomatopeyas.",
+          "Solo para textos antiguos del siglo XVIII.",
+        ],
+        correctIndex: 1,
+        explanation: "Katakana se usa para préstamos extranjeros (テスト, アプリ), marcas, nombres no japoneses y énfasis.",
+        srsPrompt: "Japonés N5: ¿Cómo pides 'una vez más, por favor' y 'agua, por favor'?",
+        srsAnswer: "もう いちど おねがいします (Mou ichido onegaishimasu) · みずを ください (Mizu o kudasai).",
+      },
+      source: "NHK Easy Japanese & JLPT N5 Survival",
+      speechLang: "ja-JP",
+    },
+  ],
+
+  "music-foundations": [
+    {
+      id: "mus-map-guitar-piano",
+      trackId: "music-foundations",
+      level: "Guitarra · Piano",
+      topic: "Iniciación Instrumental: Acordes, Ritmo con Metrónomo y Cero Tensión",
+      coreFormula:
+        "15 min diarios > 2h el domingo · Lento + Limpio + Metrónomo (60 BPM) → Luego Velocidad",
+      whenToUse: [
+        "Construir memoria muscular limpia en guitarra o piano antes de tomar clases con profesor.",
+        "Evitar el error de intentar tocar rápido con tensión y cortes de ritmo.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "En guitarra: practica 1 minuto de cambios limpios Em↔D y G↔C; en piano: progresión C–G–Am–F manos separadas.",
+          ipaHint: "Micro-práctica deliberada",
+          focusTip: "Anota tu BPM o cambios por minuto cada día para ver progreso real.",
+        },
+        {
+          phrase:
+            "Si aparece dolor agudo en muñeca o antebrazo, detente: la técnica correcta siempre se siente relajada.",
+          ipaHint: "Ergonomía musical",
+          focusTip: "Un profesor desde el mes 2–3 corrige postura antes de que se fijen vicios.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Intentar aprender guitarra, piano y canto a la vez en la misma semana.",
+          right: "Elegir 1 solo instrumento por trimestre como bloque de descompresión de 15 min.",
+          why: "El cerebro consolida patrones motores mucho mejor cuando enfoca un instrumento a la vez.",
+        },
+        {
+          wrong: "Practicar sin metrónomo frenando en cada cambio de acorde.",
+          right: "Bajar a 55–60 BPM y mantener el pulso constante sin detener la mano del ritmo.",
+          why: "El ritmo constante importa más que tocar notas perfectas fuera de tiempo.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "mus-res-1",
+          category: "app",
+          title: "JustinGuitar (Guitarra desde 0)",
+          creatorOrSource: "justinguitar.com",
+          targetSkill: "speaking",
+          whyItWorks: "El curso estructurado más probado del mundo para principiantes en guitarra.",
+          activeTask: "Completa la rutina de cambios de 1 minuto (Grade 1) durante 5 días.",
+        },
+        {
+          id: "mus-res-2",
+          category: "app",
+          title: "Musictheory.net (Teoría + Oído)",
+          creatorOrSource: "musictheory.net",
+          targetSkill: "listening",
+          whyItWorks: "Entrena lectura básica de notas, intervalos y acordes en 5 min.",
+          activeTask: "Haz 20 ejercicios de identificación de notas en el teclado.",
+        },
+        {
+          id: "mus-res-3",
+          category: "app",
+          title: "Soundbrenner / Metrónomo Digital",
+          creatorOrSource: "iOS / Android",
+          targetSkill: "pronunciation",
+          whyItWorks: "Desarrolla pulso interno real desde el primer día.",
+          activeTask: "Practica tu progresión de 4 acordes a 60 BPM durante 3 minutos seguidos.",
+        },
+        {
+          id: "mus-res-4",
+          category: "song",
+          title: "Canciones de 3–4 Acordes (Knockin' on Heaven's Door / Let It Be)",
+          creatorOrSource: "Repertorio Inicial",
+          targetSkill: "listening",
+          whyItWorks: "Tocar música real desde el mes 1 dispara la motivación.",
+          activeTask: "Acompaña el coro completo manteniendo el pulso sin parar.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cuál es la regla de oro al aprender guitarra o piano desde 0?",
+        options: [
+          "Tocar 3 horas seguidas solo los domingos a velocidad original.",
+          "Practicar 15 minutos diarios, lento con metrónomo y sin tensión, priorizando 1 instrumento a la vez.",
+          "Apretar lo más fuerte posible las cuerdas o teclas.",
+        ],
+        correctIndex: 1,
+        explanation: "La consistencia diaria corta con metrónomo y relajación crea memoria muscular limpia sin lesiones.",
+        srsPrompt: "¿Por qué 15 min diarios lento con metrónomo superan a 2h el fin de semana en música?",
+        srsAnswer: "La memoria motora se consolida durante el sueño entre sesiones cortas; el metrónomo lento fija precisión y evita fijar errores y tensión.",
+      },
+      source: "JustinGuitar Grade 1 & Foundational Piano Pedagogy",
+      speechLang: "es-ES",
+    },
+    {
+      id: "mus-map-canto-salud",
+      trackId: "music-foundations",
+      level: "Canto · Salud Vocal",
+      topic: "Canto desde 0: Respiración, Apoyo y Cuidado de la Voz",
+      coreFormula:
+        "Calentamiento (Lip Trills 5m) + Respiración Baja + Cero Tensión de Garganta",
+      whenToUse: [
+        "Preparar la voz antes de cantar o antes de presentaciones largas (sinergia con Oratoria).",
+        "Construir oído y afinación básica antes de tomar clases con vocal coach.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Antes de cantar cualquier canción, haz 5 minutos de lip trills suaves en tu rango cómodo.",
+          ipaHint: "Tracto vocal semi-ocluido (SOVT)",
+          focusTip: "Reduce la presión sobre las cuerdas vocales y equilibra el flujo de aire.",
+        },
+        {
+          phrase:
+            "Si sientes ardor, carraspera o tensión en el cuello, baja el volumen y descansa la voz.",
+          ipaHint: "Regla de salud vocal",
+          focusTip: "Cantar bien nunca duele; el esfuerzo en garganta indica que necesitas ajuste con profesor.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Intentar imitar notas agudas gritando desde la garganta sin calentar.",
+          right: "Calentar con ejercicios SOVT (lip trills / pajilla) y trabajar primero tu rango medio cómodo.",
+          why: "Gritar desde la garganta causa fatiga vocal y riesgo de disfonía.",
+        },
+        {
+          wrong: "Levantar los hombros al inhalar antes de cada frase.",
+          right: "Inhalar expandiendo costillas bajas y abdomen de forma relajada.",
+          why: "La respiración clavicular tensa el cuello y acorta el aire disponible.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "mus-res-5",
+          category: "app",
+          title: "Vocal Pitch Monitor / Vanido",
+          creatorOrSource: "iOS / Android",
+          targetSkill: "pronunciation",
+          whyItWorks: "Muestra visualmente si estás afinando por arriba o por abajo de la nota.",
+          activeTask: "Sostén 5 notas cómodas verificando afinación estable sin vibrato forzado.",
+        },
+        {
+          id: "mus-res-6",
+          category: "article",
+          title: "Ejercicios SOVT (Lip Trills & Straw Phonation)",
+          creatorOrSource: "Fonoaudiología / Pedagogía Vocal",
+          targetSkill: "reading",
+          whyItWorks: "Técnica con mayor respaldo científico para calentar sin lastimar la voz.",
+          activeTask: "Haz 3 minutos de lip trills antes de cantar o antes de una charla importante.",
+        },
+        {
+          id: "mus-res-7",
+          category: "song",
+          title: "Canciones en Rango Medio Cómodo (Acústico)",
+          creatorOrSource: "Repertorio Inicial",
+          targetSkill: "listening",
+          whyItWorks: "Permite trabajar afinación y fraseo sin forzar agudos.",
+          activeTask: "Graba 1 estrofa con el celular y evalúa afinación y relajación.",
+        },
+        {
+          id: "mus-res-8",
+          category: "podcast",
+          title: "The Naked Vocalist Podcast",
+          creatorOrSource: "Vocal Coaching",
+          targetSkill: "listening",
+          whyItWorks: "Explica salud vocal, técnica real y cómo elegir un buen profesor de canto.",
+          activeTask: "Anota 3 preguntas clave para tu primera clase con vocal coach.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Qué debes hacer si al practicar canto por tu cuenta sientes tensión o picazón en la garganta?",
+        options: [
+          "Empujar más aire y subir el volumen para 'romper el bloqueo'.",
+          "Detenerte, hidratarte, descansar la voz y trabajar rango cómodo/SOVT hasta revisarlo con profesor.",
+          "Seguir cantando 30 minutos más para acostumbrar la garganta.",
+        ],
+        correctIndex: 1,
+        explanation: "La tensión o molestia en garganta es señal de sobreesfuerzo; descansar y corregir técnica evita lesiones.",
+        srsPrompt: "¿Cuáles son los 3 pilares de práctica segura al iniciar canto desde 0?",
+        srsAnswer: "1) Calentamiento SOVT (lip trills 5 min), 2) Respiración costo-diafragmática sin subir hombros, 3) Cero dolor/tensión de garganta (parar si molesta).",
+      },
+      source: "Healthy Vocal Pedagogy (SOVT) & Beginner Voice Care",
+      speechLang: "es-ES",
+    },
+  ],
+
+  "negotiation-influence": [
+    {
+      id: "neg-map-salary-batna",
+      trackId: "negotiation-influence",
+      level: "Alto ROI",
+      topic: "Negociación Salarial y Ejecutiva: BATNA, Anclaje y Preguntas Calibradas",
+      coreFormula:
+        "Preparación (BATNA + Datos de Mercado) + Empatía Táctica + Preguntas Calibradas ('¿Cómo...?')",
+      whenToUse: [
+        "Negociar una oferta laboral en USD/COP, un aumento o un ascenso a Staff/Lead.",
+        "Defender presupuesto de herramientas QA o plazos realistas con directivos.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "I'm really excited about the team and scope. Based on market benchmarks for Senior Mobile QA and the impact we discussed, how can we bridge the gap toward $X?",
+          ipaHint: "Agradecimiento + Datos + Pregunta Calibrada",
+          focusTip: "Convierte la negociación en un problema conjunto, nunca en un pulso de egos.",
+        },
+        {
+          phrase:
+            "Antes de dar un número en la primera llamada, pregunta cuál es la banda presupuestada para el rol.",
+          ipaHint: "Evitar anclaje prematuro",
+          focusTip: "Conocer la banda primero evita quedar muy por debajo del presupuesto real.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Aceptar la primera oferta por miedo a que la retiren.",
+          right: "Pedir 24–48 horas para revisarla y presentar una contraoferta respetuosa basada en valor.",
+          why: "Las empresas serias esperan negociación profesional y rara vez dan su tope en la primera cifra.",
+        },
+        {
+          wrong: "Negociar solo salario base ignorando bono, PTO, equity o revisión a 6 meses.",
+          right: "Negociar el paquete total (Total Compensation + palancas no monetarias).",
+          why: "Cuando la banda base es rígida, las demás palancas suelen tener margen real.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "neg-res-1",
+          category: "book",
+          title: "Never Split the Difference",
+          creatorOrSource: "Chris Voss",
+          targetSkill: "reading",
+          whyItWorks: "Técnicas concretas: mirroring, labeling y preguntas calibradas ('How am I supposed to do that?').",
+          activeTask: "Practica 2 etiquetas emocionales ('Parece que el presupuesto de este Q está ajustado...') en una conversación real.",
+        },
+        {
+          id: "neg-res-2",
+          category: "article",
+          title: "Patrick McKenzie (patio11) — Salary Negotiation for Engineers",
+          creatorOrSource: "kalzumeus.com",
+          targetSkill: "reading",
+          whyItWorks: "El artículo de mayor ROI económico para ingenieros de software.",
+          activeTask: "Redacta tu plantilla personal de respuesta a '¿Cuál es tu expectativa salarial?'.",
+        },
+        {
+          id: "neg-res-3",
+          category: "book",
+          title: "Thinking, Fast and Slow",
+          creatorOrSource: "Daniel Kahneman",
+          targetSkill: "reading",
+          whyItWorks: "Desmonta sesgos de anclaje, aversión a la pérdida y exceso de confianza.",
+          activeTask: "Anota 2 sesgos que hayas visto en decisiones de producto o releases.",
+        },
+        {
+          id: "neg-res-4",
+          category: "app",
+          title: "Levels.fyi / Glassdoor Market Benchmarks",
+          creatorOrSource: "Web",
+          targetSkill: "vocabulary",
+          whyItWorks: "Sustituye suposiciones por rangos salariales verificables.",
+          activeTask: "Documenta el rango p50–p75 de Senior QA / SDET para tu mercado objetivo.",
+        },
+      ],
+      miniDrill: {
+        prompt: "Recibes una buena oferta laboral pero 12% debajo de tu objetivo. ¿Cuál es la mejor jugada?",
+        options: [
+          "Aceptar en la misma llamada para no parecer ambicioso.",
+          "Agradecer con entusiasmo, pedir 24–48h y enviar una contraoferta respetuosa anclada en datos y valor.",
+          "Rechazarla de inmediato sin explicar tu rango.",
+        ],
+        correctIndex: 1,
+        explanation: "Pedir tiempo y negociar con datos y tono colaborativo maximiza la compensación manteniendo excelente relación.",
+        srsPrompt: "¿Qué es el BATNA y cómo usar preguntas calibradas en una negociación salarial?",
+        srsAnswer: "BATNA es tu Mejor Alternativa a un Acuerdo Negociado (te da calma y poder). Preguntas calibradas ('¿Cómo podríamos cerrar la brecha hacia $X?') invitan al otro a co-crear la solución.",
+      },
+      source: "Never Split the Difference, Getting to Yes & Tech Salary Negotiation",
+      speechLang: "en-US",
+    },
+    {
+      id: "neg-map-decisions-biases",
+      trackId: "negotiation-influence",
+      level: "Decisiones",
+      topic: "Toma de Decisiones Bajo Incertidumbre (Pre-Mortem y Sesgos)",
+      coreFormula:
+        "Decisión Reversible (rápida) vs. Irreversible (Pre-Mortem + 2º orden)",
+      whenToUse: [
+        "Decidir cambios de trabajo, arquitectura técnica o compras grandes sin arrepentimiento.",
+        "Evitar la falacia del costo hundido en proyectos o herramientas que ya no funcionan.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Pre-Mortem: imagina que dentro de 6 meses esta decisión fracasó por completo; lista hoy las 3 causas más probables.",
+          ipaHint: "Antídoto contra exceso de optimismo",
+          focusTip: "Detecta riesgos ciegos antes de comprometer tiempo o dinero.",
+        },
+        {
+          phrase:
+            "Distingue decisiones Tipo 1 (irreversibles, analizar bien) de Tipo 2 (reversibles, decidir rápido y ajustar).",
+          ipaHint: "One-way vs. Two-way doors",
+          focusTip: "Evita parálisis de análisis en decisiones fáciles de revertir.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Seguir invirtiendo meses en un framework roto 'porque ya le invertimos mucho tiempo'.",
+          right: "Evaluar solo costos y beneficios futuros (ignorar el costo hundido).",
+          why: "El tiempo ya gastado no vuelve; lo único que importa es el retorno desde hoy.",
+        },
+        {
+          wrong: "Tratar una decisión reversible con la misma lentitud que una hipoteca.",
+          right: "Decidir rápido en puertas bidireccionales y reservar análisis profundo para las irreversibles.",
+          why: "Aumenta tu velocidad de aprendizaje y reduce fatiga decisional.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "neg-res-5",
+          category: "book",
+          title: "Thinking in Bets",
+          creatorOrSource: "Annie Duke",
+          targetSkill: "reading",
+          whyItWorks: "Separa la calidad de una decisión de la suerte del resultado (resulting).",
+          activeTask: "Aplica un Pre-Mortem de 5 minutos a una decisión importante de este trimestre.",
+        },
+        {
+          id: "neg-res-6",
+          category: "article",
+          title: "Farnam Street — Mental Models & Second-Order Thinking",
+          creatorOrSource: "fs.blog",
+          targetSkill: "reading",
+          whyItWorks: "Herramientas prácticas para ver consecuencias de segundo orden.",
+          activeTask: "Evalúa una decisión actual preguntando '¿Y después qué?' dos veces.",
+        },
+        {
+          id: "neg-res-7",
+          category: "podcast",
+          title: "The Knowledge Project",
+          creatorOrSource: "Shane Parrish",
+          targetSkill: "listening",
+          whyItWorks: "Entrevistas profundas sobre criterio, liderazgo y decisiones.",
+          activeTask: "Escucha 15 minutos y anota 1 modelo mental aplicable esta semana.",
+        },
+        {
+          id: "neg-res-8",
+          category: "app",
+          title: "Decision Journal (Nota Cornell)",
+          creatorOrSource: "Mastery Hub",
+          targetSkill: "vocabulary",
+          whyItWorks: "Registrar por qué decidiste algo antes de saber el resultado mejora tu criterio exponencialmente.",
+          activeTask: "Crea 1 entrada de Decision Journal para tu próxima decisión relevante.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Para qué sirve un ejercicio de Pre-Mortem antes de tomar una decisión importante?",
+        options: [
+          "Para justificar por qué la decisión no puede fallar.",
+          "Para asumir que ya fracasó en el futuro e identificar hoy los riesgos ocultos y mitigaciones.",
+          "Para posponer indefinidamente la decisión.",
+        ],
+        correctIndex: 1,
+        explanation: "El Pre-Mortem reduce el sesgo de optimismo al obligarte a imaginar modos concretos de fallo antes de ejecutar.",
+        srsPrompt: "¿Cuál es la diferencia entre decisiones Tipo 1 y Tipo 2 y qué es un Pre-Mortem?",
+        srsAnswer: "Tipo 1 son irreversibles (exigen análisis y Pre-Mortem); Tipo 2 son reversibles (decidir rápido). Pre-Mortem: imaginar que ya falló para detectar causas de riesgo hoy.",
+      },
+      source: "Decision Theory, Pre-Mortem & Behavioral Economics",
+      speechLang: "es-ES",
+    },
+  ],
+
+  "health-sleep-energy": [
+    {
+      id: "health-map-sleep-focus",
+      trackId: "health-sleep-energy",
+      level: "Sueño · Cognición",
+      topic: "Arquitectura del Sueño y Consolidación de Memoria",
+      coreFormula:
+        "Luz Solar AM + Corte Cafeína (8–10h antes) + Horario Regular = 7–8h de Sueño Reparador",
+      whenToUse: [
+        "Mejorar retención de idiomas/técnica (la memoria se consolida durmiendo) y foco sin ansiedad.",
+        "Recuperar energía mental constante en semanas exigentes de ingeniería.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Tomar 10 minutos de luz natural al despertar sincroniza el reloj circadiano para producir melatonina esa noche.",
+          ipaHint: "Ancla circadiana",
+          focusTip: "Tan importante como la hora de acostarte es mantener fija la hora de despertar.",
+        },
+        {
+          phrase:
+            "La cafeína tiene vida media de ~5–6 horas: un café a las 5 p.m. sigue activo en tu cerebro a las 11 p.m.",
+          ipaHint: "Profundidad de sueño",
+          focusTip: "Aunque logres dormir, la cafeína tardía recorta la fase de sueño profundo.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Dormir 5 horas entre semana intentando 'compensar' con café y trasnocho.",
+          right: "Proteger un bloque estable de 7–8 horas y usar el Modo 10 min los días de energía baja.",
+          why: "La privación crónica de sueño reduce atención, paciencia y retención de memoria.",
+        },
+        {
+          wrong: "Revisar trabajo o pantallas brillantes en la cama hasta quedar rendido.",
+          right: "Bajar luz 45 min antes y cerrar el día con lectura ligera en papel o Kindle sin brillo alto.",
+          why: "Reduce la latencia del sueño y evita rumiación laboral nocturna.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "health-res-1",
+          category: "book",
+          title: "Why We Sleep (Por qué dormimos)",
+          creatorOrSource: "Matthew Walker",
+          targetSkill: "reading",
+          whyItWorks: "Explica con claridad cómo el sueño consolida el aprendizaje y la salud metabólica.",
+          activeTask: "Aplica 2 hábitos del libro durante 7 días (horario fijo + corte de cafeína).",
+        },
+        {
+          id: "health-res-2",
+          category: "article",
+          title: "CDC / Sleep Foundation — Healthy Sleep Habits",
+          creatorOrSource: "sleepfoundation.org",
+          targetSkill: "reading",
+          whyItWorks: "Guía práctica basada en evidencia médica sin pseudociencia.",
+          activeTask: "Evalúa tu dormitorio (oscuridad, temperatura, ruido) y corrige 1 factor hoy.",
+        },
+        {
+          id: "health-res-3",
+          category: "podcast",
+          title: "Huberman Lab — Sleep Toolkit",
+          creatorOrSource: "Andrew Huberman",
+          targetSkill: "listening",
+          whyItWorks: "Protocolo accionable de luz matutina, cafeína y temperatura.",
+          activeTask: "Escucha el resumen del toolkit y fija tu hora límite diaria de cafeína.",
+        },
+        {
+          id: "health-res-4",
+          category: "app",
+          title: "Apple Health / Alarma de Descanso (Bedtime)",
+          creatorOrSource: "iOS / Android",
+          targetSkill: "vocabulary",
+          whyItWorks: "Un recordatorio 45 min antes de dormir evita que la noche se escape en pantallas.",
+          activeTask: "Configura tu alarma automática de 'Preparar descanso' para toda la semana.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Por qué el sueño de calidad es crítico para aprender inglés, programación o música?",
+        options: [
+          "Solo sirve para descansar los músculos; la memoria no cambia.",
+          "Durante el sueño profundo y REM el cerebro consolida las memorias declarativas y motoras practicadas en el día.",
+          "Porque dormir menos de 5 horas acelera el repaso espaciado.",
+        ],
+        correctIndex: 1,
+        explanation: "El sueño consolida tanto recuerdos conceptuales (SRS/idiomas) como habilidades motoras (instrumentos).",
+        srsPrompt: "¿Cuáles son las 3 palancas de mayor impacto para proteger el sueño reparador?",
+        srsAnswer: "1) Horario fijo al despertar + luz solar matutina, 2) Cortar cafeína 8–10h antes de dormir, 3) Bajar pantallas/luz 45 min antes de acostarte.",
+      },
+      source: "Sleep Foundation & Evidence-Based Sleep Hygiene (No sustituye consulta médica)",
+      speechLang: "es-ES",
+    },
+    {
+      id: "health-map-strength-ergonomics",
+      trackId: "health-sleep-energy",
+      level: "Fuerza · Ergonomía",
+      topic: "Fuerza Sostenible, Nutrición Simple y Ergonomía en Trabajo Remoto",
+      coreFormula:
+        "Fuerza (2–3x/sem) + Pasos (7k–8k/día) + Proteína/Fibra + Pausas Activas 50/5",
+      whenToUse: [
+        "Prevenir dolores de cuello/espalda y bajones de energía por trabajar 8h frente a pantalla.",
+        "Mantener condición física sin rutinas extremas imposibles de sostener.",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Tres sesiones de 35 minutos de fuerza básica (empuje, tracción, pierna, core) generan el 80% del beneficio de salud.",
+          ipaHint: "Pareto del ejercicio",
+          focusTip: "La constancia moderada vence siempre a las rutinas extremas que abandonas al mes.",
+        },
+        {
+          phrase:
+            "Aplica la regla 20-20-20 para la vista y levántate 3 minutos cada hora para caminar o estirar cadera y hombros.",
+          ipaHint: "Higiene de escritorio remoto",
+          focusTip: "Protege visión, postura cervical y circulación en jornadas largas.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Esperar a tener 2 horas libres diarias para empezar a hacer ejercicio.",
+          right: "Bloquear 3 sesiones de 30–40 min por semana + caminatas cortas tras almorzar.",
+          why: "El perfeccionismo es el principal enemigo de la constancia física.",
+        },
+        {
+          wrong: "Trabajar encorvado en laptop baja durante 8 horas seguidas.",
+          right: "Subir el monitor a la altura de los ojos y usar teclado/mouse externos.",
+          why: "Previene tensión cervical crónica y fatiga visual.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "health-res-5",
+          category: "article",
+          title: "WHO — Physical Activity & Sedentary Behaviour Guidelines",
+          creatorOrSource: "who.int",
+          targetSkill: "reading",
+          whyItWorks: "Estándar médico global: 150 min aeróbico + 2 días de fuerza por semana.",
+          activeTask: "Agenda tus 2–3 bloques semanales de fuerza en el calendario.",
+        },
+        {
+          id: "health-res-6",
+          category: "book",
+          title: "Outlive (Sin Límites)",
+          creatorOrSource: "Peter Attia",
+          targetSkill: "reading",
+          whyItWorks: "Marco sólido de fuerza, zona 2, estabilidad y longevidad práctica.",
+          activeTask: "Define tu rutina mínima viable de 4 ejercicios base.",
+        },
+        {
+          id: "health-res-7",
+          category: "app",
+          title: "Strong / Hevy (Registro simple de fuerza)",
+          creatorOrSource: "iOS / Android",
+          targetSkill: "vocabulary",
+          whyItWorks: "Registrar cargas y repeticiones asegura sobrecarga progresiva sin adivinar.",
+          activeTask: "Registra 1 sesión corta de cuerpo completo esta semana.",
+        },
+        {
+          id: "health-res-8",
+          category: "article",
+          title: "Mayo Clinic — Office Ergonomics Guide",
+          creatorOrSource: "mayoclinic.org",
+          targetSkill: "reading",
+          whyItWorks: "Checklist visual de 5 minutos para ajustar silla, monitor y muñecas.",
+          activeTask: "Verifica altura de pantalla, apoyo lumbar y distancia de brazos hoy.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Qué hábito tiene mayor retorno sostenible para contrarrestar 8 horas diarias de trabajo remoto en escritorio?",
+        options: [
+          "Entrenar 3 horas extremas una sola vez cada dos semanas.",
+          "Combinar 2–3 sesiones cortas de fuerza semanales, pausas activas cada hora y ergonomía de monitor.",
+          "Saltarse comidas para trabajar sin pausas.",
+        ],
+        correctIndex: 1,
+        explanation: "La combinación de fuerza regular, movimiento frecuente y ergonomía protege salud metabólica, postura y energía mental.",
+        srsPrompt: "¿Cuál es la fórmula Pareto de salud física para trabajo remoto en escritorio?",
+        srsAnswer: "2–3 sesiones cortas de fuerza/semana + 7k–8k pasos diarios + pausas activas cada hora + monitor a altura de ojos.",
+      },
+      source: "WHO Guidelines & Office Ergonomics (No sustituye orientación médica)",
+      speechLang: "es-ES",
     },
   ],
 };

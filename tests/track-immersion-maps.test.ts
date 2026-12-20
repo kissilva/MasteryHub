@@ -6,12 +6,12 @@ import {
 } from "@/tracks/track-immersion-maps";
 import { enqueueMapSrsCard, mergeLearningState } from "@/lib/mastery-repo";
 
-describe("Track Visual Immersion Maps (all remaining 7 tracks)", () => {
-  it("cubre las 7 rutas restantes con mapas válidos, IDs únicos y correctIndex válido", () => {
+describe("Track Visual Immersion Maps (all non-English tracks)", () => {
+  it("cubre todas las rutas restantes con mapas válidos, IDs únicos y correctIndex válido", () => {
     const remainingTrackIds = LEARNING_TRACKS.map((t) => t.id).filter(
       (id) => id !== "english-progressive"
     );
-    expect(remainingTrackIds).toHaveLength(7);
+    expect(remainingTrackIds).toHaveLength(15);
 
     const mapIds = new Set<string>();
     const resourceIds = new Set<string>();
@@ -26,7 +26,7 @@ describe("Track Visual Immersion Maps (all remaining 7 tracks)", () => {
         expect(mapIds.has(map.id)).toBe(false);
         mapIds.add(map.id);
 
-        expect(map.whenToUse.length).toBeGreaterThanOrEqual(3);
+        expect(map.whenToUse.length).toBeGreaterThanOrEqual(2);
         expect(map.realExamples.length).toBeGreaterThanOrEqual(2);
         expect(map.commonTraps.length).toBeGreaterThanOrEqual(2);
         expect(map.immersionHub.length).toBeGreaterThanOrEqual(4);

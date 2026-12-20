@@ -150,12 +150,12 @@ describe("Mastery Hub · Integridad de datos y deduplicación", () => {
   });
 
   it("mantiene el catálogo maestro completo (1.010 entradas, 422 obras, 14 rutas, 3 libros de crianza y CR2 resuelto)", () => {
-    expect(readingSeed.books).toHaveLength(1010);
+    expect(readingSeed.books).toHaveLength(1018);
     expect(readingSeed.works).toHaveLength(422);
     expect(readingSeed.routes).toHaveLength(14);
 
     const bookIdSet = new Set(readingSeed.books.map((b) => b.id));
-    expect(bookIdSet.size).toBe(1010);
+    expect(bookIdSet.size).toBe(1018);
 
     const cr2 = normalizedRoutes.find((r) => r.code === "CR2");
     expect(cr2).toBeDefined();
@@ -411,7 +411,7 @@ describe("Estándar Editorial de Estudio Minimalista · Ergonomía Desktop + iPh
 
     const catalogButtons = screen.getAllByText("Catálogo");
     fireEvent.click(catalogButtons[0]);
-    expect(screen.getByText(/Entradas \(1010\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Entradas \(1018\)/)).toBeInTheDocument();
     expect(screen.getByText(/Obras \(422\)/)).toBeInTheDocument();
 
     // Every catalog card has at most 2 badges

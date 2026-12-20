@@ -7,6 +7,7 @@ import { aiQualityEvalsTrack } from "./ai-quality-evals";
 import { qaAutomationDevopsTrack } from "./qa-automation-devops";
 import { germanProgressiveTrack } from "./german-progressive";
 import { oratoryVocalPresenceTrack } from "./oratory-vocal-presence";
+import { BACKLOG_LEARNING_TRACKS } from "./backlog-tracks";
 
 /**
  * Central Track Registry.
@@ -22,6 +23,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
   systemsArchitectureTrack,
   oratoryVocalPresenceTrack,
   germanProgressiveTrack,
+  ...BACKLOG_LEARNING_TRACKS,
 ];
 
 export function getTrackById(trackId: string): LearningTrack | undefined {
