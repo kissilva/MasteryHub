@@ -2,16 +2,16 @@
 
 ## Persistencia
 
-- **Estado local:** `src/lib/mastery-repo.ts` guarda `MasteryWorkspaceState` en `localStorage` bajo `mastery_hub_unified_state_v2`.
-- **Evaluaciones de tracks:** `learning.trackGapLog` y `learning.trackSrsCards` guardan brechas y tarjetas creadas por evaluaciones reprobadas o enviadas desde los mapas visuales de cualquier track y el Interview Playbook C1 (Caja 1 Leitner, deduplicadas por `id`/`mapId` o `front`). `learning.englishImmersionTasks`, `learning.trackImmersionTasks`, `learning.interviewChecklist` y `learning.tenMinuteSessions` persisten checklists y sesiones de Modo 10 min sin deuda acumulada. Son campos aditivos del JSON existente; estados locales/remotos anteriores se completan con listas/objetos vacíos al cargar.
-- **Carga inicial:** usa semilla JSON (`public/data/reading-seed.json`) y contenido embebido; los datos locales tienen fallback seguro.
-- **Sincronización:** `src/lib/mastery-repo.ts` carga/guarda libros, trabajos, rutas, sesiones, playbooks, notas Cornell y estado de aprendizaje en Supabase.
+- **Estado local:** `src/lib/mastery-repo.ts` guarda `MasteryWorkspaceState` en `localStorage` bajo `mastery_hub_unified_state_v2`. La preferencia manual de dispositivo (`iphone` | `mac`) se guarda aparte en `mastery_hub_device_override_v1` (`src/hooks/useDeviceContext.tsx`).
+- **Evaluaciones, SRS y Academia Guiada:** `learning.trackGapLog` y `learning.trackSrsCards` guardan brechas y tarjetas creadas por evaluaciones reprobadas, diagnósticos, mapas visuales, Interview Playbook C1 o aprendizajes de lectura (Caja 1 Leitner, deduplicadas por `id`/`mapId` o `front`; repaso activo mediante `reviewSrsCard()` en `SrsReviewPanel.tsx`). Campos aditivos: `learning.activeTrackIds` (máx. 2 tracks activos editables), `learning.guidedResourceTasks` (micro-tareas multimedia), `learning.lessonQuizPassed`, `learning.bookTrackLinks`, `learning.englishImmersionTasks`, `learning.trackImmersionTasks`, `learning.interviewChecklist` y `learning.tenMinuteSessions`. Estados locales/remotos anteriores se completan con valores por defecto al cargar.
+- **Carga inicial:** usa semilla JSON (`public/data/reading-seed.json`, 1.140 entradas, 548 obras, 106 rutas) y contenido embebido; los datos locales tienen fallback seguro y merge no destructivo vía `mergeCatalogByKey`.
+- **Sincronización:** `src/lib/mastery-repo.ts` carga/guarda libros, trabajos, rutas, sesiones, playbooks, notas Cornell y estado de aprendizaje en Supabase (`syncCatalogSeedToSupabase` permite sincronizar en 1 clic el catálogo nuevo desde `AuthDialog.tsx`).
 - **Supabase:** cliente en `src/lib/supabase.ts`; esquema `mastery`, tablas `books`, `works`, `reading_routes`, `reading_sessions`, `playbooks`, `cornell_notes`, `learning_state`; auth con sesión persistida.
 - **Sincronización UI:** `syncMode` puede ser `supabase` o `local` (`SyncMode` en `src/lib/types.ts`).
 
 ## Interfaces principales
 
-- `LearningTrack`, `TrackLevel`, `Module`, `ActionableLab`: rutas, módulos y prácticas concretas de 20–30 min en `src/types/learning.ts`; registro central en `src/tracks/index.ts`.
+- `LearningTrack`, `TrackLevel`, `Module`, `GuidedLesson`, `GuidedDeepDive`, `GuidedResource`, `ActionableLab`: rutas, módulos, lecciones guiadas (`Dummy → Experto`, `deviceTarget`, `estimatedMinutes`, `energyLevel`, 8 categorías multimedia con `activeTask` obligatoria) y prácticas de 20–30 min en `src/types/learning.ts`; registro central en `src/tracks/index.ts`.
 - `LearningStateData` / `MasteryWorkspaceState`: progreso de aprendizaje y estado unificado en `src/lib/types.ts`.
 - `ReadingSession`, `BookItem`, `WorkItem`, `ReadingRouteItem`: progreso y catálogo de lectura.
 - `TrackProgress` / `UserProgressStore`: progreso avanzado por track, actividades, módulos desbloqueados y dominio.
@@ -36,8 +36,8 @@
 
 ## Configuración de IA
 
-- El endpoint serverless `api/evaluate.ts` usa Gemini con `GEMINI_API_KEY` configurada solo en el entorno servidor.
-- Los prompts viven como datos tipados: `evaluatorSystemPrompt` por track y `assessmentPrompt` por módulo; el track AI for QA usa rúbricas ponderadas almacenadas con sus módulos.
+- El endpoint serverless `api/evaluate.ts` usa Gemini con `GEMINI_API_KEY` configurada solo en el entorno servidor y soporta todos los tracks (`ai-for-qa-roadmap`, `istqb-path`, `GuidedLesson` y cualquier módulo con `assessmentPrompt`).
+- Los prompts viven como datos tipados: `evaluatorSystemPrompt` por track y `assessmentPrompt` / `rubricCriteria` (suma 100%) por módulo/lección.
 - Las respuestas de evaluación se validan con Zod antes de persistir progreso. No usar `any`.
-- El track AI for QA aprueba al alcanzar 80/100; el servidor calcula el puntaje ponderado y nunca confía en un puntaje de aprobación enviado por el cliente.
+- Las lecciones gated aprueban únicamente al alcanzar >= 80/100; el servidor calcula el puntaje ponderado y nunca confía en un puntaje de aprobación enviado por el cliente. Al reprobar, se generan automáticamente `GapLogEntry` y `SrsCard` en Caja 1 Leitner.
 - Cambios del proveedor, modelo o límites de generación requieren aprobación HITL.
