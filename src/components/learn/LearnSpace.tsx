@@ -49,6 +49,7 @@ import {
 import {
   enqueueMapSrsCard,
   hasMatchingMapSrsCard,
+  reviewSrsCard,
 } from "@/lib/mastery-repo";
 import {
   buildRemediationArtifacts,
@@ -61,7 +62,10 @@ import {
 } from "@/components/learn/EnglishVisualMapCard";
 import { TrackVisualMapCard } from "@/components/learn/TrackVisualMapCard";
 import { EnglishCefrCurriculumView } from "@/components/learn/EnglishCefrCurriculumView";
+import { GuidedLessonView } from "@/components/learn/GuidedLessonView";
+import { PhilosophyPanel } from "@/components/learn/PhilosophyPanel";
 import { QaInterviewPlaybookView } from "@/components/learn/QaInterviewPlaybookView";
+import { SrsReviewPanel } from "@/components/learn/SrsReviewPanel";
 import { PlaybookMarkdown } from "@/components/learn/PlaybookMarkdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -130,7 +134,11 @@ export function LearnSpace({
   const [selectedProgramModId, setSelectedProgramModId] = useState(
     AUTOMATION_PROGRAM.modules[0].id
   );
-  const [selectedTrackId, setSelectedTrackId] = useState(LEARNING_TRACKS[0].id);
+  const [selectedTrackId, setSelectedTrackId] = useState(
+    focusedTargetId && LEARNING_TRACKS.some((t) => t.id === focusedTargetId)
+      ? focusedTargetId
+      : LEARNING_TRACKS[0].id
+  );
   const [selectedModuleIdByTrack, setSelectedModuleIdByTrack] = useState<
     Record<string, string>
   >({});
@@ -251,6 +259,47 @@ export function LearnSpace({
         [resourceId]: !prev.englishImmersionTasks?.[resourceId],
       },
     }));
+  }
+
+  function toggleGuidedResourceTask(resourceId: string) {
+    onUpdateLearning((prev) => ({
+      ...prev,
+      guidedResourceTasks: {
+        ...(prev.guidedResourceTasks ?? {}),
+        [resourceId]: !prev.guidedResourceTasks?.[resourceId],
+      },
+    }));
+  }
+
+  function markGuidedQuizPassed(lessonId: string) {
+    onUpdateLearning((prev) => ({
+      ...prev,
+      lessonQuizPassed: {
+        ...(prev.lessonQuizPassed ?? {}),
+        [lessonId]: true,
+      },
+    }));
+  }
+
+  function toggleActiveTrackPin(trackId: string) {
+    onUpdateLearning((prev) => {
+      const current =
+        prev.activeTrackIds && prev.activeTrackIds.length > 0
+          ? prev.activeTrackIds
+          : ["ai-for-qa-roadmap", "english-progressive"];
+      if (current.includes(trackId)) {
+        if (current.length <= 1) return prev;
+        return {
+          ...prev,
+          activeTrackIds: current.filter((id) => id !== trackId),
+        };
+      }
+      const next = [...current, trackId].slice(-MAX_ACTIVE_TRACKS);
+      return {
+        ...prev,
+        activeTrackIds: next,
+      };
+    });
   }
 
   function toggleTrackImmersionTask(resourceId: string) {
@@ -416,6 +465,35 @@ export function LearnSpace({
     }));
     setReflApplied("");
     setReflStrengthen("");
+  }
+
+  // --- SECTION: SRS LEITNER REVIEW ---
+  if (section === "srs") {
+    return (
+      <SrsReviewPanel
+        cards={learning.trackSrsCards ?? []}
+        gaps={learning.trackGapLog ?? []}
+        onReviewCard={(cardId, remembered) =>
+          onUpdateLearning((prev) => ({
+            ...prev,
+            trackSrsCards: reviewSrsCard(prev.trackSrsCards, cardId, remembered),
+          }))
+        }
+        onToggleGapResolved={(gapId) =>
+          onUpdateLearning((prev) => ({
+            ...prev,
+            trackGapLog: (prev.trackGapLog ?? []).map((g) =>
+              g.id === gapId ? { ...g, resolved: !g.resolved } : g
+            ),
+          }))
+        }
+      />
+    );
+  }
+
+  // --- SECTION: PHILOSOPHY & SYSTEM ---
+  if (section === "philosophy") {
+    return <PhilosophyPanel />;
   }
 
   // --- SECTION: PROGRAMS & CAREER ---
@@ -1002,7 +1080,9 @@ export function LearnSpace({
 
     const activeModDone = activeMod ? masteredIds.includes(activeMod.id) : false;
     const activeModRequiresEvaluation = activeMod
-      ? isAiForQaTrack || Boolean(activeMod.rubricCriteria)
+      ? isAiForQaTrack ||
+        Boolean(activeMod.rubricCriteria) ||
+        Boolean(activeMod.guidedLesson)
       : false;
 
     const trackLevelsContent = (
@@ -1130,99 +1210,114 @@ export function LearnSpace({
               </section>
             )}
 
-            {/* Explicación completa abierta */}
-            {activeMod.theoryMarkdown.trim().length > 0 && (
-              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
-                  Explicación del tema
-                </p>
-                <PlaybookMarkdown content={activeMod.theoryMarkdown} />
-              </section>
-            )}
+            {/* Lección Guiada (Dummy → Experto) cuando está disponible */}
+            {activeMod.guidedLesson ? (
+              <GuidedLessonView
+                lesson={activeMod.guidedLesson}
+                resourceTasks={learning.guidedResourceTasks ?? {}}
+                quizPassed={Boolean(
+                  learning.lessonQuizPassed?.[activeMod.guidedLesson.id]
+                )}
+                onToggleResourceTask={toggleGuidedResourceTask}
+                onMarkQuizPassed={markGuidedQuizPassed}
+              />
+            ) : (
+              <>
+                {/* Explicación completa abierta */}
+                {activeMod.theoryMarkdown.trim().length > 0 && (
+                  <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
+                      Explicación del tema
+                    </p>
+                    <PlaybookMarkdown content={activeMod.theoryMarkdown} />
+                  </section>
+                )}
 
-            {/* Ejemplos resueltos */}
-            {activeMod.examples.length > 0 && (
-              <section className="space-y-2.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-                  Ejemplos aplicados ({activeMod.examples.length})
-                </p>
-                <div className="space-y-2.5">
-                  {activeMod.examples.map((ex) => (
-                    <div
-                      key={`${ex.label}-${ex.output}`}
-                      className="rounded-xl border border-sky-200 bg-sky-50/50 p-4 space-y-1.5 text-sm"
-                    >
-                      <p className="font-semibold text-sky-950">{ex.label}</p>
-                      {ex.input && (
-                        <p className="text-xs text-slate-700">
-                          <strong>Escenario:</strong> {ex.input}
-                        </p>
-                      )}
-                      <p className="text-slate-900 leading-relaxed">
-                        {ex.output}
-                      </p>
-                      {ex.note && (
-                        <p className="text-xs text-sky-900 italic">
-                          Nota: {ex.note}
-                        </p>
-                      )}
+                {/* Ejemplos resueltos */}
+                {activeMod.examples.length > 0 && (
+                  <section className="space-y-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                      Ejemplos aplicados ({activeMod.examples.length})
+                    </p>
+                    <div className="space-y-2.5">
+                      {activeMod.examples.map((ex) => (
+                        <div
+                          key={`${ex.label}-${ex.output}`}
+                          className="rounded-xl border border-sky-200 bg-sky-50/50 p-4 space-y-1.5 text-sm"
+                        >
+                          <p className="font-semibold text-sky-950">{ex.label}</p>
+                          {ex.input && (
+                            <p className="text-xs text-slate-700">
+                              <strong>Escenario:</strong> {ex.input}
+                            </p>
+                          )}
+                          <p className="text-slate-900 leading-relaxed">
+                            {ex.output}
+                          </p>
+                          {ex.note && (
+                            <p className="text-xs text-sky-900 italic">
+                              Nota: {ex.note}
+                            </p>
+                          )}
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </section>
-            )}
+                  </section>
+                )}
 
-            {/* Lab práctico */}
-            {activeMod.actionableLab && (
-              <section className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
-                    Lab práctico · {activeMod.actionableLab.durationMinutes} min
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeMod.actionableLab.stack.map((tech) => (
-                      <Badge key={tech} variant="default">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-sm font-bold text-emerald-950">
-                  {activeMod.actionableLab.title}
-                </p>
-                <ol className="space-y-1.5 text-sm text-emerald-950/90 list-decimal pl-5">
-                  {activeMod.actionableLab.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-                <p className="text-xs text-emerald-900 pt-1">
-                  <strong>Entregable:</strong>{" "}
-                  {activeMod.actionableLab.deliverable}
-                </p>
-              </section>
-            )}
+                {/* Lab práctico */}
+                {activeMod.actionableLab && (
+                  <section className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
+                        Lab práctico · {activeMod.actionableLab.durationMinutes} min
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeMod.actionableLab.stack.map((tech) => (
+                          <Badge key={tech} variant="default">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm font-bold text-emerald-950">
+                      {activeMod.actionableLab.title}
+                    </p>
+                    <ol className="space-y-1.5 text-sm text-emerald-950/90 list-decimal pl-5">
+                      {activeMod.actionableLab.steps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                    <p className="text-xs text-emerald-900 pt-1">
+                      <strong>Entregable:</strong>{" "}
+                      {activeMod.actionableLab.deliverable}
+                    </p>
+                  </section>
+                )}
 
-            {/* Recursos adjuntos */}
-            {activeMod.officialResources.length > 0 && (
-              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-                  Recursos adjuntos ({activeMod.officialResources.length})
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {activeMod.officialResources.map((res) => (
-                    <a
-                      key={res.url}
-                      href={res.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--accent-learn-border)] bg-[var(--accent-learn-soft)] px-3 text-xs font-medium text-[var(--accent-learn-ink)] hover:opacity-90"
-                    >
-                      {res.title}
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </section>
+                {/* Recursos adjuntos */}
+                {activeMod.officialResources.length > 0 && (
+                  <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                      Recursos adjuntos ({activeMod.officialResources.length})
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {activeMod.officialResources.map((res) => (
+                        <a
+                          key={res.url}
+                          href={res.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--accent-learn-border)] bg-[var(--accent-learn-soft)] px-3 text-xs font-medium text-[var(--accent-learn-ink)] hover:opacity-90"
+                        >
+                          {res.title}
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </>
             )}
 
             {/* Evaluación con rúbrica o Active Recall */}
@@ -1365,8 +1460,20 @@ export function LearnSpace({
       </div>
     );
 
-    const activeTracks = LEARNING_TRACKS.filter((t) => isActiveTrack(t.id));
-    const backlogTracks = LEARNING_TRACKS.filter((t) => !isActiveTrack(t.id));
+    const activeTrackIds =
+      learning.activeTrackIds && learning.activeTrackIds.length > 0
+        ? learning.activeTrackIds
+        : LEARNING_TRACKS.filter((t) => isActiveTrack(t.id)).map((t) => t.id);
+    const activeTracks = LEARNING_TRACKS.filter((t) =>
+      activeTrackIds.includes(t.id)
+    );
+    const backlogTracks = LEARNING_TRACKS.filter(
+      (t) => !activeTrackIds.includes(t.id)
+    );
+    const selectedIsActive = activeTrackIds.includes(selectedTrack.id);
+    const trackProgressPct = Math.round(
+      (masteredIds.length / Math.max(1, allModules.length)) * 100
+    );
 
     return (
       <div className="space-y-6">
@@ -1507,11 +1614,136 @@ export function LearnSpace({
                 {truncateWords(selectedTrack.subtitle, 20)}
               </CardDescription>
             </div>
-            <Badge variant="learn">
-              {masteredIds.length}/{allModules.length} dominados
-            </Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                variant={selectedIsActive ? "secondary" : "outline"}
+                onClick={() => toggleActiveTrackPin(selectedTrack.id)}
+              >
+                {selectedIsActive
+                  ? "Track Activo (Quitar)"
+                  : "Activar en Foco (Máx. 2)"}
+              </Button>
+              <Badge variant="learn">
+                {masteredIds.length}/{allModules.length} dominados ({trackProgressPct}%)
+              </Badge>
+            </div>
           </CardHeader>
           <CardContent className="space-y-6">
+            {/* Progreso global por nivel + habilidades CEFR en Inglés */}
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[var(--ink-primary)]">
+                  Progreso Global · {selectedTrack.title}
+                </span>
+                <span className="text-[var(--ink-secondary)]">
+                  {trackProgressPct}% completado
+                </span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-[var(--bg-muted)] overflow-hidden">
+                <div
+                  className="h-full bg-[var(--accent-learn)] transition-all"
+                  style={{ width: `${trackProgressPct}%` }}
+                />
+              </div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {selectedTrack.levels.map((lvl) => {
+                  const lvlDone = lvl.modules.filter((m) =>
+                    masteredIds.includes(m.id)
+                  ).length;
+                  return (
+                    <Badge
+                      key={lvl.id}
+                      variant={
+                        lvlDone === lvl.modules.length && lvl.modules.length > 0
+                          ? "done"
+                          : "default"
+                      }
+                    >
+                      {lvl.code}: {lvlDone}/{lvl.modules.length}
+                    </Badge>
+                  );
+                })}
+              </div>
+              {isEnglishTrack && (
+                <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border-subtle)]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                    CEFR B1 → B2 → C1:
+                  </span>
+                  {(
+                    [
+                      ["Listening", "listening"],
+                      ["Reading", "reading"],
+                      ["Speaking", "speaking"],
+                      ["Writing", "writing"],
+                      ["Grammar", "grammar"],
+                    ] as const
+                  ).map(([label, skill]) => {
+                    const skillMods = allModules.filter((entry) =>
+                      entry.module.cefrSkills?.includes(skill)
+                    );
+                    const skillDone = skillMods.filter((entry) =>
+                      masteredIds.includes(entry.module.id)
+                    ).length;
+                    return (
+                      <Badge key={skill} variant="learn">
+                        {label}
+                        {skillMods.length > 0
+                          ? ` ${skillDone}/${skillMods.length}`
+                          : ""}
+                      </Badge>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Diagnóstico de Nivel por Track */}
+            {selectedTrack.diagnosticQuestions.length > 0 && (
+              <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                <summary className="flex items-center justify-between text-xs sm:text-sm font-semibold text-[var(--ink-primary)] cursor-pointer list-none">
+                  <span>
+                    Diagnóstico de Nivel ({selectedTrack.diagnosticQuestions.length} preguntas)
+                  </span>
+                  <ChevronDown className="h-4 w-4 text-[var(--ink-secondary)]" />
+                </summary>
+                <div className="mt-3 space-y-2.5">
+                  {selectedTrack.diagnosticQuestions.map((dq, idx) => (
+                    <div
+                      key={dq.id}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <Badge variant="learn">
+                          {dq.levelCode} · #{idx + 1}
+                        </Badge>
+                        <span className="text-xs font-semibold text-[var(--ink-primary)]">
+                          {dq.topic}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                        {dq.prompt}
+                      </p>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          handleSendEnglishMapToSrs({
+                            trackId: selectedTrack.id,
+                            mapId: dq.id,
+                            mapTitle: `Diagnóstico · ${dq.topic}`,
+                            front: dq.prompt,
+                            back: `Revisar nivel ${dq.levelCode} (${dq.topic}) en ${selectedTrack.title}.`,
+                          })
+                        }
+                      >
+                        Enviar pregunta a SRS (Caja 1)
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
             {isEnglishTrack ? (
               <Tabs defaultValue="cefr" className="space-y-5">
                 <TabsList className="flex-wrap">

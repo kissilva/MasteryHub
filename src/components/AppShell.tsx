@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   BookMarked,
   BookOpen,
+  Brain,
   Cloud,
   CloudOff,
   Compass,
@@ -11,14 +12,18 @@ import {
   GraduationCap,
   HeartHandshake,
   Home,
+  Laptop,
   Layers,
   Moon,
   NotebookPen,
   Palette,
   Search,
+  Smartphone,
+  Sparkles,
   Sun,
   Wrench,
 } from "lucide-react";
+import { useDeviceContext } from "@/hooks/useDeviceContext";
 import type {
   AppSpace,
   LearnSection,
@@ -51,11 +56,13 @@ const LEARN_NAV: Array<{
   label: string;
   icon: typeof GraduationCap;
 }> = [
+  { id: "tracks", label: "Academia / Rutas", icon: Layers },
+  { id: "srs", label: "Repaso SRS", icon: Brain },
   { id: "programs", label: "Programas", icon: GraduationCap },
-  { id: "tracks", label: "Rutas", icon: Layers },
   { id: "playbooks", label: "Playbooks", icon: Wrench },
   { id: "languages", label: "Idiomas", icon: Globe2 },
   { id: "leadership", label: "Liderazgo", icon: HeartHandshake },
+  { id: "philosophy", label: "Filosofía", icon: Sparkles },
 ];
 
 const READ_NAV: Array<{
@@ -116,6 +123,7 @@ export function AppShell({
 }: AppShellProps) {
   const CurrentThemeIcon =
     THEME_OPTIONS.find((t) => t.id === theme)?.icon ?? Sun;
+  const { device, setDevice, toggleDevice } = useDeviceContext();
 
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--ink-primary)] flex flex-col lg:flex-row">
@@ -292,8 +300,43 @@ export function AppShell({
           </div>
         )}
 
-        {/* Theme Switcher + Sync Footer */}
+        {/* Theme Switcher + Device Switcher + Sync Footer */}
         <div className="mt-auto pt-4 space-y-2.5 border-t border-[var(--border-subtle)]">
+          <div
+            role="group"
+            aria-label="Modo de dispositivo"
+            className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-muted)] p-1 border border-[var(--border-subtle)]"
+          >
+            <button
+              type="button"
+              onClick={() => setDevice("iphone")}
+              aria-pressed={device === "iphone"}
+              className={cn(
+                "flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition cursor-pointer",
+                device === "iphone"
+                  ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              )}
+            >
+              <Smartphone className="h-3.5 w-3.5 shrink-0" />
+              <span>iPhone</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDevice("mac")}
+              aria-pressed={device === "mac"}
+              className={cn(
+                "flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition cursor-pointer",
+                device === "mac"
+                  ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              )}
+            >
+              <Laptop className="h-3.5 w-3.5 shrink-0" />
+              <span>Mac</span>
+            </button>
+          </div>
+
           <div
             role="group"
             aria-label="Tema de lectura"
@@ -353,6 +396,24 @@ export function AppShell({
             </p>
           </div>
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleDevice}
+              aria-label={`Cambiar dispositivo (actual: ${device})`}
+              className="inline-flex h-11 items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+            >
+              {device === "iphone" ? (
+                <>
+                  <Smartphone className="h-4 w-4 text-[var(--accent-learn-ink)]" />
+                  <span>iPhone</span>
+                </>
+              ) : (
+                <>
+                  <Laptop className="h-4 w-4 text-[var(--accent-learn-ink)]" />
+                  <span>Mac</span>
+                </>
+              )}
+            </button>
             <button
               type="button"
               onClick={onOpenSearch}

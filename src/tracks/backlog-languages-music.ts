@@ -661,14 +661,19 @@ En japonés N5, empezar por la forma cortés (\`です / ます\`) es la vía m�
               title: "NHK World — Frases Útiles en Japonés",
               url: "https://www.nhk.or.jp/lesson/es/",
             },
+            {
+              title: "IG @japaneseformoockies — Cómo Presentarse en Japonés (Formal e Informal)",
+              url: "https://www.instagram.com/p/CyjtYMHpTc_/?img_index=1",
+            },
           ],
-          theoryMarkdown: `### 1. Frases de Supervivencia (Para Viaje y Para tu Profesor)
+          theoryMarkdown: `### 1. Frases de Supervivencia y Presentación Formal vs. Informal
 
-Llegar a tu primera clase 1-a-1 sabiendo pedir aclaraciones en japonés multiplica el aprovechamiento:
+Llegar a tu primera clase 1-a-1 sabiendo pedir aclaraciones y distinguir registro formal vs. casual en japonés multiplica el aprovechamiento:
 
 | Situación | Frase en Japonés | Uso real |
 | :--- | :--- | :--- |
-| Primer encuentro | \`はじめまして。[Nombre] です。よろしくお願いします。\` | "Mucho gusto, soy [X]. Quedo a su disposición / gusto en trabajar juntos." |
+| Primer encuentro (Formal) | \`はじめまして。[Nombre] です。よろしくお願いします。\` | "Mucho gusto, soy [X]. Quedo a su disposición / gusto en trabajar juntos." (Profesores, colegas, adultos). |
+| Primer encuentro (Informal) | \`はじめまして！[Nombre] だよ / [Nombre] です。よろしくね！\` | Registro cercano con amigos de tu edad (evitar con superiores o desconocidos mayores). |
 | Pedir que repitan | \`もう いちど おねがいします。\` | "Una vez más, por favor." |
 | Pedir más lento | \`もう すこし ゆっくり おねがいします。\` | "Un poco más despacio, por favor." |
 | No entender | \`すみません、わかりません。\` | "Disculpe, no entiendo." |
@@ -806,6 +811,14 @@ RÚBRICA DE EVALUACIÓN:
               title: "Fender Online Guitar Tuner",
               url: "https://www.fender.com/online-guitar-tuner",
             },
+            {
+              title: "IG @amitsharma_guitar — Disciplina e Independencia de Dedos (Fingerstyle)",
+              url: "https://www.instagram.com/p/DTubLvvEjut/",
+            },
+            {
+              title: "TikTok @leveviolao — Tutorial Práctico de Guitarra: Beggin' (Måneskin)",
+              url: "https://www.tiktok.com/@leveviolao/video/7227099056802155781",
+            },
           ],
           theoryMarkdown: `### 1. Afinación Estándar y Postura sin Tensión
 
@@ -838,7 +851,8 @@ Antes de tocar una sola nota, **afina siempre** (entrena tu oído desde el día 
 
 ### 4. Canciones Reales para Practicar con Estos 5 Acordes + Trampas Comunes
 
-- **Canciones ideales (2 a 4 acordes)**: *Horse With No Name* (Em–D6), *Knockin' on Heaven's Door* (G–D–Am/C), *Stand By Me* (G–Em–C–D), *Zombie* (Em–C–G–D), *De Música Ligera* (progresión simple para ritmo).
+- **Canciones ideales (2 a 4 acordes) y Reto Práctico**: *Horse With No Name* (Em–D6), *Knockin' on Heaven's Door* (G–D–Am/C), *Stand By Me* (G–Em–C–D), *Zombie* (Em–C–G–D), *De Música Ligera* y el tutorial rítmico de ***Beggin'* (Måneskin — \`@leveviolao\`)** para entrenar groove y acentos.
+- **Puente hacia Fingerstyle (\`@amitsharma_guitar\`)**: dedica 3–5 minutos al inicio a ejercicios lentos de **disciplina e independencia de dedos** (sin levantar dedos guía innecesariamente y alternando pulgar \`p\` en bajos con \`i-m-a\` en agudos a 50–60 BPM).
 - **Trampas comunes**:
   - ❌ Practicar 2 horas el domingo y nada entre semana → ✅ **15 minutos todos los días** construye callos y memoria muscular 3× más rápido.
   - ❌ Apretar el mástil con toda la fuerza del brazo → ✅ haz la prueba de aflojar hasta que la cuerda apenas suene limpia: esa es la presión mínima real.`,
@@ -904,6 +918,10 @@ Antes de tocar una sola nota, **afina siempre** (entrena tu oído desde el día 
               title: "Pianote — Beginner Piano Lessons & Posture",
               url: "https://www.pianote.com/blog/piano-posture/",
             },
+            {
+              title: "IG @argentinaduranpianista — Coordinación e Independencia de Manos y Dedos",
+              url: "https://www.instagram.com/p/CTLR6l_FQ92/",
+            },
           ],
           theoryMarkdown: `### 1. Orientación del Teclado y Postura en Cúpula
 
@@ -944,7 +962,7 @@ Una **tríada básica** en posición fundamental se forma tocando **1 tecla sí,
 Nunca juntes ambas manos desde el minuto 1. Usa el protocolo en **3 capas**:
 1. **Solo Mano Derecha (MD)**: tríadas en redondas o negras a 60 BPM hasta tocarlas sin mirar.
 2. **Solo Mano Izquierda (MI)**: solo la nota raíz (bajo: \`C, G, A, F\`) en blancas o redondas a 60 BPM.
-3. **Juntas a 50–60 BPM**: primero en redondas (1 golpe cada 4 tiempos) y luego MD en negras (4 golpes) mientras MI sostiene la redonda (1 golpe largo).
+3. **Juntas a 50–60 BPM**: primero en redondas (1 golpe cada 4 tiempos) y luego MD en negras (4 golpes) mientras MI sostiene la redonda (1 golpe largo). Complementa con los drills de **coordinación e independencia de manos y dedos (\`@argentinaduranpianista\`)** para destrabar el dedo 4 (anular) y el movimiento contrario entre manos.
 
 - **Trampas comunes**:
   - ❌ Mirar constantemente los dedos para cada acorde → ✅ usa el tacto de las teclas negras para orientarte.
@@ -1083,8 +1101,180 @@ Antes de cantar una canción completa, entrena **pitch matching** (igualar una n
   ],
 };
 
+export const italianProgressiveTrack: LearningTrack = {
+  id: "italian-progressive",
+  title: "Italiano Progresivo",
+  subtitle: "A0 → B1 · Italiano Real, Falsos Amigos, @parla_con_tutti & Inmersión en Series",
+  icon: "languages",
+  accentColor: "emerald",
+  evaluatorSystemPrompt: `Eres un coach estructurado de italiano moderno especializado en hispanohablantes que quieren evitar el 'itañol' y construir fluidez natural A0→B1 mediante micro-lecciones reales y series italianas.
+
+RÚBRICA CERO-BRECHAS:
+1. Reglas críticas anti-itañol:
+   - Falsos amigos: corregir inmediatamente 'salire' (subir, NO salir), 'guardare' (mirar, NO guardar), 'burro' (mantequilla, NO burro), 'imbarazzato' (avergonzado, NO embarazado), 'officina' (taller, NO oficina -> 'ufficio'), 'pronto' (listo / ¿aló?, NO pronto -> 'presto').
+   - Consonantes dobles (geminazione): insistir en la diferencia entre 'pala' vs. 'palla', 'casa' vs. 'cassa', 'nono' vs. 'nonno'.
+   - Artículos y preposizioni articolate: usar correctamente il/lo/la/l'/i/gli/le y contracciones (nel, sul, dal, al).
+   - Passato Prossimo: elegir correctamente auxiliar 'essere' (verbos de movimiento/estado + concordancia de género/número) vs. 'avere'.
+2. Idioma del feedback:
+   - Explicaciones, fortalezas y nuanceNotes en español claro.
+   - polishedResponse, correction y flashcardBack en italiano natural cotidiano.`,
+  diagnosticQuestions: [
+    {
+      id: "it-diag-1",
+      levelCode: "A1–A2",
+      topic: "Falsos Amigos, Artículos y Pronunciación (c/g/gli/gn)",
+      prompt:
+        "Traduce al italiano natural sin caer en itañol: 'Hoy subí a la oficina, miré un video en italiano y comí pan con mantequilla.'",
+    },
+    {
+      id: "it-diag-2",
+      levelCode: "B1",
+      topic: "Passato Prossimo (Essere vs. Avere) e Inmersión Real",
+      prompt:
+        "Cuenta en 4 frases en italiano qué hiciste ayer (incluye al menos un verbo con 'essere' y uno con 'avere') y explica qué expresión cotidiana aprendiste de una serie italiana.",
+    },
+  ],
+  levels: [
+    {
+      id: "it-l1",
+      code: "A1–A2",
+      title: "Base Anti-Itañol: Pronunciación, Artículos, Falsos Amigos & Italiano REAL",
+      description:
+        "Construye oído y base limpia desde cero usando los módulos Italiano REAL / LECCIONES de @parla_con_tutti y evitando los calcos del español.",
+      modules: [
+        {
+          id: "it-m1-foundations",
+          title: "Italiano REAL desde 0: Fonética (c/g/gli/gn/dobles), Artículos y Falsos Amigos",
+          subtitle: "Reglas de alto impacto para sonar italiano real desde la primera semana",
+          cognitiveLevel: "A1–A2",
+          objectives: [
+            "Dominar las reglas de lectura que difieren del español: c/g ante e-i vs. ch/gh, gli, gn, sc y consonantes dobles (geminazione)",
+            "Evitar los falsos amigos más frecuentes entre español e italiano (salire, guardare, burro, ufficio, presto/pronto, imbarazzato)",
+            "Aplicar artículos definidos (il, lo, la, l', i, gli, le) y expresiones vivas de @parla_con_tutti (Italiano REAL / LECCIONES)",
+          ],
+          officialResources: [
+            {
+              title: "IG @parla_con_tutti — Italiano REAL, LECCIONES & Series Italianas",
+              url: "https://www.instagram.com/p/C2-kZ3OL1Mh/",
+            },
+            {
+              title: "RaiPlay — Series y Contenidos Oficiales en Italiano",
+              url: "https://www.raiplay.it/",
+            },
+            {
+              title: "One World Italiano — Gramática y Ejercicios Gratuitos",
+              url: "https://www.oneworlditaliano.com/",
+            },
+          ],
+          theoryMarkdown: `### 1. Fonética Italiana que Define tu Acento
+- **\`c / g\` suaves vs. duras:** \`ci / ce\` = */tʃi, tʃe/* (*ciao, cena*); \`chi / che\` = */ki, ke/* (*chiave, perché*). Igual con \`g\`: \`gi / ge\` suaves (*gelato*) vs. \`ghi / ghe\` duras (*spaghetti*).
+- **\`gn\`** = *ñ* española (*lasagna, ogni*); **\`gli\`** = *ll* suave palatal (*famiglia, meglio*).
+- **Consonantes dobles (\`geminazione\`):** alarga la consonante un instante; cambia por completo el significado (\`nono\` noveno vs. \`nonno\` abuelo; \`pala\` pala vs. \`palla\` pelota).
+
+### 2. Falsos Amigos Críticos (Anti-Itañol)
+| Italiano | NO significa | SÍ significa |
+| :--- | :--- | :--- |
+| \`salire\` | salir | **subir** (salir = \`uscire\`) |
+| \`guardare\` | guardar | **mirar / ver** |
+| \`burro\` | burro | **mantequilla** |
+| \`officina\` | oficina | **taller** (oficina = \`ufficio\`) |
+| \`pronto\` | pronto | **listo / ¿aló?** (pronto = \`presto\`) |
+| \`imbarazzato\` | embarazado | **avergonzado** |
+
+### 3. Rutina con \`@parla_con_tutti\`
+- Alterna los bloques **\`Italiano REAL\`** (expresiones coloquiales y gestos que no salen en manuales) con **\`LECCIONES\`** (estructuras cortas de gramática práctica) en sesiones de 15 minutos con repetición en voz alta.`,
+          examples: [
+            {
+              label: "Corrección de itañol cotidiano",
+              input: "Salí de casa, subí a la oficina y miré una lección de italiano.",
+              output: "Sono uscito di casa, sono salito in ufficio e ho guardato una lezione di italiano.",
+              note: "Usa 'uscire' (salir), 'salire' (subir), 'ufficio' (oficina) y 'guardare' (mirar), combinando essere + avere.",
+            },
+          ],
+          actionableLab: {
+            title: "Sprint Italiano REAL (20 min): Fonética + 6 Falsos Amigos + Shadowing",
+            durationMinutes: 20,
+            stack: ["@parla_con_tutti", "Grabadora de voz", "SRS"],
+            steps: [
+              "Revisa 2 micro-lecciones de `@parla_con_tutti` (1 de `Italiano REAL` y 1 de `LECCIONES`) anotando 5 expresiones cotidianas.",
+              "Lee en voz alta 5 pares mínimos de consonantes dobles (casa/cassa, nono/nonno, pala/palla, caro/carro, sete/sette) exagerando la pausa de la doble.",
+              "Escribe y graba 5 frases cortas sobre tu día usando correctamente `uscire`, `salire`, `guardare`, `ufficio` y `presto`.",
+            ],
+            deliverable: "5 frases grabadas sin itañol + 3 expresiones de `Italiano REAL` listas para SRS.",
+          },
+          assessmentPrompt:
+            "Traduce al italiano natural y explica qué falsos amigos evitaste: 'Esta mañana salí temprano de casa, subí a la oficina, miré un episodio corto y desayuné pan con mantequilla.'",
+        },
+      ],
+    },
+    {
+      id: "it-l2",
+      code: "B1",
+      title: "Inmersión Graduada en Series Italianas & Conversación Natural",
+      description:
+        "De comedias familiares claras a drama contemporáneo y acentos regionales usando Language Reactor y shadowing activo.",
+      modules: [
+        {
+          id: "it-m2-series-immersion",
+          title: "Inmersión en 5 Series Italianas: Un medico in famiglia → Montalbano & Suburra",
+          subtitle: "Progresión auditiva real con Language Reactor, Passato Prossimo y registro hablado",
+          cognitiveLevel: "B1",
+          objectives: [
+            "Seguir una progresión graduada de 5 series italianas recomendadas por @parla_con_tutti desde A2 hasta B1+/B2",
+            "Aplicar shadowing de escenas de 60 segundos con subtítulos en italiano (sin español) para internalizar melodía y conectores",
+            "Distinguir italiano estándar de rasgos regionales (romano en I Cesaroni/Suburra, napolitano en Mare Fuori, siciliano en Montalbano)",
+          ],
+          officialResources: [
+            {
+              title: "Curaduría de 5 Series Italianas (@parla_con_tutti)",
+              url: "https://www.instagram.com/p/C2-kZ3OL1Mh/",
+            },
+            {
+              title: "RaiPlay — Catálogo Oficial de Series Italianas",
+              url: "https://www.raiplay.it/",
+            },
+          ],
+          theoryMarkdown: `### Escalera de Inmersión en 5 Series Italianas (\`@parla_con_tutti\`)
+1. ***Un medico in famiglia* (A1–A2):** comedia familiar clásica, ritmo accesible y vocabulario cotidiano de casa/trabajo.
+2. ***I Cesaroni* (A2–B1):** comedia romana con diálogo ágil, expresiones coloquiales y humor familiar.
+3. ***Il Commissario Montalbano* (B1):** policiaco elegante con matices sicilianos, excelente para narrativa y escucha atenta.
+4. ***Mare Fuori* (B1–B2):** drama contemporáneo juvenil en Nápoles; entrena velocidad real y contraste estándar/regional.
+5. ***Suburra* (B2):** thriller político/criminal en Roma; registro directo y alta velocidad conversacional.
+
+### Protocolo de 20 Minutos por Episodio
+- **Min 0–12:** mira 1 escena o medio episodio con **subtítulos solo en italiano** (Language Reactor).
+- **Min 12–17:** elige 1 diálogo de 45 segundos y haz 3 pasadas de **shadowing** imitando la entonación musical italiana.
+- **Min 17–20:** extrae 3 frases completas (no palabras sueltas) y pásalas a SRS o Notas Cornell.`,
+          examples: [
+            {
+              label: "Conectores naturales escuchados en series",
+              output: "Allora... (entonces) · Cioè... (o sea / es decir) · Comunque... (de todos modos) · Ma dai! (¡venga ya! / ¡no puede ser!) · Magari! (¡ojalá!).",
+              note: "Estos 5 comodines aparecen en prácticamente todos los episodios y te dan fluidez inmediata.",
+            },
+          ],
+          actionableLab: {
+            title: "Bloque de Inmersión (25 min): 1 Escena de Serie Italiana + Shadowing",
+            durationMinutes: 25,
+            stack: ["RaiPlay / Netflix", "Language Reactor", "Grabadora de voz"],
+            steps: [
+              "Elige un episodio de *Un medico in famiglia* o *I Cesaroni* (si estás en A1–A2) o *Montalbano / Mare Fuori* (si ya entiendes B1).",
+              "Activa subtítulos únicamente en italiano y mira 10–12 minutos sin pausar cada palabra.",
+              "Rebobina 45 segundos de un diálogo claro y haz 3 repeticiones de shadowing imitando ritmo y consonantes dobles.",
+              "Anota 3 frases útiles con conectores (`allora`, `comunque`, `cioè`) y di en voz alta un resumen de 30 segundos sobre qué pasó en la escena.",
+            ],
+            deliverable: "3 frases reales extraídas de serie + resumen oral de 30 segundos en italiano.",
+          },
+          assessmentPrompt:
+            "Escribe un resumen corto en italiano (4–5 frases en Passato Prossimo) de la última escena o episodio que viste, incluyendo al menos 2 conectores cotidianos (`allora`, `comunque`, `cioè`, `però`) y 1 verbo con auxiliar `essere`.",
+        },
+      ],
+    },
+  ],
+};
+
 export const BACKLOG_LANGUAGES_MUSIC_TRACKS: LearningTrack[] = [
   portugueseProgressiveTrack,
+  italianProgressiveTrack,
   japaneseProgressiveTrack,
   musicFoundationsTrack,
 ];

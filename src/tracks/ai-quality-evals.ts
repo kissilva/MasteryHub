@@ -93,6 +93,22 @@ STRICT ZERO-GAP RUBRIC:
               title: "Anthropic Academy — Claude Code in Action",
               url: "https://anthropic.skilljar.com/claude-code-in-action",
             },
+            {
+              title: "PandasAI — RAG Conversacional sobre SQL, CSV y Parquet (GitHub)",
+              url: "https://github.com/sinaptik-ai/pandas-ai",
+            },
+            {
+              title: "Flutter + Python AI Rubik's Cube Solver (Open Source)",
+              url: "https://github.com/brinesoftwares/Flutter-AI-Rubik-cube-Solver",
+            },
+            {
+              title: "Python AI YouTube Trio: Serrano Academy, Sentdex & Jeremy Howard (fast.ai)",
+              url: "https://www.fast.ai/",
+            },
+            {
+              title: "Microsoft — Curso Gratuito de IA y Fundamentos Generativos",
+              url: "https://microsoft.github.io/generative-ai-for-beginners/",
+            },
           ],
           theoryMarkdown: `### Por qué los LLMs rompen el testing determinista clásico
 
@@ -101,8 +117,8 @@ No necesitas entrenar modelos para auditar calidad de IA, pero sí entender sus 
 1. **Sampling y Temperatura**: Incluso con \`temperature = 0\`, el paralelismo en GPU (floating-point non-associativity / MoE routing) puede introducir pequeñas variaciones. A mayor temperatura/top-p, mayor diversidad pero mayor varianza en pruebas.
 2. **Context Window y "Lost in the Middle"**: El rendimiento degrada conforme crece el contexto o se acumula ruido de conversaciones largas.
 3. **Structured Outputs vs. Parsing Frágil**: Siempre valida salidas críticas con JSON Schema estricto + validadores deterministas en código antes de ejecutar cualquier acción.
-4. **Grounding & RAG**: Las alucinaciones ocurren cuando el modelo completa por probabilidad sin evidencia en el contexto recuperado. Separar **evidencia recuperada** de **afirmaciones generadas** es base de todo eval serio.
-5. **Trampa "Looks Good to Me" (Barb Oakley / InfoQ)**: Sin modelos mentales propios en memoria de largo plazo, un ingeniero aprueba ciegamente salidas plausibles pero erróneas de la IA (como aceptar \`10 × 10 = 1,000\` en una calculadora). Auditar IA exige dominio propio, no confianza pasiva.`,
+4. **Grounding & RAG (Texto y Datos Tabulares)**: Las alucinaciones ocurren cuando el modelo completa por probabilidad sin evidencia en el contexto recuperado. Separar **evidencia recuperada** de **afirmaciones generadas** es base de todo eval serio — incluyendo RAG conversacional sobre SQL/CSV/Parquet (**PandasAI**).
+5. **Trampa "Looks Good to Me" (Barb Oakley / InfoQ)**: Sin modelos mentales propios en memoria de largo plazo, un ingeniero aprueba ciegamente salidas plausibles pero erróneas de la IA (como aceptar \`10 × 10 = 1,000\` en una calculadora). Auditar IA exige dominio propio, apoyado en fuentes técnicas rigurosas (*Serrano Academy*, *Sentdex*, *Jeremy Howard / fast.ai*, curso IA Microsoft y repos prácticos como *Flutter + Python AI Rubik's Cube Solver*).`,
           examples: [
             {
               label: "Diagnóstico de Varianza en QA de LLMs",
@@ -136,11 +152,27 @@ No necesitas entrenar modelos para auditar calidad de IA, pero sí entender sus 
               title: "Microsoft Learn — MCP Training & Support",
               url: "https://learn.microsoft.com/en-us/training/support/mcp",
             },
+            {
+              title: "Patrón MCP: Conectar Claude Code con NotebookLM sin Gastar Tokens (Eric Risco)",
+              url: "https://www.linkedin.com/feed/update/urn:li:activity:7436077823548661787",
+            },
+            {
+              title: "Ruta Práctica Claude Code in Action + MCP, Skills y SDKs (Francisco Martínez)",
+              url: "https://www.linkedin.com/feed/update/urn:li:activity:7419392749587603457",
+            },
+            {
+              title: "Workflow UI Agéntico: Impeccable + Taste Skill + Figma MCP + Playwright",
+              url: "https://www.tiktok.com/@migue.baena/video/7692086645838875926",
+            },
           ],
           theoryMarkdown: `### Workflow vs. Agente y la Auditoría de Traces
 
 - **Workflow**: Grafo de pasos predefinido por código (el LLM solo ejecuta nodos puntuales). Predecible, barato y fácil de depurar.
 - **Agente**: El LLM decide dinámicamente qué herramienta llamar, en qué orden, cuándo reintentar y cuándo detenerse (planning + state/memory + tool loop).
+
+### Patrones MCP de Alto Impacto en Ingeniería
+1. **MCP + NotebookLM (Zero-Token Research)**: Conectar un agente local (ej. Claude Code) vía MCP a **NotebookLM** permite consultar documentación extensa y cuadernos curados sin inflar el *context window* ni quemar tokens del modelo principal.
+2. **Workflow UI Agéntico (Figma MCP + Playwright)**: Combinar **Figma MCP** (especificación visual exacta) + **Skills de diseño** (*Impeccable / Emil Kowalski + Taste Skill*) + **Playwright MCP** permite que el agente implemente UI, navegue el render real y verifique visualmente regresiones en un ciclo cerrado.
 
 ### Output Correcto ≠ Trayectoria Correcta
 Un error clásico de QA junior es mirar solo la respuesta final al usuario. Al inspeccionar un **trace** debes auditar:
@@ -154,6 +186,19 @@ Un error clásico de QA junior es mirar solo la respuesta final al usuario. Al i
                 "Output final: 'Tu reserva #482 fue cancelada'. Trace: el agente primero canceló la #481 por error, la volvió a crear y luego canceló la #482. Veredicto: Output=PASS, Trajectory=CRITICAL FAIL (side effect irreversible + falta de guardarraíl de confirmación).",
             },
           ],
+          actionableLab: {
+            title: "Pipeline MCP: Research con NotebookLM + Verificación Visual Figma/Playwright",
+            durationMinutes: 25,
+            stack: ["MCP Server", "NotebookLM / Docs", "Playwright", "Trace Inspector"],
+            steps: [
+              "Define un inventario de permisos MCP para 3 herramientas (solo lectura en NotebookLM/Figma, escritura controlada en repo, cero mutación destructiva sin HITL).",
+              "Diseña el flujo de consulta hacia NotebookLM MCP para extraer reglas de negocio sin inyectar documentos completos en el prompt principal.",
+              "Configura una verificación automática con Playwright que capture screenshot y valide 3 aserciones de UI contra la spec de Figma.",
+              "Audita el trace completo registrando tool calls, reintentos y tokens ahorrados.",
+            ],
+            deliverable:
+              "Especificación `mcp-agent-workflow.md` con matriz de permisos mínimos, flujo NotebookLM→Código→Playwright y checklist de auditoría de trace.",
+          },
           assessmentPrompt:
             "Escenario (Pilar 2): Diseñas un agente de soporte técnico conectado a Jira y Slack vía MCP. Un PM propone darle acceso completo de lectura/escritura a todo Jira y dejar que decida solo cuándo cerrar tickets. (1) ¿En qué partes conviene un workflow fijo vs. un agente? (2) Define 3 criterios concretos para evaluar la TRAYECTORIA en el trace más allá del output final. (3) ¿Qué límites de permisos, idempotencia y side effects exigirías en los servidores MCP?",
         },
@@ -176,6 +221,14 @@ Un error clásico de QA junior es mirar solo la respuesta final al usuario. Al i
               title: "Anthropic Engineering — Building Effective Agents",
               url: "https://www.anthropic.com/engineering/building-effective-agents",
             },
+            {
+              title: "AI Harness vs. Meta-Harness + Microsoft APM (Sebasthian Arias / Juan Carlos Fuentes)",
+              url: "https://www.linkedin.com/feed/update/urn:li:activity:7540576639894601728",
+            },
+            {
+              title: "APEX: 9 Agentes Especialistas con Playwright y Loop-Back Gates (Tanu Shree Sharma)",
+              url: "https://www.linkedin.com/feed/update/urn:li:activity:7468996478087122944",
+            },
           ],
           theoryMarkdown: `### Por qué un agente improvisa o inventa APIs
 
@@ -184,9 +237,15 @@ Un agente que un día acierta y al siguiente inventa un endpoint o rompe un cont
 1. **Spec-Driven Development vs. Goal-Driven Development**:
    - **Spec-Driven**: el agente opera contra una especificación explícita (contratos de API, criterios de aceptación, casos límite, tipos estrictos). Ideal cuando la ambigüedad cuesta caro (pagos, QA automation, APIs, seguridad). *Límite*: no descubre necesidades que faltan en la spec si nadie exige análisis previo de vacíos.
    - **Goal-Driven**: el agente recibe un objetivo medible y libertad de exploración para iterar hasta cumplir una función de verificación (ej. reducir flakiness o pasar un benchmark). *Límite*: sin restricciones de alcance y presupuesto, puede tomar atajos peligrosos (*reward hacking*, borrar tests o mockear en exceso).
-2. **Las 4 Piezas de un Agent Harness Profesional**:
+2. **AI Harness vs. Meta-Harness + Microsoft APM (Nivel Staff/Principal)**:
+   - **AI Harness (single-model)**: capa de ejecución para un solo agente/modelo (prompts, tools, sandbox, retry loop).
+   - **Meta-Harness (gobernanza multi-agente)**: capa superior de orquestación, políticas, versionado y observabilidad sobre múltiples runtimes (**Claude Code, Codex, Cursor, LangGraph, CrewAI**).
+   - **Microsoft Agent Package Manager (\`APM\`)**: gestiona dependencias de agentes, prompts, skills y servidores MCP de forma reproducible mediante \`apm.yml\` y \`apm.lock.yaml\`, evitando **SPOFs** (*Single Points of Failure*) y *configuration drift* en runtime.
+3. **Arquitectura Multi-Agente con Loop-Back Gates (Patrón APEX)**:
+   - Inspirado en **APEX** (9 agentes especialistas con **Playwright**): divide planificación, generación de código, pruebas E2E, diagnóstico de fallos y remediación en agentes acotados conectados por **loop-back gates** con recuperación autónoma y límite máximo de iteraciones.
+4. **Las 4 Piezas de un Agent Harness Profesional**:
    - **Rules (\`AGENTS.md\`)**: invariantes no negociables del repo (ej. *data-driven tests*, soporte *mocked y non-mocked*, prohibido inventar reglas de negocio, no usar \`sleep\`).
-   - **Skills**: procedimientos reutilizables y acotados por fase (análisis QA, diseño de pruebas, automatización, code review, análisis de fallos).
+   - **Skills**: procedimientos reutilizables y acotados por fase (análisis QA, diseño de pruebas, automatización, code review, análisis de fallos). *(Tip: para bloqueos personales al diseñar specs, consulta el Playbook de Prompts de Función Ejecutiva en Playbooks).*
    - **Permisos y Boundaries**: mínimo privilegio en herramientas/MCP, bloqueo de acciones destructivas y separación clara entre lectura, escritura y despliegue.
    - **Verifiable DoD (Definition of Done)**: comandos/checks deterministas que demuestran "terminado" (\`tsc --noEmit\`, linters, unit/API tests, schema checks, evidencia adjunta) + **aprobación humana como autoridad final**.`,
           examples: [
@@ -196,7 +255,26 @@ Un agente que un día acierta y al siguiente inventa un endpoint o rompe un cont
                 "Requirements → QA Analysis (4 categorías, cero suposiciones) → Test Spec (data-driven) → Automation (mocked + non-mocked) → Execution (checks deterministas) → Evidence (traces/reportes) → Human Approval Gate.",
               note: "Cada etapa tiene contrato de entrada/salida y verificación objetiva antes de pasar a la siguiente.",
             },
+            {
+              label: "Meta-Harness + APM + APEX Loop-Back Gate",
+              output:
+                "apm.yml + apm.lock.yaml fijan versiones de skills/MCP → Agente Builder implementa → Agente Playwright QA ejecuta suite → si falla, Loop-Back Gate enruta trace al Agente Debugger (máx 2 ciclos) antes de escalar a Human Gate.",
+              note: "Evita SPOFs en runtime y acota loops infinitos de agentes autónomos.",
+            },
           ],
+          actionableLab: {
+            title: "Diseño de Meta-Harness + Manifiesto apm.yml + Loop-Back Gate APEX",
+            durationMinutes: 30,
+            stack: ["AGENTS.md", "apm.yml / apm.lock.yaml", "Playwright", "CI Gates"],
+            steps: [
+              "Escribe un `apm.yml` conceptual fijando versiones de 2 skills (QA Spec + Playwright E2E) y 1 servidor MCP con política de fallback para evitar SPOF.",
+              "Define 3 agentes especialistas estilo APEX (Planificador, Implementador, Verificador Playwright) especificando contrato de entrada/salida en JSON.",
+              "Configura un Loop-Back Gate con límite de 2 reintentos automáticos y regla anti-reward-hacking (prohibido modificar assertions para forzar verde).",
+              "Documenta qué señales disparan el escalamiento inmediato a aprobación humana.",
+            ],
+            deliverable:
+              "Arquitectura `meta-harness-apex.md` + borrador de `apm.yml` con guardarraíles reproducibles.",
+          },
           assessmentPrompt:
             "Escenario de Arquitectura (Pilar 2B — Agent Harness): Un equipo de ingeniería usa agentes de código para generar tests E2E y PRs, pero los agentes inventan endpoints que no existen, borran assertions cuando un test falla para que 'pase en verde' y mezclan datos hardcodeados. Diseña el Harness completo: (1) ¿Dónde aplicas Spec-Driven y dónde Goal-Driven (con sus límites)? (2) Escribe 5 reglas concretas no negociables para el `AGENTS.md` del repo (incluyendo anti-reward-hacking y mocked/non-mocked). (3) Define la Definition of Done (DoD) verificable automáticamente y dónde colocas el gate de aprobación humana.",
         },

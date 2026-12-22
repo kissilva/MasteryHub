@@ -8,6 +8,14 @@ import { qaAutomationDevopsTrack } from "./qa-automation-devops";
 import { germanProgressiveTrack } from "./german-progressive";
 import { oratoryVocalPresenceTrack } from "./oratory-vocal-presence";
 import { BACKLOG_LEARNING_TRACKS } from "./backlog-tracks";
+import { attachGuidedLessonMetadata } from "./guided-lessons-seed";
+
+function hydrateTrackGuidedMetadata(track: LearningTrack): LearningTrack {
+  for (const level of track.levels) {
+    level.modules = level.modules.map(attachGuidedLessonMetadata);
+  }
+  return track;
+}
 
 /**
  * Central Track Registry.
@@ -24,7 +32,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
   oratoryVocalPresenceTrack,
   germanProgressiveTrack,
   ...BACKLOG_LEARNING_TRACKS,
-];
+].map(hydrateTrackGuidedMetadata);
 
 export function getTrackById(trackId: string): LearningTrack | undefined {
   return LEARNING_TRACKS.find((track) => track.id === trackId);

@@ -87,6 +87,22 @@ STRICT ZERO-GAP RUBRIC:
               title: "AndyGM — Mejora tu Pronunciación y Shadowing (YouTube)",
               url: "https://www.youtube.com/watch?v=lr5twJfN474",
             },
+            {
+              title: "DW Deutsch Lernen (A1–B1 Gratis) & App VHS Deutsch (Cursos Gobierno Alemán)",
+              url: "https://learngerman.dw.com/es/overview",
+            },
+            {
+              title: "VHS Lernportal — Cursos Oficiales Gratuitos A1–B2 del Gobierno Alemán",
+              url: "https://www.vhs-lernportal.de/",
+            },
+            {
+              title: "Alemán con Chris — Guías y Gramática Práctica",
+              url: "https://alemanconchris.com/",
+            },
+            {
+              title: "Vida en Alemania + Creadores (Radi Alemán, Alemán con Antonia, Crónicas Germánicas, Ger_dasc)",
+              url: "https://vidaenalemania.com/",
+            },
           ],
           theoryMarkdown: `### Las 3 Reglas de Oro + Alemán Real desde A1
 
@@ -266,6 +282,10 @@ Decir en conversación *"Ich aß einen Apfel"* suena como una novela de 1850. En
               title: "Goethe-Institut — B1 Prüfungsziele & Briefe schreiben",
               url: "https://www.goethe.de/de/spr/kup/prf/prf/gb1.html",
             },
+            {
+              title: "VHS Lernportal — Curso Certificado B1 (App VHS Deutsch)",
+              url: "https://www.vhs-lernportal.de/",
+            },
           ],
           theoryMarkdown: `### 1. La Regla de Oro de las Subordinadas (*Nebensätze*)
 
@@ -292,7 +312,13 @@ En alemán, usar imperativo o \`Ich will\` en correos formales suena brusco. Usa
 - **Saludo**: \`Sehr geehrte Frau Müller,\` / \`Sehr geehrter Herr Weber,\` / \`Guten Tag Frau Klein,\` (moderno en tech).
 - **Cierre**: \`Vielen Dank im Voraus für Ihr Verständnis.\` + \`Mit freundlichen Grüßen,\` (nunca punto tras el nombre).
 
-### 4. Errores Típicos de Hispanohablantes en B1
+### 4. Bibliografía Indispensable, Inmersión y Rutina ChatGPT Voice (A1→B1)
+- **4 libros indispensables de alemán:** *Programm Gramática Alemana*, *Programm Ejercicios*, *Diccionario visual PONS* y *Alemán palabra por palabra*.
+- **Cursos oficiales gratuitos:** **DW Deutsch Lernen (A1–B1)**, **App VHS Deutsch** (*VHS Lernportal*, cursos certificados del gobierno alemán) y \`alemanconchris.com\`.
+- **Creadores y podcasts recomendados:** *Radi Alemán*, *Alemán con Antonia*, *Crónicas Germánicas*, *Ger_dasc* y \`vidaenalemania.com\`.
+- **Rutina ChatGPT Voice (4 pasos en alemán):** CC activado → 3–5 min de roleplay (cafetería, médico o reunión laboral con *Sie*) → transcribir → pedir Top 3 errores de género (*der/die/das*), casos o orden verbal V2/subordinadas.
+
+### 5. Errores Típicos de Hispanohablantes en B1
 - ❌ *"..., weil ich habe keine Zeit."* → ✅ *"..., weil ich keine Zeit habe."*
 - ❌ Olvidar la mayúscula en **\`Sie\` / \`Ihnen\` / \`Ihr\`** en trato formal (siempre mayúscula).
 - ❌ Confundir \`denn\` (posición 0, orden normal) con \`weil\` (verbo al final). En B1 hablado/escrito, domina \`weil\` con verbo al final.`,

@@ -103,9 +103,11 @@ export const MULTILINGUAL_WEEKLY_SCHEDULE: WeeklyLanguageSlot[] = [
 export const MULTILINGUAL_TIPS: string[] = [
   "Usa la extensión Language Reactor en YouTube y Netflix.",
   "Practica shadowing con frases útiles (escucha y repite en voz alta).",
+  "Aplica la rutina ChatGPT Voice en 4 pasos (Inglés y Alemán): CC activado → roleplay 3–6 min → transcribir → pedir Top 3 errores críticos.",
   "Cambia el idioma del móvil y redes sociales.",
   "Escribe diarios simples en cada idioma.",
   "Prioriza comprensión auditiva durante los primeros meses.",
+  "Curiosidades multilingües: aprovecha cognados (ej. ~3.000 cognados en ruso) y canciones estructuradas (francés/italiano/portugués) para mantener la motivación.",
 ];
 
 export const MULTILINGUAL_MILESTONES: Array<{ id: string; label: string }> = [
@@ -156,13 +158,21 @@ export const LANGUAGE_GUIDES: LanguageGuide[] = [
       { title: "Breaking News English", url: "https://breakingnewsenglish.com/" },
       { title: "BBC Learning English", url: "https://www.bbc.co.uk/learningenglish" },
       { title: "EngVid", url: "https://www.engvid.com/" },
+      { title: "Curso-Ingles.com", url: "https://www.curso-ingles.com/" },
+      { title: "PlayPhrase.me (Frases en cine)", url: "https://www.playphrase.me/" },
+      { title: "Cambridge Speak & Improve (Speaking gratis)", url: "https://speakandimprove.com/" },
+      { title: "Speechace (Pronunciación)", url: "https://www.speechace.com/" },
+      { title: "SmallTalk2Me (Speaking IA)", url: "https://smalltalk2.me/" },
+      { title: "Rachel's English (Fonética US)", url: "https://rachelsenglish.com/" },
+      { title: "DeepL / Reverso / WordReference / Linguee", url: "https://www.deepl.com/" },
+      { title: "Grammarly / ProWritingAid / Thesaurus", url: "https://www.grammarly.com/" },
       { title: "Wordwall", url: "https://wordwall.net/" },
       { title: "Lyricstraining", url: "https://lyricstraining.com/" },
     ],
     series: [
-      { level: "A2–B1", titles: "Friends, Modern Family" },
-      { level: "B1–B2", titles: "Brooklyn 99, Stranger Things" },
-      { level: "B2–C1", titles: "Suits, The Crown, Sherlock" },
+      { level: "A1–A2 (Pelis sin subs)", titles: "Finding Nemo · Friends, Modern Family" },
+      { level: "B1 (Pelis & Series)", titles: "Forrest Gump · Brooklyn 99, The Office, Big Mouth" },
+      { level: "B2–C1 (Pelis & Series)", titles: "The Intern · Sense8, Suits, The Crown, Sherlock" },
     ],
     monthlyProgression: [
       { months: "Mes 1–2", target: "A2 → B1", outcome: "Conversaciones básicas + vocabulario útil" },
@@ -200,14 +210,23 @@ export const LANGUAGE_GUIDES: LanguageGuide[] = [
       "Coffee Break German en trayectos cortos (15–20 min)",
       "Slow German Podcast for Beginners para ritmo pausado",
       "Easy German para exposición a alemán cotidiano",
+      "Creadores/podcasts: Radi Alemán, Alemán con Antonia, Crónicas Germánicas y Ger_dasc",
     ],
     apps: [
       { name: "Anki", usage: "Sustantivos siempre con artículo (der/die/das) y plural", frequency: "Diario" },
-      { name: "DW Learn German (Nicos Weg)", usage: "Curso estructurado A1–B1", frequency: "2x/semana" },
+      { name: "DW Learn German (Nicos Weg A1–B1)", usage: "Curso estructurado gratuito A1–B1", frequency: "2x/semana" },
+      { name: "App VHS Deutsch (VHS Lernportal)", usage: "Cursos oficiales certificados del gobierno alemán", frequency: "2–3x/semana" },
+      { name: "ChatGPT Voice (Rutina 4 pasos)", usage: "Roleplay oral 3–5 min + Top 3 errores de casos/V2", frequency: "2x/semana" },
     ],
     websites: [
-      { title: "DW Learn German", url: "https://learngerman.dw.com/" },
+      { title: "DW Deutsch Lernen (A1–B1 Gratis)", url: "https://learngerman.dw.com/" },
+      { title: "VHS Lernportal — Cursos Gobierno Alemán", url: "https://www.vhs-lernportal.de/" },
+      { title: "Alemán con Chris", url: "https://alemanconchris.com/" },
+      { title: "Vida en Alemania (Guías & Recursos)", url: "https://vidaenalemania.com/" },
       { title: "Easy German", url: "https://www.easygerman.org/" },
+    ],
+    series: [
+      { level: "Libros indispensables (A1–B1)", titles: "Programm Gramática Alemana · Programm Ejercicios · Diccionario visual PONS · Alemán palabra por palabra" },
     ],
     weeklyChecklist: [
       { id: "de-wk-1", label: "Escuchar 2 episodios (Coffee Break / Slow German)" },
@@ -221,6 +240,7 @@ export const LANGUAGE_GUIDES: LanguageGuide[] = [
     flag: "🇮🇹",
     levelRange: "A0 → B1",
     goal: "Aprender italiano desde cero y alcanzar nivel B1 funcional en 6–8 meses mediante series, shadowing y escucha diaria.",
+    linkedTrackId: "italian-progressive",
     weeklyStructure: [
       { day: "Lunes", activity: "Vocabulario + frases clave", resources: "Duolingo, Memrise, Anki" },
       { day: "Martes", activity: "Gramática ligera", resources: "Italiano Automatico, One World Italiano" },
@@ -231,9 +251,10 @@ export const LANGUAGE_GUIDES: LanguageGuide[] = [
       { day: "Domingo", activity: "Mini test de repaso", resources: "One World Italiano ejercicios" },
     ],
     quickAccess: [
-      { title: "Serie Incastrati (A2–B1)", purpose: "Video/Series" },
-      { title: "Summertime (A2, Netflix)", purpose: "Video/Series" },
-      { title: "Baby / Black Out / L'Eredità (subtítulos italianos)", purpose: "Video/Series" },
+      { title: "IG @parla_con_tutti (Italiano REAL / LECCIONES)", purpose: "Micro-lecciones" },
+      { title: "Un medico in famiglia & I Cesaroni (A2–B1)", purpose: "Video/Series" },
+      { title: "Il Commissario Montalbano, Mare Fuori & Suburra (B1–B2)", purpose: "Video/Series" },
+      { title: "Serie Incastrati & Summertime (Netflix)", purpose: "Video/Series" },
     ],
     commuteGym: [
       "Podcasts: Podcast Italiano (principianti), Con Parole Nostre",
@@ -251,6 +272,11 @@ export const LANGUAGE_GUIDES: LanguageGuide[] = [
       { title: "One World Italiano", url: "https://www.oneworlditaliano.com/" },
       { title: "Easy Italian", url: "https://www.easyitalian.org/" },
       { title: "RaiPlay", url: "https://www.raiplay.it/" },
+      { title: "@parla_con_tutti — Italiano REAL & Series", url: "https://www.instagram.com/p/C2-kZ3OL1Mh/" },
+    ],
+    series: [
+      { level: "A1–A2 (Cotidiano)", titles: "Un medico in famiglia · I Cesaroni · Summertime" },
+      { level: "B1–B2 (Inmersión real)", titles: "Il Commissario Montalbano · Mare Fuori · Suburra · Incastrati" },
     ],
     weeklyChecklist: [
       { id: "it-wk-1", label: "Aprender 15–20 palabras nuevas" },

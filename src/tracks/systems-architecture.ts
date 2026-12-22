@@ -1341,5 +1341,93 @@ Cuando un sistema RAG alucina un 12% de las veces, iterar el *system prompt* a c
         },
       ],
     },
+    {
+      id: "sys-tier-career",
+      code: "Carrera & Cloud",
+      title: "Certificaciones, Ciberseguridad, Labs Gratuitos & Entrevistas FAANG",
+      description:
+        "Mapa de certificaciones clave, laboratorios prácticos sin registro (Cloud/K8s/Docker/Terraform), herramientas SQL/Cheatsheets, Ciberseguridad (Palo Alto & Cisco 120h) y preparación de entrevistas FAANG / CV SWE.",
+      modules: [
+        {
+          id: "sys-career-cloud-toolbox",
+          title: "Certificaciones, Labs Cloud/K8s/Terraform, Ciberseguridad & Entrevistas FAANG",
+          subtitle: "Toolbox práctica de ingeniería, Clean Code, CodeSignal y anatomía de CV SWE Amazon",
+          cognitiveLevel: "Staff / Carrera",
+          objectives: [
+            "Priorizar certificaciones de alto ROI (AZ-204, AWS DVA-C02, GCP Cloud Dev, Salesforce Dev, PMP, Scrum, MuleSoft) y rutas gratuitas de Ciberseguridad (Palo Alto Networks y Cisco 120h)",
+            "Practicar infraestructura real con labs gratuitos sin registro (Git, Linux, AWS, Kubernetes, Docker, Terraform) y modelado SQL open-source con drawdb.app",
+            "Preparar entrevistas técnicas FAANG con CodeSignal, anatomía de CV SWE estilo Amazon, Clean Code y proyectos construidos desde cero",
+          ],
+          officialResources: [
+            {
+              title: "drawDB — Diseño Visual de Esquemas SQL Open-Source",
+              url: "https://www.drawdb.app/",
+            },
+            {
+              title: "OverAPI.com — Cheatsheets Completos de Lenguajes y Herramientas",
+              url: "https://overapi.com/",
+            },
+            {
+              title: "CodeSignal — Práctica de Pruebas Técnicas Cronometradas (FAANG / Uber)",
+              url: "https://codesignal.com/",
+            },
+            {
+              title: "Cisco Networking Academy — Curso Gratuito de Ciberseguridad (120h)",
+              url: "https://skillsforall.com/",
+            },
+            {
+              title: "Palo Alto Networks — Cursos Gratuitos de Ciberseguridad",
+              url: "https://beacon.paloaltonetworks.com/",
+            },
+            {
+              title: "Build Your Own X — 5 Repositorios GitHub para Construir Proyectos Reales",
+              url: "https://github.com/codecrafters-io/build-your-own-x",
+            },
+          ],
+          theoryMarkdown: `### 1. Mapa de 7 Certificaciones Clave en Ingeniería de Sistemas
+1. **Cloud & Desarrollo:** **Microsoft AZ-204** (Azure Developer), **AWS DVA-C02** (Developer Associate), **GCP Cloud Developer**.
+2. **Ecosistemas Empresariales:** **Salesforce Developer**, **MuleSoft** (integraciones/APIs).
+3. **Gestión & Agilidad:** **PMI PMP**, **Certified Scrum Developer / Scrum Master**.
+- **Rutas gratuitas complementarias:** **Google Data Analytics**, **Google Cloud Innovator**, **4 cursos gratuitos de Ciberseguridad Palo Alto Networks** y **Cisco Ciberseguridad (120h)**.
+
+### 2. Labs Gratuitos, Herramientas y Analogías Mentales
+- **Labs prácticos sin registro:** sandboxes interactivos para practicar **Git, Linux, AWS, Kubernetes, Docker y Terraform** sin gastar en nube personal.
+- **Analogías rápidas de arquitectura:**
+  - **HashiCorp Vault** = caja fuerte bancaria con llaves temporales (gestión dinámica de secretos).
+  - **Kubernetes** = torre de control aéreo que reprograma vuelos/pods cuando una pista cae.
+  - **Swagger / OpenAPI** = menú contractual del restaurante que garantiza qué ingredientes acepta la cocina y qué devuelve.
+- **Toolbox diaria:** \`drawdb.app\` (modelado ER/SQL visual), \`OverAPI.com\` (cheatsheets), **Git cheatsheet**, **Modern JS ES6+**, **Clean Code** (funciones cortas, nombres con intención, cero comentarios obvios), **5 trucos GitHub** (atajos \`.\` para VS Code web / Codespaces, búsqueda avanzada) y **Roadmap Python** (Backend, Data, TensorFlow, Pandas, ML/NLP + reto práctico PokéAPI).
+
+### 3. Entrevistas FAANG, CV SWE Amazon y Portafolio "Build From Scratch"
+- **Anatomía CV SWE Amazon / FAANG:** 1 página, formato **XYZ** (*Logré X medido por Y haciendo Z*), verbos de impacto, métricas reales (latencia, cobertura, reducción de flakiness) y cero relleno genérico.
+- **Práctica técnica cronometrada:** sesiones en **CodeSignal** simulando evaluaciones reales de empresas tech.
+- **5 Repositorios GitHub para aprender construyendo:** \`build-your-own-x\`, \`50projects50days\`, \`JavaScript30\`, \`vanillawebprojects\`, \`react-projects\`.`,
+          examples: [
+            {
+              label: "Bullet de CV SWE estilo Amazon (Fórmula XYZ)",
+              input: "Hice pruebas automatizadas en Playwright para la app.",
+              output:
+                "Reduje el tiempo de regresión E2E en 62% (de 42 min a 16 min) y el flakiness de 18% a <1% diseñando una arquitectura sharded en Playwright con fixtures vía API sobre 140 flujos críticos.",
+              note: "Cuantifica impacto de negocio/ingeniería + método técnico concreto.",
+            },
+          ],
+          actionableLab: {
+            title: "Sprint Toolbox: Esquema SQL en drawdb.app + 3 Bullets CV XYZ + 1 Kata CodeSignal",
+            durationMinutes: 30,
+            stack: ["drawdb.app", "CodeSignal", "GitHub", "OverAPI.com"],
+            steps: [
+              "Diseña en `drawdb.app` el diagrama ER (4–5 tablas con llaves foráneas e índices) de un sistema real de tu portafolio y exporta el DDL SQL.",
+              "Reescribe 3 logros de tu CV aplicando estrictamente la fórmula XYZ de SWE Amazon con métricas verificables.",
+              "Completa 1 ejercicio cronometrado en CodeSignal (o inicia el reto Python PokéAPI / un mini-proyecto de `build-your-own-x`).",
+              "Guarda el enlace a tu cheatsheet de referencia en `OverAPI.com` y documenta 1 brecha detectada en Notas Cornell.",
+            ],
+            deliverable:
+              "Esquema SQL exportado desde `drawdb.app` + 3 bullets XYZ listos para CV + 1 ejercicio técnico cronometrado resuelto.",
+          },
+          assessmentPrompt:
+            "Escenario de Carrera (Staff / FAANG): Te preparas para una entrevista de Staff QA / Systems Engineer en una Big Tech. (1) Explica con analogías claras y rigor técnico qué problema resuelven Vault, Kubernetes y OpenAPI/Swagger en producción. (2) Redacta 2 bullets de CV en formato XYZ sobre un proyecto real tuyo. (3) Elige 1 certificación de las 7 clave + 1 ruta gratuita (Palo Alto/Cisco/Labs K8s) y justifica el orden de estudio según ROI para tu rol.",
+        },
+      ],
+    },
   ],
 };

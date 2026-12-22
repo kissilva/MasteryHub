@@ -7,12 +7,17 @@ import {
   Clock,
   Globe2,
   GraduationCap,
+  Laptop,
   NotebookPen,
   Plus,
   Search,
+  Smartphone,
   Volume2,
   Zap,
 } from "lucide-react";
+import { LEARNING_TRACKS } from "@/tracks";
+import { useDeviceContext } from "@/hooks/useDeviceContext";
+import { getDeviceContinuityPlan } from "@/lib/device-router";
 import {
   AUTOMATION_PROGRAM,
   MULTILINGUAL_WEEKLY_SCHEDULE,
@@ -69,6 +74,7 @@ interface TodayHomeProps {
     space: AppSpace,
     sub?: LearnSection | ReadSection
   ) => void;
+  onOpenTrack?: (trackId: string) => void;
   onCreateCornell: (link?: CornellDraftLink) => void;
   onOpenCornellNote: (noteId: string) => void;
   onOpenSearch: () => void;
@@ -87,12 +93,24 @@ export function TodayHome({
   onToggleLanguageWeekly,
   onCompleteTenMinuteSession,
   onNavigate,
+  onOpenTrack,
   onCreateCornell,
   onOpenCornellNote,
   onOpenSearch,
 }: TodayHomeProps) {
   const todayIso = getTodayIsoDate();
+  const { device } = useDeviceContext();
   const weekDates = useMemo(() => getWeekDates(), []);
+  const continuityPlan = useMemo(
+    () =>
+      getDeviceContinuityPlan({
+        learning,
+        tracks: LEARNING_TRACKS,
+        device,
+        todayIso,
+      }),
+    [device, learning, todayIso]
+  );
   const [tenMinOpen, setTenMinOpen] = useState(false);
   const [revealedSrsIds, setRevealedSrsIds] = useState<Record<string, boolean>>(
     {}
@@ -273,6 +291,113 @@ export function TodayHome({
           </button>
         </div>
       </header>
+
+      {/* Continuidad Multi-Dispositivo (iPhone vs Mac) */}
+      <section
+        aria-label="Continuidad multi-dispositivo"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-4"
+      >
+        <Card className="lg:col-span-7 border-[var(--accent-learn-border)] bg-[var(--bg-surface)]">
+          <CardContent className="p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)] flex items-center gap-1.5">
+                {device === "iphone" ? (
+                  <Smartphone className="h-4 w-4" />
+                ) : (
+                  <Laptop className="h-4 w-4" />
+                )}
+                Continúa ahora en este dispositivo (
+                {device === "iphone" ? "iPhone" : "Mac"})
+              </p>
+              {continuityPlan.continueNow && (
+                <Badge variant="learn">
+                  {continuityPlan.continueNow.estimatedMinutes} min
+                </Badge>
+              )}
+            </div>
+
+            {continuityPlan.continueNow ? (
+              <>
+                <div>
+                  <p className="text-xs font-medium text-[var(--ink-secondary)]">
+                    {continuityPlan.continueNow.trackTitle} ·{" "}
+                    {continuityPlan.continueNow.moduleTitle}
+                  </p>
+                  <h3 className="font-editorial text-xl font-semibold text-[var(--ink-primary)] mt-1 leading-snug">
+                    {continuityPlan.continueNow.title}
+                  </h3>
+                  <p className="text-sm text-[var(--ink-secondary)] mt-1 leading-relaxed">
+                    {continuityPlan.continueNow.description}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Button
+                    size="sm"
+                    variant="learn"
+                    onClick={() => {
+                      if (continuityPlan.continueNow?.kind === "srs") {
+                        onNavigate("learn", "srs");
+                      } else if (continuityPlan.continueNow && onOpenTrack) {
+                        onOpenTrack(continuityPlan.continueNow.trackId);
+                      } else {
+                        onNavigate("learn", "tracks");
+                      }
+                    }}
+                  >
+                    Empezar paso ahora
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-[var(--ink-secondary)]">
+                Todos tus pasos activos están al día. Abre Academia para elegir el siguiente módulo.
+              </p>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-5 bg-[var(--bg-surface)]">
+          <CardContent className="p-5 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-1.5">
+              {continuityPlan.otherDevice === "mac" ? (
+                <Laptop className="h-4 w-4" />
+              ) : (
+                <Smartphone className="h-4 w-4" />
+              )}
+              Guardado para cuando estés en{" "}
+              {continuityPlan.otherDevice === "mac" ? "Mac" : "iPhone"}
+            </p>
+            {continuityPlan.savedForOtherDevice.length > 0 ? (
+              <ul className="space-y-2">
+                {continuityPlan.savedForOtherDevice.map((step) => (
+                  <li
+                    key={step.id}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex items-start justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[var(--ink-primary)] truncate">
+                        {step.title}
+                      </p>
+                      <p className="text-[11px] text-[var(--ink-secondary)] truncate">
+                        {step.trackTitle} · {step.estimatedMinutes} min
+                      </p>
+                    </div>
+                    <Badge variant="default" className="shrink-0">
+                      {step.deviceTarget === "mac" ? "Mac" : "iPhone"}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                No tienes pasos pendientes bloqueados para{" "}
+                {continuityPlan.otherDevice === "mac" ? "Mac" : "iPhone"} en tus módulos activos.
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      </section>
 
       <Dialog open={tenMinOpen} onOpenChange={setTenMinOpen}>
         <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">

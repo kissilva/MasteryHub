@@ -9,6 +9,7 @@ import {
 } from "./backlog-career-life";
 import {
   BACKLOG_LANGUAGES_MUSIC_TRACKS,
+  italianProgressiveTrack,
   japaneseProgressiveTrack,
   musicFoundationsTrack,
   portugueseProgressiveTrack,
@@ -18,6 +19,7 @@ export {
   derechoTechPracticoTrack,
   finanzasImpuestosCoTrack,
   healthSleepEnergyTrack,
+  italianProgressiveTrack,
   japaneseProgressiveTrack,
   musicFoundationsTrack,
   negotiationInfluenceTrack,

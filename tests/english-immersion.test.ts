@@ -16,17 +16,18 @@ const ALL_MEDIA_CATEGORIES = Object.keys(
 ) as MediaCategory[];
 
 describe("English Immersion Visual Maps & SRS", () => {
-  it("expone los 5 mapas completos con 8 categorías únicas de inmersión y correctIndex válido", () => {
-    expect(englishImmersionMaps).toHaveLength(5);
+  it("expone los 6 mapas completos con 8 categorías únicas de inmersión y correctIndex válido", () => {
+    expect(englishImmersionMaps).toHaveLength(6);
 
     const mapIds = new Set(englishImmersionMaps.map((map) => map.id));
-    expect(mapIds.size).toBe(5);
+    expect(mapIds.size).toBe(6);
     expect([...mapIds]).toEqual([
       "en-b1-narrative-past",
       "en-b2-conditionals-workplace",
       "en-b2-daily-bug-triage",
       "en-c1-hedging-inversion",
       "en-c1-tech-interviews-architecture",
+      "en-b2-voice-tech-precision",
     ]);
 
     const resourceIds = new Set<string>();

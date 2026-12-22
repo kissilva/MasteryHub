@@ -87,6 +87,18 @@ STRICT ZERO-GAP RUBRIC:
               title: "Ministry of Testing — Creating Self-Healing Automated Tests with AI and Playwright",
               url: "https://www.ministryoftesting.com/articles/creating-self-healing-automated-tests-with-ai-and-playwright",
             },
+            {
+              title: "The Internet (Herokuapp) — 10 Sitios Demo para Practicar QA Automation",
+              url: "https://the-internet.herokuapp.com/",
+            },
+            {
+              title: "Demo OpenCart — E-Commerce Sandbox para Escenarios E2E",
+              url: "https://demo.opencart.com/",
+            },
+            {
+              title: "BDD — Ditch The Test Scripts! (Pruebas orientadas a comportamiento)",
+              url: "https://cucumber.io/docs/bdd/",
+            },
           ],
           theoryMarkdown: `### Principios de Automatización E2E Nivel Arquitecto
 
@@ -94,13 +106,19 @@ STRICT ZERO-GAP RUBRIC:
 2. **Locators Semánticos & Zero Sleeps**:
    - Prioriza \`getByRole\`, \`getByLabel\`, \`data-testid\` / \`accessibilityId\`.
    - Prohíbe \`waitForTimeout\` / \`browser.pause\`; usa web-first assertions (\`expect(locator).toBeVisible()\`) y esperas basadas en eventos de red o estado.
-3. **Playwright vs. WebdriverIO**:
-   - **Playwright**: velocidad, trace viewer nativo, network interception y ejecución paralela de primera clase para Web/API.
-   - **WebdriverIO**: protocolo WebDriver + integración madura con **Appium** para apps nativas/híbridas (React Native / Flutter / iOS / Android).
-4. **AI Self-Healing con Guardarraíles**:
+3. **Playwright vs. Cypress vs. Selenium / WebdriverIO**:
+   - **Playwright**: velocidad, multi-tab/multi-origin, trace viewer nativo, network interception y ejecución paralela de primera clase para Web/API (ideal para historias de usuario en JS/TS).
+   - **Cypress**: excelente DX frontend dentro del navegador, pero con más fricción en multi-dominio/multi-tab y menos flexibilidad multi-lenguaje.
+   - **Selenium (Java / C# + Selenium Manager) & WebdriverIO**: estándar W3C maduro, ecosistema empresarial (Java/C#) e integración profunda con **Appium** para apps móviles nativas/híbridas.
+4. **BDD (*Ditch The Test Scripts!*)**:
+   - Expresa escenarios críticos en lenguaje de negocio compartido (Given-When-Then) con Product/Dev para evitar scripts rígidos acoplados a la UI.
+5. **Toolbox Práctica QA (10 Sitios Demo + 10 Extensiones Chrome)**:
+   - **Sitios demo para portafolio GitHub**: \`the-internet.herokuapp.com\`, \`demo.opencart.com\`, \`saucedemo.com\`, \`demoqa.com\`, \`automationexercise.com\`, \`restful-booker.herokuapp.com\`.
+   - **Extensiones Chrome imprescindibles**: **Page Ruler**, **Window Resizer**, **WAVE** (accesibilidad), **Lighthouse** (performance/SEO/a11y), **SelectorsHub**, **Bug Magnet**, **EditThisCookie**, **ModHeader**, **JSON Viewer**, **Check My Links**.
+6. **AI Self-Healing con Guardarraíles**:
    - Útil solo para cambios cosméticos de selector (y siempre abriendo un PR/alerta para actualizar el selector en código).
    - **Regla de oro**: nunca auto-sanar fallos de negocio o elementos críticos de checkout sin revisión humana.
-5. **Principio de ROI (AICS®)**:
+7. **Principio de ROI (AICS®)**:
    - *"Automatizar todo es la forma más cara de ir más lento."* Una suite puede pasar 100% verde mientras la app es inutilizable; automatiza flujos estables de alto retorno y deja exploración/usabilidad/flujos volátiles a criterio humano.`,
           examples: [
             {
@@ -108,7 +126,25 @@ STRICT ZERO-GAP RUBRIC:
               output:
                 "En lugar de loguearse por UI en 80 tests (lento y frágil), el fixture obtiene el token por POST /auth/login, inyecta storageState y ejecuta la prueba enfocada solo en el flujo crítico.",
             },
+            {
+              label: "Historia de Usuario BDD → Playwright JS",
+              output:
+                "Given usuario autenticado en demo.opencart.com → When agrega producto y aplica cupón → Then el total refleja el descuento (implementado con getByRole + expect web-first, sin waitForTimeout).",
+            },
           ],
+          actionableLab: {
+            title: "Suite E2E Playwright + Auditoría Chrome QA sobre Sitios Demo",
+            durationMinutes: 25,
+            stack: ["Playwright TS/JS", "the-internet.herokuapp.com / demo.opencart.com", "WAVE + Lighthouse"],
+            steps: [
+              "Elige 1 flujo real en `the-internet.herokuapp.com` o `demo.opencart.com` y redáctalo primero como escenario BDD (Given/When/Then).",
+              "Automatiza 3 casos (1 feliz, 2 negativos) en Playwright usando exclusivamente locators semánticos (`getByRole`/`getByLabel`) y trace activado en reintento.",
+              "Ejecuta una auditoría rápida de la misma página con **WAVE**, **Lighthouse** y **Window Resizer** anotando 2 hallazgos reales de accesibilidad o responsive.",
+              "Publica el mini-proyecto en tu portafolio QA de GitHub con README claro y evidencia de trace.",
+            ],
+            deliverable:
+              "Spec Playwright reproducible (3 casos) + mini reporte de auditoría con WAVE/Lighthouse listo para portafolio.",
+          },
           assessmentPrompt:
             "Escenario (Nivel 1): Heredaste una suite de 120 tests E2E (Playwright para Web y WebdriverIO+Appium para Mobile) que tarda 38 minutos, falla aleatoriamente y usa `pause(5000)`. Además, un vendor propone activar 'AI Self-Healing automático en producción de CI'. Diseña: (1) tu plan técnico concreto para bajar tiempo y flakiness (fixtures, locators, paralelismo/sharding), y (2) qué reglas estrictas pondrías al AI self-healing para evitar falsos positivos que oculten bugs reales.",
         },
@@ -135,9 +171,13 @@ STRICT ZERO-GAP RUBRIC:
               title: "JSON Schema Official Specification",
               url: "https://json-schema.org/understanding-json-schema/",
             },
+            {
+              title: "Postman Collection Runner — Run Folder & Ejecución Estructurada",
+              url: "https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/",
+            },
           ],
-          theoryMarkdown: `### 1. Más allá del \`200 OK\`: Las 5 Capas de Validación de una API
-Una prueba de API que solo verifica \`status === 200\` da falsa sensación de seguridad. Toda suite profesional valida:
+          theoryMarkdown: `### 1. Más allá del \`200 OK\`: Las 5 Capas de Validación de una API (Funcionales, OAuth/JWT y Carga)
+Una prueba de API que solo verifica \`status === 200\` da falsa sensación de seguridad. Toda suite profesional cubre pruebas **funcionales, de seguridad (OAuth2/JWT, expiración y permisos) y smoke de carga**, validando 5 capas:
 1. **Status Code & Semántica HTTP**: \`201 Created\` con header \`Location\` al crear, \`204 No Content\` al borrar, \`400/422\` en validación, \`401\` sin auth, \`403\` sin permisos, \`404\` recurso inexistente, \`409\` conflicto/duplicado, \`429\` rate limit.
 2. **Contrato de Payload (JSON Schema)**: tipos exactos (\`string\`, \`number\`, \`uuid\`, \`date-time\`), campos \`required\`, \`additionalProperties: false\` cuando aplica, y compatibilidad hacia atrás (*backward compatibility*).
 3. **Reglas de Negocio e Integridad de Estado**: persistencia real (POST → GET verifica lo guardado), cálculos monetarios sin drift de punto flotante, idempotencia con \`Idempotency-Key\`.

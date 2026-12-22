@@ -105,6 +105,14 @@ STRICT ZERO-GAP RUBRIC:
               title: "Google Technical Writing — Clear & Concise Requests",
               url: "https://developers.google.com/tech-writing/one",
             },
+            {
+              title: "Curso-Ingles.com, EngVid, PlayPhrase.me, Cambridge & BBC Learning English",
+              url: "https://www.playphrase.me/",
+            },
+            {
+              title: "5 Webs Gratis de Speaking: Speak & Improve (Cambridge), Speechace, SmallTalk2Me & Rachel's English",
+              url: "https://speakandimprove.com/",
+            },
           ],
           theoryMarkdown: `### Estructura de una solicitud de acceso sin fricción
 
@@ -808,6 +816,99 @@ Los RFCs de QA fallan cuando se leen como *"reglas extra que ralentizan a Dev"*.
           },
           assessmentPrompt:
             "Escenario (RFC técnico en inglés para iOS, Android y Backend): Redacta un mini-RFC (180–240 palabras) proponiendo estandarizar `accessibilityIdentifier` / `testTag` obligatorios en todos los componentes interactivos nuevos mediante una regla de lint en CI. Tu RFC debe incluir explícitamente: (1) Problem Statement con costo de inacción cuantificado, (2) Proposal + 1 Non-Goal claro, (3) 1 alternativa descartada con su trade-off, (4) respuesta anticipada a la objeción de fricción para Devs, y (5) plan por fases con DRI y métrica de éxito.",
+        },
+      ],
+    },
+    {
+      id: "eng-immersion-toolbox",
+      code: "Inmersión & Drills",
+      title: "Rutinas ChatGPT Voice, Speaking Gratis, Pelis/Series & Micro-Gramática",
+      description:
+        "Sistema práctico de inmersión A2–C1: rutina ChatGPT Voice (4 pasos), 5 webs de speaking, películas por nivel, escritura y bloque rápido de pronunciación y vocabulario tech.",
+      modules: [
+        {
+          id: "eng-immersion-speaking",
+          title: "Rutina ChatGPT Voice (4 Pasos), 5 Webs de Speaking, Inmersión & Bloque Tech",
+          subtitle: "De práctica pasiva a producción oral diaria + escritura asistida + símbolos y tiempos verbales",
+          cognitiveLevel: "A2–C1",
+          objectives: [
+            "Ejecutar la rutina de 4 pasos con ChatGPT Voice para detectar tus 3 errores críticos de nivel cada semana",
+            "Combinar las 6 webs base, 5 webs gratuitas de speaking, herramientas de escritura (DeepL/Reverso/Grammarly/Linguee) y pelis/series por nivel",
+            "Dominar el bloque de precisión rápida: pronunciación -ough, símbolos tech (@ : - _ / *), 12 tiempos verbales, did vs. done y alternativas a 'very'",
+          ],
+          officialResources: [
+            {
+              title: "Cambridge Speak & Improve — Evaluación Oral con IA Gratuita",
+              url: "https://speakandimprove.com/",
+            },
+            {
+              title: "Speechace & SmallTalk2Me — Pronunciación y Speaking Gratis",
+              url: "https://smalltalk2.me/",
+            },
+            {
+              title: "Rachel's English — Fonética y Ritmo Americano",
+              url: "https://rachelsenglish.com/",
+            },
+            {
+              title: "PlayPhrase.me — Escucha Frases Reales en Películas",
+              url: "https://www.playphrase.me/",
+            },
+            {
+              title: "DeepL, Reverso Context, WordReference, Linguee & ProWritingAid",
+              url: "https://www.deepl.com/",
+            },
+            {
+              title: "7 Charlas TED sobre Aprendizaje de Idiomas (Lonsdale, Machová, Efromovich, Youlden, Doner)",
+              url: "https://www.ted.com/topics/language",
+            },
+          ],
+          theoryMarkdown: `### 1. Rutina ChatGPT Voice de 4 Pasos (Sirve para Inglés y Alemán)
+1. **Activa subtítulos (CC)** en ChatGPT Voice para cruzar audio y escritura en tiempo real.
+2. **Roleplay de profesor (3–6 min):** pide una conversación acotada a tu contexto real (daily standup, entrevista o vida cotidiana).
+3. **Transcribe el audio** y revisa tus frases exactas.
+4. **Auditoría quirúrgica:** pídele *"Lista mis Top 3 errores críticos de nivel B2/C1 y reescribe cada frase como un nativo"*.
+
+### 2. Rutina Intensiva por 5 Habilidades + Herramientas Gratuitas
+- **Ciclo intensivo:** 30 min fonética + 200–300 palabras base + 20–30 min gramática + práctica con nativos + repetición espaciada (SRS) + lectura diaria en inglés.
+- **6 webs gratuitas base:** \`curso-ingles.com\`, \`sesame.com\`, \`engvid.com\`, \`playphrase.me\`, \`cambridgeenglish.org\`, \`bbc.co.uk/learningenglish\`.
+- **5 webs gratis de speaking:** *Speak & Improve* (Cambridge), *Test-English*, *Speechace*, *SmallTalk2Me*, *Rachel's English*.
+- **Escritura y traducción de precisión:** Reverso, WordReference, Grammarly, ProWritingAid, Thesaurus, Linguee y DeepL.
+
+### 3. Inmersión Graduada: Pelis sin Subtítulos, Series y 7 TED Talks
+- **Películas sin subtítulos por nivel:** *Finding Nemo* (**A1–A2**), *Forrest Gump* (**B1**), *The Intern* (**B2**).
+- **Series de inmersión:** *Friends*, *Big Mouth*, *The Office*, *Sense8* (más aprendizaje con canciones).
+- **7 TED Talks de políglotas:** Chris Lonsdale, Lydia Machová, Sid Efromovich, Marc Green, Matthew Youlden, Tim Doner y Marianna Pascal.
+
+### 4. Bloque Rápido de Precisión (Entrevistas Tech & B1→C1)
+- **Símbolos tech en voz alta:** \`@\` (*at*), \`:\` (*colon*), \`-\` (*hyphen / dash*), \`_\` (*underscore*), \`/\` (*forward slash*), \`\\\` (*backslash*), \`*\` (*asterisk*).
+- **Trampa \`-ough\`:** *though* (/ðoʊ/), *through* (/θruː/), *thought* (/θɔːt/), *tough* (/tʌf/), *cough* (/kɒf/).
+- **\`did\` vs. \`done\`:** \`did\` = Past Simple (*"I did the regression yesterday"*); \`done\` = Past Participle con *have/has/had/be* (*"I have already done it"*).
+- **Alternativas a *"very"*:** *very fast* → \`rapid / blazing-fast\`, *very important* → \`critical / pivotal\`, *very clear* → \`crystal-clear / unambiguous\`, *very tired* → \`exhausted\`.
+- **Variaciones naturales de *"How are you?"*:** *"How's it going?"*, *"How have you been?"*, *"What's new on your end?"* (y Past Tense challenge + mapa de los 12 tiempos verbales + 7 consejos B2).`,
+          examples: [
+            {
+              label: "Dictado de Símbolos Tech en Llamada con EE.UU.",
+              input: "Mi correo es qa_lead-2026@acme.io y el endpoint es /api/v2/users:sync.",
+              output:
+                "My email is qa underscore lead hyphen 2026 at acme dot io, and the endpoint is forward slash api forward slash v2 forward slash users colon sync.",
+              note: "Dominar underscore, hyphen, colon y forward slash evita pausas incómodas en pair programming y entrevistas.",
+            },
+          ],
+          actionableLab: {
+            title: "Sesión de 20 Min: ChatGPT Voice (4 Pasos) + Dictado de Símbolos + Speak & Improve",
+            durationMinutes: 20,
+            stack: ["ChatGPT Voice (CC)", "Speak & Improve / PlayPhrase.me", "SRS"],
+            steps: [
+              "Haz 4 minutos de roleplay en ChatGPT Voice con CC activado sobre un incidente técnico o actualización de sprint.",
+              "Pide al final los Top 3 errores críticos de tu nivel y guarda al menos 2 correcciones en tus tarjetas SRS.",
+              "Practica en voz alta 5 frases con `did` vs. `done`, 3 palabras con `-ough` y dicta un endpoint + email usando los nombres exactos de símbolos (`@`, `_`, `-`, `:`, `/`, `*`).",
+              "Reemplaza 4 combinaciones con 'very' por adjetivos precisos C1 en tu último borrador de correo usando Reverso o Thesaurus.",
+            ],
+            deliverable:
+              "Top 3 errores detectados por ChatGPT Voice + 2 tarjetas SRS creadas + dictado fluido de símbolos tech.",
+          },
+          assessmentPrompt:
+            "Responde en inglés natural (B2–C1): (1) Corrige y explica: 'I have did a very important deploy yesterday and checked /api_v1-test:run'. (2) Escribe 3 variaciones naturales de 'How are you?' para abrir una llamada con un colega en EE.UU. (3) Explica brevemente cómo aplicarías la rutina de 4 pasos de ChatGPT Voice esta semana.",
         },
       ],
     },

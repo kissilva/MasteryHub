@@ -20,7 +20,7 @@ export interface TrackVisualMap {
   immersionHub: ImmersionResource[];
   miniDrill: MiniDrill;
   source: string;
-  speechLang: "en-US" | "de-DE" | "es-ES" | "pt-BR" | "ja-JP";
+  speechLang: "en-US" | "de-DE" | "es-ES" | "pt-BR" | "ja-JP" | "it-IT";
 }
 
 export const TRACK_IMMERSION_MAPS_BY_TRACK: Record<string, TrackVisualMap[]> = {
@@ -2974,6 +2974,851 @@ export const TRACK_IMMERSION_MAPS_BY_TRACK: Record<string, TrackVisualMap[]> = {
     },
   ],
 };
+
+const SECTION_4_MAPS_BY_TRACK: Record<string, TrackVisualMap[]> = {
+  "ai-quality-evals": [
+    {
+      id: "aiq-map-meta-harness-apex",
+      trackId: "ai-quality-evals",
+      level: "Pilar 2B",
+      topic: "AI Harness vs. Meta-Harness, Microsoft APM & APEX Loop-Back Gates",
+      coreFormula:
+        "Meta-Harness (Multi-Agent Governance) + apm.yml/apm.lock.yaml (Zero SPOF) + APEX Loop-Back Gates",
+      whenToUse: [
+        "Orquestar múltiples agentes (Claude Code, Codex, Cursor, LangGraph, CrewAI) sin perder trazabilidad.",
+        "Versionar prompts, skills y servidores MCP con apm.yml + apm.lock.yaml para evitar SPOFs en runtime.",
+        "Integrar Playwright en ciclos autónomos de verificación/remediación (APEX) o investigación sin gasto de tokens (NotebookLM MCP).",
+      ],
+      realExamples: [
+        {
+          phrase:
+            "Pin MCP servers and skills in apm.lock.yaml and cap APEX Playwright loop-back gates to 2 retries before human escalation.",
+          ipaHint: "Gobernanza reproducible + límite de loop",
+          focusTip: "Nunca dejes un agente autónomo en loop infinito ni sin versiones fijadas.",
+        },
+        {
+          phrase:
+            "Query NotebookLM via MCP for large specs without burning context tokens, then validate UI changes with Figma MCP + Playwright.",
+          ipaHint: "Research zero-token + verificación visual",
+          focusTip: "Separa lectura extensa de ejecución puntual para mantener trazas limpias.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Confundir un prompt largo de un solo agente con un Meta-Harness.",
+          right: "Separar AI Harness (ejecución single-model) de Meta-Harness (gobernanza multi-agente + políticas + APM).",
+          why: "Sin capa de gobernanza y lockfile, un cambio en una tool o skill rompe toda la flota de agentes.",
+        },
+        {
+          wrong: "Permitir loops autónomos infinitos cuando falla una prueba E2E en APEX.",
+          right: "Establecer un Loop-Back Gate con tope estricto de reintentos y escalamiento humano.",
+          why: "Evita consumo descontrolado de tokens y reward hacking sobre assertions.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "aiq-s4-apm",
+          category: "article",
+          title: "AI Harness vs. Meta-Harness + Microsoft APM (apm.yml / apm.lock.yaml)",
+          creatorOrSource: "LinkedIn — Sebasthian Arias / Juan Carlos Fuentes",
+          targetSkill: "reading",
+          whyItWorks: "Nivel Staff/Principal para gobernanza multi-agente y prevención de SPOFs.",
+          activeTask: "Resume en 3 líneas la diferencia entre AI Harness y Meta-Harness.",
+          url: "https://www.linkedin.com/feed/update/urn:li:activity:7540576639894601728",
+        },
+        {
+          id: "aiq-s4-apex",
+          category: "article",
+          title: "APEX: 9 Agentes Especialistas con Playwright y Loop-Back Gates",
+          creatorOrSource: "LinkedIn — Tanu Shree Sharma",
+          targetSkill: "reading",
+          whyItWorks: "Patrón concreto de recuperación autónoma y verificación E2E multi-agente.",
+          activeTask: "Dibuja el flujo de 3 agentes con un loop-back gate acotado.",
+          url: "https://www.linkedin.com/feed/update/urn:li:activity:7468996478087122944",
+        },
+        {
+          id: "aiq-s4-mcp-nb",
+          category: "app",
+          title: "MCP NotebookLM + Figma MCP + Playwright UI Workflow",
+          creatorOrSource: "Eric Risco / @migue.baena",
+          targetSkill: "vocabulary",
+          whyItWorks: "Investiga docs sin quemar tokens y valida UI contra diseño real.",
+          activeTask: "Define qué consultas delegarías a NotebookLM MCP antes de editar código.",
+          url: "https://www.linkedin.com/feed/update/urn:li:activity:7436077823548661787",
+        },
+        {
+          id: "aiq-s4-pandasai",
+          category: "app",
+          title: "PandasAI (RAG sobre SQL/CSV/Parquet) + Flutter/Python Rubik Solver",
+          creatorOrSource: "GitHub Open-Source",
+          targetSkill: "vocabulary",
+          whyItWorks: "Ejemplos reales de IA aplicada sobre datos tabulares y móvil.",
+          activeTask: "Revisa la arquitectura de PandasAI y define 2 validaciones deterministas para salidas SQL.",
+          url: "https://github.com/sinaptik-ai/pandas-ai",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Qué aporta un Meta-Harness + Microsoft APM frente a un AI Harness clásico?",
+        options: [
+          "Reemplaza los tests unitarios por prompts más largos.",
+          "Gobierna múltiples runtimes de agentes y fija dependencias (skills/MCP) en apm.yml + apm.lock.yaml evitando SPOFs.",
+          "Elimina la necesidad de aprobación humana en despliegues.",
+        ],
+        correctIndex: 1,
+        explanation:
+          "El AI Harness ejecuta un solo modelo; el Meta-Harness gobierna múltiples agentes y APM garantiza reproducibilidad sin SPOFs.",
+        srsPrompt: "¿Cuál es la diferencia entre AI Harness y Meta-Harness, y qué archivo fija dependencias en Microsoft APM?",
+        srsAnswer:
+          "AI Harness es la capa de ejecución single-model; Meta-Harness es la gobernanza multi-agente. Microsoft APM usa apm.yml + apm.lock.yaml para reproducibilidad sin SPOFs.",
+      },
+      source: "Sección 4.A — Meta-Harness, Microsoft APM, APEX & MCP Patterns",
+      speechLang: "es-ES",
+    },
+  ],
+  "istqb-path": [
+    {
+      id: "istqb-map-ep-agile-mindmaps",
+      trackId: "istqb-path",
+      level: "CTFL v4.0",
+      topic: "Partición de Equivalencia (Ejercicio Real), 7 Principios & Mind Maps Agile",
+      coreFormula: "EP = 1 valor por partición válida e inválida · BVA 2-val (mín-1, mín, máx, máx+1)",
+      whenToUse: [
+        "Reducir combinaciones redundantes manteniendo 100% de cobertura de particiones válidas e inválidas.",
+        "Estructurar pruebas exploratorias y charters ágiles con Mind Maps (Agile Testing Days).",
+      ],
+      realExamples: [
+        {
+          phrase: "Descuento: <$50 (0%), $50–$100 (10%), >$100 (20%) → 1 partición inválida (<0) + 3 válidas.",
+          ipaHint: "Mínimo 4 casos EP; 2-val BVA en 0, 49, 50, 100, 101",
+          focusTip: "Siempre identifica primero la partición inválida (valores negativos o no numéricos).",
+        },
+        {
+          phrase: "Usa Mind Maps en Agile Testing para mapear riesgos, flujos, datos y criterios de DoD antes de escribir casos.",
+          ipaHint: "Agile Testing Days + DoD Scrum",
+          focusTip: "Un mapa mental de 1 página alinea mejor a QA, Dev y PO que un Excel de 400 filas.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Probar solo particiones válidas (ej. $25, $75, $150) olvidando montos negativos o cero.",
+          right: "Incluir al menos 1 representante de cada partición válida Y de cada partición inválida.",
+          why: "CTFL v4.0 exige cubrir tanto particiones válidas como inválidas para lograr 100% EP coverage.",
+        },
+        {
+          wrong: "Creer que 100% de cobertura EP equivale a probar exhaustivamente todas las combinaciones.",
+          right: "Recordar el Principio #2 ISTQB: las pruebas exhaustivas son imposibles; prioriza por riesgo y BVA.",
+          why: "Mezclar cobertura de particiones con exhaustividad es una trampa clásica de examen.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "istqb-s4-7p",
+          category: "article",
+          title: "Playlist 7 Principios ISTQB (Juan Luis Restituyo) + fullAdvanced.com",
+          creatorOrSource: "YouTube / Comunidad QA",
+          targetSkill: "listening",
+          whyItWorks: "Refuerza los 7 principios con ejemplos prácticos de examen CTFL v4.0.",
+          activeTask: "Recita los 7 principios ISTQB y da 1 ejemplo real de 'paradoja del pesticida'.",
+          url: "https://www.youtube.com/watch?v=Gd5g-1jFgxY&list=PL6WLlg9zCNItm8KwLdf-6LopuGxSDUvi2",
+        },
+        {
+          id: "istqb-s4-mindmaps",
+          category: "article",
+          title: "Mind Maps Tutorial — Agile Testing Days",
+          creatorOrSource: "SlideShare",
+          targetSkill: "reading",
+          whyItWorks: "Acelera el diseño visual de estrategias de prueba y charters exploratorios.",
+          activeTask: "Crea un mind map de 4 ramas para un flujo de login/pagos.",
+          url: "https://es.slideshare.net/slideshow/mind-maps-tutorial-agile-testing-days/16327588#97",
+        },
+        {
+          id: "istqb-s4-ep-drill",
+          category: "article",
+          title: "Ejercicio Real ISTQB de Partición de Equivalencia (#107)",
+          creatorOrSource: "Comunidad Testing & QA",
+          targetSkill: "reading",
+          whyItWorks: "Entrena el cálculo exacto de particiones válidas e inválidas estilo examen.",
+          activeTask: "Resuelve el ejercicio de particiones y calcula los valores de 2-val y 3-val BVA.",
+          url: "https://www.facebook.com/groups/qualitystreamgroup/permalink/1804183366404780/",
+        },
+        {
+          id: "istqb-s4-guru99",
+          category: "app",
+          title: "Guru99 Software Testing & fullAdvanced.com (#108 / #110)",
+          creatorOrSource: "Web Gratuita QA",
+          targetSkill: "vocabulary",
+          whyItWorks: "Referencia gratuita con comparaciones rápidas y bancos de preguntas.",
+          activeTask: "Repasa 10 preguntas de práctica y anota tus 2 errores en SRS.",
+          url: "https://www.guru99.com/software-testing.html",
+        },
+      ],
+      miniDrill: {
+        prompt: "Si una regla otorga 0% (<$50), 10% ($50–$100) y 20% (>$100) para montos >= $0, ¿qué conjunto cubre 100% Partición de Equivalencia (incluyendo inválida)?",
+        options: [
+          "$10, $60, $120",
+          "-$5, $25, $75, $150",
+          "$49, $50, $51, $100",
+        ],
+        correctIndex: 1,
+        explanation: "Incluye 1 valor en la partición inválida (<$0) y 1 en cada una de las 3 particiones válidas.",
+        srsPrompt: "Ejercicio ISTQB EP: Regla de descuento <$50 (0%), $50–$100 (10%), >$100 (20%) para montos >= $0. ¿Cuántas particiones hay?",
+        srsAnswer: "4 particiones: 1 inválida (<$0) y 3 válidas ($0–$49.99, $50–$100, >$100). Mínimo 4 casos de prueba para 100% EP.",
+      },
+      source: "Sección 4.B — ISTQB EP (#107), 7 Principios (#102) & Agile Mind Maps (#103)",
+      speechLang: "es-ES",
+    },
+  ],
+  "qa-automation-devops": [
+    {
+      id: "qaa-map-pw-bdd-toolbox",
+      trackId: "qa-automation-devops",
+      level: "Nivel 1",
+      topic: "Playwright vs. Selenium/Cypress, BDD, APIs/Postman & Chrome QA Extensions",
+      coreFormula: "Playwright (Web/API rápido) · Appium/WDIO (Mobile) · BDD (Comportamiento, no scripts frágiles)",
+      whenToUse: [
+        "Elegir stack de automatización justificando trade-offs técnicos ante stakeholders.",
+        "Practicar E2E/API reales en sitios demo y auditar accesibilidad/responsive con extensiones Chrome.",
+      ],
+      realExamples: [
+        {
+          phrase: "Ditch brittle UI scripts: describe business behavior in BDD and automate stable critical paths with Playwright + Postman API checks.",
+          ipaHint: "BDD + Playwright + API Contract",
+          focusTip: "Separa la intención de negocio (Given/When/Then) del detalle técnico de selectores.",
+        },
+        {
+          phrase: "Ejecuta carpetas específicas con Postman Run Folder validando OAuth/JWT, JSON Schema y casos negativos antes de correr E2E.",
+          ipaHint: "API-First Quality Gate",
+          focusTip: "Detectar fallos de auth o contrato en API ahorra 10x tiempo frente a depurar fallos E2E.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Escribir escenarios BDD con pasos de UI ('Click button #submit_123').",
+          right: "Escribir BDD en lenguaje declarativo de negocio ('When the customer completes checkout').",
+          why: "Acoplar Gherkin a selectores UI destruye la mantenibilidad y el propósito colaborativo de BDD.",
+        },
+        {
+          wrong: "Usar Cypress o Selenium por costumbre sin evaluar soporte multi-tab, mobile Appium o lenguaje del equipo.",
+          right: "Elegir Playwright para Web/API moderno y WDIO/Appium o Selenium Manager cuando el ecosistema lo exige.",
+          why: "Cada herramienta tiene trade-offs concretos en paralelismo, traces y soporte móvil.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "qaa-s4-demos",
+          category: "app",
+          title: "10 Sitios Demo QA (the-internet.herokuapp.com, demo.opencart.com, saucedemo.com)",
+          creatorOrSource: "QA Practice Sandboxes",
+          targetSkill: "vocabulary",
+          whyItWorks: "Entornos públicos seguros para construir portafolio QA en GitHub.",
+          activeTask: "Automatiza 1 historia de usuario completa en demo.opencart.com con Playwright.",
+          url: "https://the-internet.herokuapp.com/",
+        },
+        {
+          id: "qaa-s4-chrome",
+          category: "app",
+          title: "10 Extensiones Chrome QA: Page Ruler, Window Resizer, WAVE & Lighthouse",
+          creatorOrSource: "Chrome Web Store",
+          targetSkill: "vocabulary",
+          whyItWorks: "Detectan bugs visuales, responsive y de accesibilidad en segundos.",
+          activeTask: "Audita 1 pantalla con WAVE y Lighthouse y documenta 2 hallazgos.",
+        },
+        {
+          id: "qaa-s4-postman",
+          category: "article",
+          title: "APIs/Postman Run Folder, OAuth/JWT & Pruebas de Carga (#129 / #130 / #150)",
+          creatorOrSource: "Postman Learning Center",
+          targetSkill: "reading",
+          whyItWorks: "Estructura colecciones por carpeta con validaciones funcionales y de seguridad.",
+          activeTask: "Configura un Run Folder en Postman con 3 requests encadenados y validación de token.",
+          url: "https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/",
+        },
+        {
+          id: "qaa-s4-bdd",
+          category: "article",
+          title: "Ditch The Test Scripts! (BDD) & Playwright vs. Selenium/Cypress (#123 / #151)",
+          creatorOrSource: "Cucumber / Playwright Docs",
+          targetSkill: "reading",
+          whyItWorks: "Alinea criterios de negocio con automatización limpia y mantenible.",
+          activeTask: "Reescribe 1 test script rígido en formato BDD declarativo (Given/When/Then).",
+          url: "https://cucumber.io/docs/bdd/",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cuándo conviene elegir Playwright frente a Cypress o Selenium clásico en un proyecto Web moderno?",
+        options: [
+          "Solo cuando el equipo programa en Java 8.",
+          "Cuando necesitas multi-tab/multi-origin, trace viewer nativo, network mocking y paralelismo rápido out-of-the-box.",
+          "Cuando quieres reemplazar todas las pruebas unitarias por E2E.",
+        ],
+        correctIndex: 1,
+        explanation: "Playwright destaca por multi-tab/multi-origin, auto-waiting, trace viewer y sharding nativo en CI.",
+        srsPrompt: "¿Qué diferencia clave tiene Playwright frente a Cypress y cuándo sigue siendo esencial Selenium/WDIO?",
+        srsAnswer:
+          "Playwright soporta multi-tab/multi-origin, trace viewer y múltiples lenguajes con gran velocidad; Selenium/WDIO sigue siendo clave en ecosistemas Java/C# heredados y Mobile con Appium.",
+      },
+      source: "Sección 4.B — Playwright vs. Selenium/Cypress, BDD, Postman & QA Toolbox",
+      speechLang: "es-ES",
+    },
+  ],
+  "systems-architecture": [
+    {
+      id: "sys-map-cloud-career-analogies",
+      trackId: "systems-architecture",
+      level: "Carrera & Cloud",
+      topic: "Analogías Vault/K8s/Swagger, 7 Certificaciones, Labs Gratis & CV SWE Amazon",
+      coreFormula: "Vault (Secretos) · K8s (Orquestación) · OpenAPI (Contrato) · CV XYZ (Logré X medido por Y haciendo Z)",
+      whenToUse: [
+        "Explicar arquitectura Cloud/DevOps con claridad en entrevistas FAANG y con perfiles no técnicos.",
+        "Practicar K8s/Docker/Terraform/SQL en labs gratuitos sin costos de nube.",
+      ],
+      realExamples: [
+        {
+          phrase: "Vault gestiona secretos efímeros, Kubernetes mantiene el estado deseado de contenedores y Swagger define el contrato API.",
+          ipaHint: "3 pilares de plataforma moderna",
+          focusTip: "Usa primero la analogía de 1 línea y luego baja al detalle técnico (RBAC, probes, JSON Schema).",
+        },
+        {
+          phrase: "Logré reducir el tiempo de regresión en 62% (de 42m a 16m) diseñando sharding en Playwright con fixtures API.",
+          ipaHint: "Fórmula CV SWE Amazon (XYZ)",
+          focusTip: "Toda bala de CV debe responder: qué lograste (X), cómo se midió (Y) y qué construiste (Z).",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Listar responsabilidades genéricas en el CV ('Encargado de pruebas y despliegues').",
+          right: "Escribir bullets XYZ con métricas verificables ('Reduje flakiness de 18% a <1% implementando fixtures API').",
+          why: "Los reclutadores FAANG/Amazon filtran por impacto cuantificable y alcance técnico real.",
+        },
+        {
+          wrong: "Pagar certificaciones en desorden sin practicar en laboratorios reales.",
+          right: "Practicar primero en labs gratuitos (Git/Linux/AWS/K8s/Docker/Terraform) y elegir 1 certificación de alto ROI.",
+          why: "La experiencia demostrable en labs y portafolio pesa más que coleccionar badges teóricos.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "sys-s4-drawdb",
+          category: "app",
+          title: "drawdb.app (SQL Visual) & OverAPI.com (Cheatsheets)",
+          creatorOrSource: "Open-Source Web Tools",
+          targetSkill: "vocabulary",
+          whyItWorks: "Acelera diseño relacional y consulta rápida de sintaxis sin fricción.",
+          activeTask: "Modela 4 tablas en drawdb.app y exporta el script PostgreSQL.",
+          url: "https://www.drawdb.app/",
+        },
+        {
+          id: "sys-s4-cyber",
+          category: "article",
+          title: "Ciberseguridad Gratis: Palo Alto Networks (4 cursos) & Cisco (120h) + Labs Cloud/K8s/Terraform",
+          creatorOrSource: "Palo Alto / Cisco / Labs sin registro",
+          targetSkill: "reading",
+          whyItWorks: "Fortalece fundamentos de seguridad e infraestructura sin costo.",
+          activeTask: "Elige 1 lab práctico de Docker/K8s o 1 módulo inicial de Cisco Ciberseguridad.",
+          url: "https://skillsforall.com/",
+        },
+        {
+          id: "sys-s4-codesignal",
+          category: "app",
+          title: "CodeSignal + Entrevistas FAANG & CV SWE Amazon (#68 / #91 / #142)",
+          creatorOrSource: "CodeSignal / Prep FAANG",
+          targetSkill: "vocabulary",
+          whyItWorks: "Entrena resolución cronometrada y comunicación estructurada de impacto.",
+          activeTask: "Resuelve 1 kata cronometrada en CodeSignal y mejora 2 bullets de tu CV.",
+          url: "https://codesignal.com/",
+        },
+        {
+          id: "sys-s4-repos",
+          category: "article",
+          title: "5 Repos GitHub de Proyectos (build-your-own-x, 50projects50days, JavaScript30, vanillawebprojects, react-projects)",
+          creatorOrSource: "GitHub (#76)",
+          targetSkill: "reading",
+          whyItWorks: "Aprendizaje por construcción real mucho más efectivo que tutoriales pasivos.",
+          activeTask: "Elige 1 mini-proyecto de build-your-own-x o JavaScript30 y construye el MVP.",
+          url: "https://github.com/codecrafters-io/build-your-own-x",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Qué estructura de bullet cumple el estándar de CV SWE estilo Amazon / FAANG?",
+        options: [
+          "Responsable de automatizar pruebas y revisar bugs diariamente.",
+          "Logré reducir la latencia p95 en 42% (de 820ms a 475ms) optimizando índices SQL y caché Redis.",
+          "Trabajé con Kubernetes, Docker, Python y AWS en el equipo de plataforma.",
+        ],
+        correctIndex: 1,
+        explanation: "Aplica la fórmula XYZ: logro concreto (X) + métrica verificable (Y) + mecanismo técnico (Z).",
+        srsPrompt: "¿Cuál es la fórmula XYZ para bullets de CV SWE Amazon y qué resuelve HashiCorp Vault vs. Kubernetes?",
+        srsAnswer:
+          "Fórmula XYZ: 'Logré [X] medido por [Y] haciendo [Z]'. Vault gestiona secretos dinámicos; Kubernetes orquesta y auto-repara contenedores según estado deseado.",
+      },
+      source: "Sección 4.C — 7 Certificaciones, Labs Cloud, Ciberseguridad & FAANG CV",
+      speechLang: "es-ES",
+    },
+  ],
+  "german-progressive": [
+    {
+      id: "de-map-dw-vhs-voice",
+      trackId: "german-progressive",
+      level: "A1–B1",
+      topic: "Ecosistema Oficial Alemán: DW Deutsch Lernen, App VHS Deutsch, 4 Libros & ChatGPT Voice",
+      coreFormula: "DW/VHS (Estructura oficial) + 4 Libros Base + ChatGPT Voice (4 Pasos) + Podcasts diarios",
+      whenToUse: [
+        "Seguir una ruta 100% gratuita y certificada del gobierno alemán desde A1 hasta B1.",
+        "Practicar producción oral diaria con corrección explícita de género (der/die/das) y regla V2.",
+      ],
+      realExamples: [
+        {
+          phrase: "Ich lerne jeden Tag mit DW Deutsch Lernen und der VHS-App, weil ich sicher Deutsch sprechen möchte.",
+          ipaHint: "weil ... sprechen möchte (verbo conjugado al final)",
+          focusTip: "Revisa siempre género del sustantivo (die App) y verbo final en subordinada con weil.",
+        },
+        {
+          phrase: "Heute übe ich fünf Minuten mit ChatGPT Voice, damit ich meine drei häufigsten Fehler korrigieren kann.",
+          ipaHint: "Inversión V2 (Heute übe ich) + damit ... kann",
+          focusTip: "Aplica la rutina de 4 pasos para auditar casos y orden verbal en tiempo real.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Memorizar sustantivos sin artículo ('Tisch', 'Arbeit') y estudiar solo gramática sin audio.",
+          right: "Aprender siempre 'der Tisch', 'die Arbeit' combinando VHS/DW + 4 min de ChatGPT Voice.",
+          why: "Sin el artículo memorizado desde el día 1, los casos Akkusativ y Dativ se vuelven imposibles.",
+        },
+        {
+          wrong: "Pagar plataformas genéricas antes de aprovechar los cursos oficiales gratuitos del gobierno alemán.",
+          right: "Usar DW Deutsch Lernen + App VHS Deutsch + los 4 libros base (Programm/PONS).",
+          why: "DW y VHS están diseñados exactamente para los estándares Goethe/TELC A1–B1.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "de-s4-dw-vhs",
+          category: "app",
+          title: "DW Deutsch Lernen (A1–B1) & App VHS Deutsch (Gobierno Alemán)",
+          creatorOrSource: "learngerman.dw.com / vhs-lernportal.de",
+          targetSkill: "listening",
+          whyItWorks: "Currículo oficial gratuito alineado al Marco Común Europeo A1–B1.",
+          activeTask: "Completa 1 lección corta en DW Nicos Weg o App VHS Deutsch hoy.",
+          url: "https://www.vhs-lernportal.de/",
+        },
+        {
+          id: "de-s4-books",
+          category: "book",
+          title: "4 Libros Indispensables: Programm Gramática, Programm Ejercicios, PONS Visual & Alemán Palabra por Palabra",
+          creatorOrSource: "Curaduría @oye_sandra",
+          targetSkill: "reading",
+          whyItWorks: "Referencia gramatical clara para hispanohablantes + vocabulario visual.",
+          activeTask: "Resuelve 1 página de ejercicios de casos y pasa tus 3 errores a SRS.",
+        },
+        {
+          id: "de-s4-podcasts",
+          category: "podcast",
+          title: "Creadores & Podcasts: Radi Alemán, Alemán con Antonia, Crónicas Germánicas, Ger_dasc & alemanconchris.com",
+          creatorOrSource: "Podcasts / Web",
+          targetSkill: "listening",
+          whyItWorks: "Alemán real explicado con matices culturales de vida en Alemania.",
+          activeTask: "Escucha 10 min de Radi Alemán o Alemán con Antonia durante un trayecto.",
+          url: "https://vidaenalemania.com/",
+        },
+        {
+          id: "de-s4-voice",
+          category: "app",
+          title: "Rutina ChatGPT Voice 4 Pasos en Alemán (#23)",
+          creatorOrSource: "ChatGPT Voice + CC",
+          targetSkill: "speaking",
+          whyItWorks: "Convierte conocimiento pasivo en producción oral real con corrección inmediata.",
+          activeTask: "Haz 3 min de roleplay en una cafetería en Berlín y pide tus Top 3 errores.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cuál es la combinación oficial gratuita recomendada para avanzar de A1 a B1 en alemán?",
+        options: [
+          "Solo traducir listas de 500 palabras sueltas sin artículo.",
+          "DW Deutsch Lernen + App VHS Deutsch (gobierno alemán) + rutina oral de 4 pasos en ChatGPT Voice.",
+          "Ver películas de ciencia ficción sin subtítulos desde el día 1.",
+        ],
+        correctIndex: 1,
+        explanation: "Une estructura oficial certificada (DW/VHS) con producción oral guiada y corrección de errores críticos.",
+        srsPrompt: "Nombra los 2 recursos oficiales gratuitos clave de alemán (A1–B1) y los 4 libros indispensables recomendados.",
+        srsAnswer:
+          "Recursos oficiales: DW Deutsch Lernen y App VHS Deutsch (gobierno alemán). 4 libros: Programm Gramática Alemana, Programm Ejercicios, Diccionario visual PONS y Alemán palabra por palabra.",
+      },
+      source: "Sección 4.D — Alemán A1–B1 (DW, VHS, 4 Libros, Creadores & ChatGPT Voice)",
+      speechLang: "de-DE",
+    },
+  ],
+  "oratory-vocal-presence": [
+    {
+      id: "ora-map-metacognition-pomodoro-blurting",
+      trackId: "oratory-vocal-presence",
+      level: "Nivel 4",
+      topic: "Pomodoro 25+2+3 (Barbara Oakley), Blurting Method, Bill Gates & 7 TED Talks",
+      coreFormula: "25m Foco + 2m Blurting (Active Recall) + 3m Silencio Difuso → Nota Cornell → Caja 1 Leitner",
+      whenToUse: [
+        "Estudiar temas densos (arquitectura, idiomas, libros) evitando la ilusión de competencia por relectura.",
+        "Preparar charlas o reuniones difíciles aplicando técnicas de las 7 TED Talks y 3 películas de oratoria.",
+      ],
+      realExamples: [
+        {
+          phrase: "Cierra el libro al minuto 25, haz 2 minutos de Blurting en blanco y deja 3 minutos sin pantallas para consolidar.",
+          ipaHint: "Pomodoro 25+2+3 + Modo Difuso",
+          focusTip: "Revisar el celular en el descanso bloquea el modo difuso y borra la consolidación reciente.",
+        },
+        {
+          phrase: "Aplica el Método SAI (Segmentar, Asociar, Interaccionar) y pasa tus lagunas de Blurting a Notas Cornell + Caja 1 Leitner.",
+          ipaHint: "SABED/SAI + Leitner SRS",
+          focusTip: "Un error descubierto en Blurting vale 5× más que subrayar sin cerrar el libro.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Subrayar y releer 3 veces el mismo capítulo y revisar redes en los 5 minutos de pausa.",
+          right: "Usar Pomodoro 25+2+3, Blurting Method para exponer lagunas y pasarlas a Notas Cornell + Leitner.",
+          why: "La recuperación activa (Blurting) revela exactamente qué NO sabes; la relectura solo crea familiaridad falsa.",
+        },
+        {
+          wrong: "Leer pasivamente sin dialogar con el autor ni resumir lo esencial.",
+          right: "Aplicar las reglas de Bill Gates (notas marginales, bloques de foco y síntesis propia).",
+          why: "Sin interacción activa con el texto, la retención a 7 días cae por debajo del 15%.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "ora-s4-ted7",
+          category: "article",
+          title: "7 TED Talks Imprescindibles (Tim Urban, Amy Cuddy, Julian Treasure, Robert Waldinger, Dan Pink, Celeste Headlee, Angela Duckworth)",
+          creatorOrSource: "TED.com",
+          targetSkill: "listening",
+          whyItWorks: "Referentes maestros de procrastinación, presencia corporal, voz, conversación y grit.",
+          activeTask: "Elige 1 charla (ej. Celeste Headlee o Julian Treasure) y aplica 1 técnica en tu próxima reunión.",
+          url: "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen",
+        },
+        {
+          id: "ora-s4-movies",
+          category: "movie",
+          title: "3 Películas Masterclass de Oratoria (El discurso del rey, 12 hombres en pugna, Dead Poets Society)",
+          creatorOrSource: "Cine & Retórica",
+          targetSkill: "speaking",
+          whyItWorks: "Muestran pausas, control emocional bajo presión y persuasión estructurada en acción.",
+          activeTask: "Analiza 1 discurso clave anotando uso de pausas, ritmo e inflexión final.",
+        },
+        {
+          id: "ora-s4-oakley",
+          category: "book",
+          title: "Pomodoro 25+2+3 (Barbara Oakley) & Lectura Activa de Bill Gates (#166 / #96)",
+          creatorOrSource: "Learning How to Learn / GatesNotes",
+          targetSkill: "reading",
+          whyItWorks: "Combina foco profundo, recuperación inmediata y consolidación en modo difuso.",
+          activeTask: "Ejecuta 1 ciclo completo 25+2+3 hoy y crea 1 Nota Cornell.",
+          url: "https://barbaraoakley.com/",
+        },
+        {
+          id: "ora-s4-blurting",
+          category: "app",
+          title: "Blurting Method + Sistema Leitner + Método SAI (#157 / #158 / #41 / #62)",
+          creatorOrSource: "Notas Cornell & SRS Mastery Hub",
+          targetSkill: "vocabulary",
+          whyItWorks: "Conecta directamente las brechas de memoria con repaso espaciado 1-3-7-14-30 días.",
+          activeTask: "Haz 2 min de Blurting al terminar tu lectura y envía tu mayor laguna a Caja 1.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cómo se distribuye el Pomodoro optimizado de Barbara Oakley y qué va justo después del foco?",
+        options: [
+          "25 min foco + 5 min revisando redes sociales.",
+          "25 min foco + 2 min de recuperación activa (Blurting) + 3 min de descanso silencioso sin pantallas.",
+          "50 min leyendo pasivamente sin pausas ni notas.",
+        ],
+        correctIndex: 1,
+        explanation: "Los 2 min de active recall fijan lo aprendido y exponen brechas; los 3 min en silencio activan el modo difuso.",
+        srsPrompt: "¿Qué es el Pomodoro 25+2+3 de Barbara Oakley y qué significan las siglas del Método SAI?",
+        srsAnswer:
+          "Pomodoro 25+2+3: 25m foco + 2m recuperación activa (Blurting) + 3m descanso silencioso sin pantallas. Método SAI: Segmentar, Asociar e Interaccionar.",
+      },
+      source: "Sección 4.D — Oratoria, 7 TED Talks, Pomodoro 25+2+3, Blurting & SABED/SAI",
+      speechLang: "es-ES",
+    },
+  ],
+  "italian-progressive": [
+    {
+      id: "it-map-parla-series",
+      trackId: "italian-progressive",
+      level: "A1–A2",
+      topic: "Italiano REAL (@parla_con_tutti), Falsos Amigos & Consonantes Dobles",
+      coreFormula: "Evitar Itañol (uscire/salire/guardare/ufficio) + Geminazione (casa/cassa, nono/nonno)",
+      whenToUse: [
+        "Arrancar italiano desde cero sin arrastrar calcos del español.",
+        "Practicar pronunciación clara de c/g, gli, gn y consonantes dobles desde la primera semana.",
+      ],
+      realExamples: [
+        {
+          phrase: "Sono uscito presto, sono salito in ufficio e ho guardato una lezione in italiano.",
+          ipaHint: "uscire (salir) · salire (subir) · ufficio (oficina) · guardare (mirar)",
+          focusTip: "Marca bien las dobles en 'ufficio' y 'lezione' con ritmo musical.",
+        },
+        {
+          phrase: "A colazione mangio pane con il burro, non sono mai imbarazzato quando parlo italiano.",
+          ipaHint: "burro (mantequilla) · imbarazzato (avergonzado)",
+          focusTip: "Evita los falsos amigos más frecuentes entre español e italiano.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Decir 'Sono salito di casa' para decir 'Salí de casa'.",
+          right: "Decir 'Sono uscito di casa' (salire = subir).",
+          why: "'Salire' es uno de los falsos amigos más traicioneros para hispanohablantes.",
+        },
+        {
+          wrong: "Pronunciar 'nono' (noveno) y 'nonno' (abuelo) con la misma duración.",
+          right: "Alargar ligeramente la doble consonante en 'nonno', 'cassa' y 'palla'.",
+          why: "En italiano la geminación cambia completamente el significado de la palabra.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "it-s4-parla",
+          category: "app",
+          title: "@parla_con_tutti — Italiano REAL & LECCIONES",
+          creatorOrSource: "Instagram",
+          targetSkill: "speaking",
+          whyItWorks: "Expresiones vivas y micro-lecciones prácticas de italiano contemporáneo.",
+          activeTask: "Mira 2 reels de 'Italiano REAL' y repite 3 frases en voz alta.",
+          url: "https://www.instagram.com/p/C2-kZ3OL1Mh/",
+        },
+        {
+          id: "it-s4-oneworld",
+          category: "article",
+          title: "One World Italiano — Gramática y Artículos Gratis",
+          creatorOrSource: "oneworlditaliano.com",
+          targetSkill: "reading",
+          whyItWorks: "Explicaciones breves de artículos (il/lo/la/gli) y ejercicios interactivos.",
+          activeTask: "Completa 1 ejercicio de artículos definidos y anota 3 ejemplos.",
+          url: "https://www.oneworlditaliano.com/",
+        },
+        {
+          id: "it-s4-podcast",
+          category: "podcast",
+          title: "Podcast Italiano (Principianti) & Easy Italian",
+          creatorOrSource: "Podcast / YouTube",
+          targetSkill: "listening",
+          whyItWorks: "Audio natural a velocidad clara para entrenar oído desde A1.",
+          activeTask: "Escucha 10 minutos repitiendo 3 frases completas en voz alta.",
+        },
+        {
+          id: "it-s4-music",
+          category: "song",
+          title: "Música Italiana para Pronunciación (Måneskin, Laura Pausini, Eros Ramazzotti)",
+          creatorOrSource: "Spotify / Lyricstraining",
+          targetSkill: "pronunciation",
+          whyItWorks: "Entrena vocales abiertas y consonantes dobles con melodía pegajosa.",
+          activeTask: "Lee y canta 1 estrofa marcando todas las consonantes dobles.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cómo se dice correctamente 'Salí temprano y subí a la oficina' en italiano natural?",
+        options: [
+          "Sono salito pronto e sono subido in officina.",
+          "Sono uscito presto e sono salito in ufficio.",
+          "Ho uscito presto e ho guardato in ufficio.",
+        ],
+        correctIndex: 1,
+        explanation: "'Uscire' = salir (con auxiliar essere), 'presto' = temprano/pronto, 'salire' = subir, 'ufficio' = oficina.",
+        srsPrompt: "Traduce al italiano evitando 4 falsos amigos: 'Salí temprano, subí a la oficina y miré un episodio'.",
+        srsAnswer: "Sono uscito presto, sono salito in ufficio e ho guardato un episodio.",
+      },
+      source: "Sección 4.E — Italiano Progresivo (@parla_con_tutti)",
+      speechLang: "it-IT",
+    },
+    {
+      id: "it-map-series-immersion",
+      trackId: "italian-progressive",
+      level: "B1",
+      topic: "Escalera de 5 Series Italianas & Conectores Reales (Passato Prossimo)",
+      coreFormula: "Un medico in famiglia → I Cesaroni → Montalbano → Mare Fuori / Suburra (Subs IT + Shadowing)",
+      whenToUse: [
+        "Escalar comprensión auditiva real desde comedia familiar clara hasta drama contemporáneo.",
+        "Incorporar conectores cotidianos (allora, cioè, comunque, magari) y Passato Prossimo natural.",
+      ],
+      realExamples: [
+        {
+          phrase: "Allora, ieri ho guardato una puntata di Montalbano e comunque ho capito quasi tutto!",
+          ipaHint: "Allora / comunque + Passato Prossimo",
+          focusTip: "Usa conectores naturales al inicio de frase para ganar fluidez inmediata.",
+        },
+        {
+          phrase: "Siamo andati al cinema, ma dai, il film era bellissimo!",
+          ipaHint: "essere + concordancia plural (andati) + Ma dai!",
+          focusTip: "Los verbos de movimiento (andare, uscire, salire) usan 'essere' y concuerdan en género y número.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Ver series italianas con subtítulos en español durante meses.",
+          right: "Activar subtítulos únicamente en italiano (Language Reactor) y hacer 45s de shadowing por escena.",
+          why: "Leer subtítulos en español impide que el cerebro procese la fonética y sintaxis italiana.",
+        },
+        {
+          wrong: "Usar 'avere' con verbos de movimiento ('Ho andato', 'Ho uscito').",
+          right: "Usar 'essere' con concordancia ('Sono andato/a', 'Sono uscito/a').",
+          why: "Es el error gramatical más común al pasar de A1 a B1 en italiano.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "it-s4-series-a2",
+          category: "series",
+          title: "Un medico in famiglia & I Cesaroni (Inmersión A2–B1)",
+          creatorOrSource: "RaiPlay / Curaduría @parla_con_tutti",
+          targetSkill: "listening",
+          whyItWorks: "Vocabulario cotidiano de familia, trabajo y humor romano accesible.",
+          activeTask: "Mira 12 minutos con subtítulos en italiano y anota 3 expresiones de 'allora/cioè'.",
+          url: "https://www.raiplay.it/",
+        },
+        {
+          id: "it-s4-series-b1",
+          category: "series",
+          title: "Il Commissario Montalbano, Mare Fuori & Suburra (B1–B2)",
+          creatorOrSource: "RaiPlay / Netflix",
+          targetSkill: "listening",
+          whyItWorks: "Entrena velocidad conversacional real y oído ante acentos regionales.",
+          activeTask: "Haz 3 pasadas de shadowing sobre un diálogo de 45 segundos.",
+        },
+        {
+          id: "it-s4-rai-news",
+          category: "news",
+          title: "Rai News & Italiano Automatico Shorts",
+          creatorOrSource: "raiplay.it / YouTube",
+          targetSkill: "reading",
+          whyItWorks: "Titulares claros en italiano estándar para complementar el registro coloquial.",
+          activeTask: "Lee 2 noticias breves y resúmelas en 3 frases usando Passato Prossimo.",
+          url: "https://www.raiplay.it/",
+        },
+        {
+          id: "it-s4-lr",
+          category: "app",
+          title: "Language Reactor + Anki Mazo Frases Completas",
+          creatorOrSource: "Extensión Chrome / Anki",
+          targetSkill: "vocabulary",
+          whyItWorks: "Permite repetir frases exactas de series y guardar contexto real en SRS.",
+          activeTask: "Guarda 3 frases completas escuchadas en tu episodio semanal.",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Qué auxiliar y concordancia son correctos para decir 'Ayer fuimos a Roma y vimos una serie' en italiano?",
+        options: [
+          "Ieri abbiamo andato a Roma e siamo visto una serie.",
+          "Ieri siamo andati a Roma e abbiamo guardato una serie.",
+          "Ieri siamo andato a Roma e abbiamo visto una serie.",
+        ],
+        correctIndex: 1,
+        explanation: "'Andare' usa auxiliar 'essere' con concordancia plural ('siamo andati'); 'guardare' usa 'avere'.",
+        srsPrompt: "Completa en Passato Prossimo: 'Ayer fuimos (nosotros) a Roma y vimos una serie italiana'.",
+        srsAnswer: "Ieri siamo andati a Roma e abbiamo guardato (o visto) una serie italiana.",
+      },
+      source: "Sección 4.E — Escalera de 5 Series Italianas (#42)",
+      speechLang: "it-IT",
+    },
+  ],
+  "music-foundations": [
+    {
+      id: "mus-map-fingerstyle-beggin-piano",
+      trackId: "music-foundations",
+      level: "Guitarra & Piano",
+      topic: "Independencia de Dedos (Fingerstyle + Piano) & Ritmo Práctico ('Beggin')",
+      coreFormula: "Metrónomo lento (50–60 BPM) + Cero Tensión + Independencia Progresiva (15 min/día)",
+      whenToUse: [
+        "Desarrollar independencia de dedos en guitarra fingerstyle (@amitsharma_guitar) y piano (@argentinaduranpianista).",
+        "Aplicar ritmo y acentos reales con el tutorial de guitarra de 'Beggin'' (Måneskin — @leveviolao).",
+      ],
+      realExamples: [
+        {
+          phrase: "Practicar 15 minutos diarios a 55 BPM con manos relajadas vence siempre a maratones tensas de fin de semana.",
+          ipaHint: "Memoria muscular limpia > velocidad prematura",
+          focusTip: "Si notas tensión en muñeca o garganta, baja 10 BPM o haz pausa inmediata.",
+        },
+        {
+          phrase: "En piano estudia manos separadas antes de juntar; en guitarra alterna pulgar (p) en bajos con i-m-a sin apretar el mástil.",
+          ipaHint: "Independencia sin tensión",
+          focusTip: "La economía de movimiento en mano izquierda y derecha es la base del fingerstyle y el piano.",
+        },
+      ],
+      commonTraps: [
+        {
+          wrong: "Tocar 'Beggin'' o arpegios fingerstyle a velocidad original desde el primer intento.",
+          right: "Bajar a 50–60 BPM, aislar los cambios difíciles y subir 5 BPM solo tras 3 vueltas limpias.",
+          why: "Practicar rápido con errores graba los errores en tu memoria muscular.",
+        },
+        {
+          wrong: "Juntar ambas manos en piano desde el primer minuto mirando fijamente los dedos.",
+          right: "Dominar cada mano por separado con postura en cúpula y luego unir a 50–55 BPM.",
+          why: "Sobrecargar la coordinación al inicio genera rigidez en muñeca y cortes de pulso.",
+        },
+      ],
+      immersionHub: [
+        {
+          id: "mus-s4-fingerstyle",
+          category: "article",
+          title: "Guitarra Fingerstyle — Disciplina e Independencia de Dedos (@amitsharma_guitar)",
+          creatorOrSource: "Instagram",
+          targetSkill: "speaking",
+          whyItWorks: "Entrena control fino y economía de movimiento en mano izquierda y derecha.",
+          activeTask: "Ejecuta 5 min del drill de independencia a 55 BPM sin levantar dedos innecesariamente.",
+          url: "https://www.instagram.com/p/DTubLvvEjut/",
+        },
+        {
+          id: "mus-s4-beggin",
+          category: "song",
+          title: "Tutorial Guitarra: Beggin' (Måneskin — @leveviolao)",
+          creatorOrSource: "TikTok",
+          targetSkill: "listening",
+          whyItWorks: "Canción motivadora ideal para practicar groove, silencios percusivos y cambios rítmicos.",
+          activeTask: "Aprende la progresión base de Beggin' en bucle lento con metrónomo.",
+          url: "https://www.tiktok.com/@leveviolao/video/7227099056802155781",
+        },
+        {
+          id: "mus-s4-piano",
+          category: "article",
+          title: "Piano — Coordinación e Independencia de Manos y Dedos (@argentinaduranpianista)",
+          creatorOrSource: "Instagram",
+          targetSkill: "vocabulary",
+          whyItWorks: "Destraba independencia entre mano izquierda y derecha con postura relajada.",
+          activeTask: "Practica 5 min de manos separadas y luego juntas a 55 BPM.",
+          url: "https://www.instagram.com/p/CTLR6l_FQ92/",
+        },
+        {
+          id: "mus-s4-metronome",
+          category: "app",
+          title: "Metrónomo 50–60 BPM + Afinador Estándar (E-A-D-G-B-e)",
+          creatorOrSource: "Fender Tuner / Metrónomo",
+          targetSkill: "listening",
+          whyItWorks: "Garantiza oído afinado y pulso estable antes de acelerar cualquier pieza.",
+          activeTask: "Completa 2 minutos continuos sin perder el clic del metrónomo.",
+          url: "https://www.fender.com/online-guitar-tuner",
+        },
+      ],
+      miniDrill: {
+        prompt: "¿Cuál es la regla técnica más efectiva para ganar independencia de dedos en guitarra fingerstyle y piano?",
+        options: [
+          "Tocar al 120% de velocidad original apretando fuerte para ganar fuerza.",
+          "Practicar lento con metrónomo (50–60 BPM), postura relajada y 15 min diarios constantes.",
+          "Juntar ambas manos al máximo tempo desde el minuto 1.",
+        ],
+        correctIndex: 1,
+        explanation: "La precisión lenta y sin tensión construye memoria muscular limpia mucho más rápido que forzar velocidad.",
+        srsPrompt: "¿Qué 3 reglas previenen lesiones y aceleran independencia de dedos en guitarra fingerstyle y piano?",
+        srsAnswer:
+          "1) Metrónomo lento (50–60 BPM) hasta lograr limpieza total; 2) Cero tensión en muñeca/hombros y presión mínima; 3) 15 minutos diarios constantes (manos separadas antes de juntar en piano).",
+      },
+      source: "Sección 4.E — Música Backlog (Fingerstyle #17, Beggin' #269, Piano #80)",
+      speechLang: "es-ES",
+    },
+  ],
+};
+
+for (const [trackId, extraMaps] of Object.entries(SECTION_4_MAPS_BY_TRACK)) {
+  const existing = TRACK_IMMERSION_MAPS_BY_TRACK[trackId] ?? [];
+  TRACK_IMMERSION_MAPS_BY_TRACK[trackId] = [...existing, ...extraMaps];
+}
 
 export function getVisualMapsForTrack(trackId: string): TrackVisualMap[] {
   return TRACK_IMMERSION_MAPS_BY_TRACK[trackId] ?? [];

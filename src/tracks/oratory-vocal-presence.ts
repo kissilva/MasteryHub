@@ -63,6 +63,14 @@ STRICT ZERO-GAP RUBRIC:
               title: "TED — How to Speak So That People Want to Listen (Julian Treasure)",
               url: "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen",
             },
+            {
+              title: "7 TED Talks Imprescindibles (Tim Urban, Amy Cuddy, Julian Treasure, Robert Waldinger, Dan Pink, Celeste Headlee, Angela Duckworth)",
+              url: "https://www.ted.com/playlists",
+            },
+            {
+              title: "Charlas de Lenguaje Corporal e Ikigai (Sebastián Lora)",
+              url: "https://www.youtube.com/@SebastianLora",
+            },
           ],
           theoryMarkdown: `### Los 4 Pilares de la Presencia Vocal Ejecutiva
 
@@ -254,6 +262,80 @@ Cuando alguien te interrumpe con *"QA siempre frena los releases"*, el instinto 
           },
           assessmentPrompt:
             "Reto Bajo Presión (usa el grabador de voz o escribe tu respuesta exacta, 40–60 segundos): En un Go/No-Go frente a Ingeniería y Producto, un gerente te interrumpe con tono molesto diciendo: *'Siempre encuentran algo a última hora; el cliente espera esto hoy y el riesgo es mínimo'*. Responde aplicando estrictamente **Validar → Reencuadrar → Evidencia → Propuesta (2 opciones claras)**, sin ponerte a la defensiva, sin usar 'pero' ni debilitadores, y cerrando con una pregunta de decisión directa.",
+        },
+      ],
+    },
+    {
+      id: "ora-l4",
+      code: "Nivel 4",
+      title: "Metacognición, Foco Profundo & Memoria Activa",
+      description:
+        "Pomodoro 25+2+3 (Barbara Oakley), Blurting Method conectado a Notas Cornell, Sistema Leitner, lectura según Bill Gates, SABED/SAI y 3 películas masterclass de oratoria.",
+      modules: [
+        {
+          id: "ora-m4-metacognition",
+          title: "Pomodoro 25+2+3, Blurting Method, Lectura Bill Gates & Memoria SABED/SAI",
+          subtitle: "Aprender, retener y pensar con claridad bajo presión",
+          cognitiveLevel: "Aplicado",
+          objectives: [
+            "Aplicar el Pomodoro optimizado (25 min foco + 2 min recuperación activa + 3 min descanso silencioso) de Barbara Oakley",
+            "Ejecutar el Blurting Method y conectarlo directamente con Notas Cornell y el registro de brechas (GapLogEntry) + Sistema Leitner SRS",
+            "Usar los principios de lectura activa de Bill Gates, el Método SAI (Segmentar, Asociar, Interaccionar) y análisis de 3 películas masterclass de oratoria",
+          ],
+          officialResources: [
+            {
+              title: "Barbara Oakley — Learning How to Learn & Pomodoro 25+2+3",
+              url: "https://barbaraoakley.com/",
+            },
+            {
+              title: "7 TED Talks de Comunicación y Mentalidad (Tim Urban, Amy Cuddy, Celeste Headlee, Dan Pink, Angela Duckworth)",
+              url: "https://www.ted.com/talks/celeste_headlee_10_ways_to_have_a_better_conversation",
+            },
+            {
+              title: "GatesNotes — Cómo Recordar y Conectar lo que Lees (Bill Gates)",
+              url: "https://www.gatesnotes.com/",
+            },
+          ],
+          theoryMarkdown: `### 1. Pomodoro Optimizado (25 + 2 + 3 — Barbara Oakley)
+- **25 min de foco total** (sin notificaciones ni multitarea).
+- **2 min de recuperación activa (Active Recall):** cierra el material y anota en 3 bullets qué entendiste sin mirar.
+- **3 min de descanso silencioso (Modo Difuso):** sin celular ni redes; deja que el cerebro consolide conexiones en segundo plano.
+
+### 2. Blurting Method + Notas Cornell + Sistema Leitner
+- **Blurting Method:** tras leer una sección o ver una clase, toma una hoja en blanco y "vuelca" todo lo que recuerdas de memoria; luego compara con la fuente y marca en otro color lo que olvidaste.
+- **Puente directo con Mastery Hub:** las lagunas detectadas en *Blurting* pasan a la columna **Recall** de tus **Notas Cornell** y se convierten en brechas (\`GapLogEntry\`) o tarjetas en **Caja 1 Leitner** (intervalos 1 → 3 → 7 → 14 → 30 días).
+- **Mapas mentales con ChatGPT:** tras tu primer *blurting* propio, usa IA para contrastar jerarquías y generar un mapa conceptual de repaso.
+
+### 3. Lectura Activa (Bill Gates) & Memorización SABED / Método SAI
+- **Reglas de Bill Gates para recordar lo que lees:** (1) anota en los márgenes dialogando con el autor, (2) no empieces un libro que no estés dispuesto a terminar (o cierra consciente tras muestreo), (3) prefiere papel o notas activas para anclar memoria espacial, (4) dedica bloques de 1 hora ininterrumpida cuando el tema exige profundidad.
+- **Método SAI (Memorización SABED):** **S**egmentar (dividir en chunks manejables), **A**sociar (conectar con algo que ya dominas o una imagen vívida) e **I**nteraccionar (aplicar/explicar en voz alta).
+
+### 4. Cerebro Bajo Presión, Percepción Visual & Cine de Oratoria
+- **Cerebro bajo presión:** antes de hablar en un comité tenso, regula respiración (exhalación más larga que inhalación) y enfoca la atención en 1 sola idea central (como en entrenamiento de percepción visual anticipatoria tipo CR7 en neurociencia deportiva).
+- **3 películas masterclass de oratoria** para observar ritmo, pausas y arco persuasivo: *The King's Speech* (El discurso del rey), *12 Angry Men* (12 hombres en pugna) y *Thank You for Smoking* / *Dead Poets Society*.`,
+          examples: [
+            {
+              label: "Ciclo Completo Pomodoro 25+2+3 + Blurting",
+              output:
+                "25m estudiando Cap. 4 ISTQB → 2m de Blurting en blanco (descubres que olvidaste la fórmula de 3-value BVA) → anotas esa brecha en Nota Cornell + tarjeta SRS Caja 1 → 3m mirando por la ventana sin pantalla.",
+              note: "Los 2 minutos de recuperación activa multiplican la retención frente a releer pasivamente.",
+            },
+          ],
+          actionableLab: {
+            title: "Bloque Metacognitivo de 30 Min: Pomodoro 25+2+3 + Blurting + Nota Cornell",
+            durationMinutes: 30,
+            stack: ["Temporizador 25/2/3", "Notas Cornell", "SRS Leitner"],
+            steps: [
+              "Elige 1 tema denso (arquitectura, ISTQB o un capítulo de libro) y estudia 25 minutos sin interrupciones tomando notas marginales estilo Bill Gates.",
+              "Cierra la fuente y dedica exactamente 2 minutos a hacer **Blurting** escribiendo todo lo que recuerdas.",
+              "Compara contra el material original, aplica **SAI** (Segmenta y Asocia) a los puntos omitidos y crea 1 Nota Cornell + 1 tarjeta SRS con tu mayor brecha.",
+              "Haz 3 minutos de descanso silencioso sin tocar el teléfono antes de pasar a otra actividad.",
+            ],
+            deliverable:
+              "1 ciclo Pomodoro 25+2+3 completo + 1 Nota Cornell nacida del Blurting Method + 1 tarjeta SRS en Caja 1.",
+          },
+          assessmentPrompt:
+            "Explica en tus propias palabras: (1) qué diferencia al Pomodoro 25+2+3 de Barbara Oakley de un Pomodoro genérico donde revisas redes en el descanso, (2) cómo conectas el Blurting Method con Notas Cornell y el Sistema Leitner, y (3) cómo aplicarías el Método SAI (Segmentar, Asociar, Interaccionar) a un tema técnico difícil que estés estudiando hoy.",
         },
       ],
     },

@@ -11,7 +11,7 @@ describe("Track Visual Immersion Maps (all non-English tracks)", () => {
     const remainingTrackIds = LEARNING_TRACKS.map((t) => t.id).filter(
       (id) => id !== "english-progressive"
     );
-    expect(remainingTrackIds).toHaveLength(15);
+    expect(remainingTrackIds).toHaveLength(16);
 
     const mapIds = new Set<string>();
     const resourceIds = new Set<string>();

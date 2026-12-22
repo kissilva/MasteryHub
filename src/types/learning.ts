@@ -26,16 +26,109 @@ export interface ActionableLab {
   deliverable: string;
 }
 
+export type DeviceTarget = "iphone" | "mac" | "any";
+
+export type EnergyLevel = "low" | "medium" | "high";
+
+export type AcademyStage =
+  | "dummy"
+  | "base"
+  | "intermedio"
+  | "avanzado"
+  | "experto";
+
+export type CefrSkill =
+  | "listening"
+  | "reading"
+  | "speaking"
+  | "writing"
+  | "grammar";
+
+export type MultimediaCategory =
+  | "reading"
+  | "video"
+  | "webinar"
+  | "course"
+  | "podcast"
+  | "music"
+  | "movie_series"
+  | "tool_app";
+
+export interface GuidedDeepDive {
+  eli5Analogy: string;
+  coreExplanation: string;
+  mentalModel: string;
+  commonMistakes: string[];
+  source: string;
+}
+
+export interface GuidedResource {
+  id: string;
+  category: MultimediaCategory;
+  title: string;
+  creator: string;
+  url: string;
+  deviceTarget: DeviceTarget;
+  estimatedMinutes: number;
+  whyItFits: string;
+  activeTask: string;
+}
+
+export interface GuidedIphoneDrill {
+  id: string;
+  title: string;
+  estimatedMinutes: number;
+  energyLevel: EnergyLevel;
+  prompt: string;
+  speechText?: string;
+  speechAccent?: "en-US" | "en-GB" | "es-ES" | "de-DE" | "it-IT";
+  expectedKeyPoints: string[];
+}
+
+export interface GuidedPractice {
+  iphone: GuidedIphoneDrill[];
+  mac: ActionableLab;
+}
+
+export interface GuidedQuizQuestion {
+  id: string;
+  prompt: string;
+  options: [string, string, string];
+  correctIndex: 0 | 1 | 2;
+  explanation: string;
+}
+
+export interface GuidedLesson {
+  id: string;
+  stage: AcademyStage;
+  deviceTarget: DeviceTarget;
+  estimatedMinutes: number;
+  energyLevel: EnergyLevel;
+  cefrSkills?: CefrSkill[];
+  deepDive: GuidedDeepDive;
+  resources: GuidedResource[];
+  practice: GuidedPractice;
+  diagnosticQuiz: GuidedQuizQuestion[];
+  assessmentPrompt: string;
+  rubricCriteria: RubricCriterion[];
+}
+
 export interface Module {
   id: string;
   title: string;
   subtitle?: string;
   cognitiveLevel?: string;
+  stage?: AcademyStage;
+  deviceTarget?: DeviceTarget;
+  estimatedMinutes?: number;
+  energyLevel?: EnergyLevel;
+  cefrSkills?: CefrSkill[];
   objectives: string[];
   officialResources: OfficialResource[];
   theoryMarkdown: string;
   examples: ModuleExample[];
   actionableLab?: ActionableLab;
+  guidedLesson?: GuidedLesson;
   assessmentPrompt: string;
   rubricCriteria?: RubricCriterion[];
   /** True when the module is a roadmap stub ready to be authored on-demand by Gemini */

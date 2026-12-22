@@ -22,6 +22,7 @@ import {
   HISTORIA_COLOMBIA_MUNDO_GUIDE,
   IDEAS_RESCATADAS_GUIDE,
 } from "@/content/reading-guides";
+import { LEARNING_TRACKS } from "@/tracks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -84,6 +85,13 @@ interface ReadSpaceProps {
     backup: LegacyHabitBackup
   ) => Promise<HabitImportResult["summary"]>;
   onCreateCornell: (link: CornellDraftLink) => void;
+  bookTrackLinks?: Record<string, string>;
+  onLinkBookToTrack?: (bookId: string, trackId: string) => void;
+  onSendTakeawaysToSrs?: (
+    book: BookItem,
+    trackId: string,
+    takeaways: string[]
+  ) => void;
 }
 
 const PAGE_SIZE = 24;
@@ -110,6 +118,9 @@ export function ReadSpace({
   onDeleteSession,
   onImportLegacyHabit,
   onCreateCornell,
+  bookTrackLinks,
+  onLinkBookToTrack,
+  onSendTakeawaysToSrs,
 }: ReadSpaceProps) {
   // Habit logger state
   const [sessionBookId, setSessionBookId] = useState<string>("");
@@ -137,6 +148,12 @@ export function ReadSpace({
 
   // Book detail modal & Add physical book modal
   const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
+  const [selectedRouteGroup, setSelectedRouteGroup] = useState<string>("ALL");
+  const [takeawayDrafts, setTakeawayDrafts] = useState<[string, string, string]>([
+    "",
+    "",
+    "",
+  ]);
   const [addBookOpen, setAddBookOpen] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newAuthor, setNewAuthor] = useState("");
@@ -224,6 +241,28 @@ export function ReadSpace({
       ),
     [works]
   );
+
+  const routeGroups = useMemo(() => {
+    const groups = new Map<string, ReadingRouteItem[]>();
+    for (const r of routes) {
+      const key = r.area || "General";
+      const list = groups.get(key) ?? [];
+      list.push(r);
+      groups.set(key, list);
+    }
+    return Array.from(groups.entries()).map(([name, items]) => {
+      const readCount = items.filter((item) => {
+        const b = books.find((bk) => bk.id === item.bookExternalId);
+        return b?.status === "Leído";
+      }).length;
+      return { name, items, readCount };
+    });
+  }, [books, routes]);
+
+  const visibleRoutes = useMemo(() => {
+    if (selectedRouteGroup === "ALL") return routes;
+    return routes.filter((r) => (r.area || "General") === selectedRouteGroup);
+  }, [routes, selectedRouteGroup]);
 
   const filteredBooks = useMemo(() => {
     const q = normalizeText(search);
@@ -460,6 +499,73 @@ export function ReadSpace({
                   ))}
                 </div>
               </div>
+
+              {/* Vínculo a Track + 3 Aprendizajes -> SRS (1 clic) */}
+              {(onLinkBookToTrack || onSendTakeawaysToSrs) && (
+                <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
+                    Conectar lectura con Track & Tarjetas SRS (1 clic)
+                  </p>
+                  {onLinkBookToTrack && (
+                    <select
+                      aria-label="Vincular libro a track"
+                      value={bookTrackLinks?.[selectedBook.id] ?? ""}
+                      onChange={(e) =>
+                        onLinkBookToTrack(selectedBook.id, e.target.value)
+                      }
+                      className="w-full min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--ink-primary)]"
+                    >
+                      <option value="">Sin track vinculado (Lectura general)</option>
+                      {LEARNING_TRACKS.map((track) => (
+                        <option key={track.id} value={track.id}>
+                          {track.title}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  {onSendTakeawaysToSrs && (
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] text-[var(--ink-secondary)]">
+                        Registra hasta 3 aprendizajes del capítulo para convertirlos en tarjetas SRS Caja 1:
+                      </p>
+                      {[0, 1, 2].map((idx) => (
+                        <Input
+                          key={idx}
+                          value={takeawayDrafts[idx]}
+                          onChange={(e) => {
+                            const next: [string, string, string] = [
+                              ...takeawayDrafts,
+                            ] as [string, string, string];
+                            next[idx] = e.target.value;
+                            setTakeawayDrafts(next);
+                          }}
+                          placeholder={`Aprendizaje #${idx + 1} (ej. concepto clave o cita)`}
+                        />
+                      ))}
+                      <Button
+                        size="sm"
+                        variant="learn"
+                        disabled={takeawayDrafts.every((t) => !t.trim())}
+                        onClick={() => {
+                          const clean = takeawayDrafts
+                            .map((t) => t.trim())
+                            .filter(Boolean);
+                          if (clean.length === 0) return;
+                          onSendTakeawaysToSrs(
+                            selectedBook,
+                            bookTrackLinks?.[selectedBook.id] || "reading-general",
+                            clean
+                          );
+                          setTakeawayDrafts(["", "", ""]);
+                        }}
+                      >
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Convertir a tarjetas SRS (Caja 1)
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
                 <Button
@@ -1381,7 +1487,7 @@ export function ReadSpace({
         <TabsList>
           <TabsTrigger value="routes14">
             <Compass className="h-4 w-4" />
-            14 Rutas
+            Rutas ({routes.length} libros · {routeGroups.length} colecciones)
           </TabsTrigger>
           <TabsTrigger value="history">
             <BookMarked className="h-4 w-4" />
@@ -1397,11 +1503,67 @@ export function ReadSpace({
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent
-          value="routes14"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
-        >
-          {routes.map((route) => {
+        <TabsContent value="routes14" className="space-y-4">
+          {/* Selector de colección + progreso por ruta */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedRouteGroup("ALL")}
+              className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition cursor-pointer ${
+                selectedRouteGroup === "ALL"
+                  ? "bg-[var(--accent-read)] text-white border-[var(--accent-read)]"
+                  : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-subtle)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              Todas ({routes.length})
+            </button>
+            {routeGroups.map((group) => {
+              const active = selectedRouteGroup === group.name;
+              return (
+                <button
+                  key={group.name}
+                  type="button"
+                  onClick={() => setSelectedRouteGroup(group.name)}
+                  className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition cursor-pointer ${
+                    active
+                      ? "bg-[var(--accent-read)] text-white border-[var(--accent-read)]"
+                      : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-subtle)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {group.name} ({group.readCount}/{group.items.length})
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedRouteGroup !== "ALL" && (() => {
+            const activeGroup = routeGroups.find((g) => g.name === selectedRouteGroup);
+            if (!activeGroup) return null;
+            const pct = Math.round(
+              (activeGroup.readCount / Math.max(1, activeGroup.items.length)) * 100
+            );
+            return (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[var(--ink-primary)]">
+                    Ruta: {activeGroup.name}
+                  </span>
+                  <span className="text-[var(--ink-secondary)]">
+                    {activeGroup.readCount}/{activeGroup.items.length} leídos ({pct}%)
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[var(--bg-muted)] overflow-hidden">
+                  <div
+                    className="h-full bg-[var(--accent-read)] transition-all"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })()}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {visibleRoutes.map((route) => {
             const linkedBook = books.find((b) => b.id === route.bookExternalId);
             return (
               <Card key={route.code} className="flex flex-col justify-between">
@@ -1455,6 +1617,7 @@ export function ReadSpace({
               </Card>
             );
           })}
+          </div>
         </TabsContent>
 
         <TabsContent value="history" className="space-y-5">

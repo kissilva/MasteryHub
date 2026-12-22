@@ -91,6 +91,10 @@ export function createDefaultLearningState(): LearningStateData {
     expressSprintChecked: {},
     courseStatus,
     masteredTrackModules,
+    activeTrackIds: ["ai-for-qa-roadmap", "english-progressive"],
+    guidedResourceTasks: {},
+    lessonQuizPassed: {},
+    bookTrackLinks: {},
     englishImmersionTasks: {},
     trackImmersionTasks: {},
     interviewChecklist: {},
@@ -144,6 +148,24 @@ export function mergeLearningState(
     masteredTrackModules: mergeMasteredTrackModules(
       defaults.masteredTrackModules,
       saved.masteredTrackModules
+    ),
+    activeTrackIds:
+      Array.isArray(saved.activeTrackIds) && saved.activeTrackIds.length > 0
+        ? saved.activeTrackIds
+            .filter((id): id is string => typeof id === "string")
+            .slice(0, 2)
+        : defaults.activeTrackIds,
+    guidedResourceTasks: mergeRecord(
+      defaults.guidedResourceTasks ?? {},
+      saved.guidedResourceTasks
+    ),
+    lessonQuizPassed: mergeRecord(
+      defaults.lessonQuizPassed ?? {},
+      saved.lessonQuizPassed
+    ),
+    bookTrackLinks: mergeRecord(
+      defaults.bookTrackLinks ?? {},
+      saved.bookTrackLinks
     ),
     englishImmersionTasks: mergeRecord(
       defaults.englishImmersionTasks ?? {},
@@ -805,6 +827,106 @@ export function enqueueMapSrsCard(
     cards: [...current, card],
     added: true,
     card,
+  };
+}
+
+export function reviewSrsCard(
+  existingCards: readonly SrsCard[] | undefined,
+  cardId: string,
+  remembered: boolean,
+  now = new Date()
+): SrsCard[] {
+  const current = Array.isArray(existingCards) ? existingCards : [];
+  const reviewedAt = now.toISOString();
+
+  return current.map((card) => {
+    if (card.id !== cardId) return card;
+    const nextBox = (
+      remembered ? Math.min(5, card.box + 1) : 1
+    ) as 1 | 2 | 3 | 4 | 5;
+    const intervalDays = LEITNER_INTERVALS_DAYS[nextBox - 1];
+    const nextDate = new Date(now);
+    nextDate.setUTCDate(nextDate.getUTCDate() + intervalDays);
+
+    return {
+      ...card,
+      box: nextBox,
+      nextReviewAt: nextDate.toISOString().slice(0, 10),
+      lastReviewedAt: reviewedAt,
+      reviewCount: card.reviewCount + 1,
+      lapses: remembered ? card.lapses : card.lapses + 1,
+    };
+  });
+}
+
+export async function syncCatalogSeedToSupabase(
+  user: User | null,
+  state: MasteryWorkspaceState
+): Promise<{ booksSynced: number; routesSynced: number; playbooksSynced: number }> {
+  const supabase = getMasterySupabase();
+  if (!supabase || !user) {
+    throw new Error("Inicia sesión en Supabase para sincronizar el catálogo.");
+  }
+
+  const nowIso = new Date().toISOString();
+  const CHUNK_SIZE = 150;
+
+  for (let i = 0; i < state.books.length; i += CHUNK_SIZE) {
+    const chunk = state.books.slice(i, i + CHUNK_SIZE).map((book) => ({
+      user_id: user.id,
+      external_id: book.id,
+      title: book.title,
+      author: book.author,
+      area: book.area,
+      format: book.format,
+      category: book.category,
+      reason: book.reason,
+      action: book.action,
+      status: book.status,
+      source: book.source,
+      priority: book.priority,
+      filename: book.filename,
+      note: book.note,
+      tags: book.tags,
+      is_physical: book.isPhysical,
+      updated_at: book.updatedAt ?? nowIso,
+    }));
+    const { error } = await supabase
+      .from("books")
+      .upsert(chunk as never, { onConflict: "user_id,external_id" });
+    if (error) throw error;
+  }
+
+  for (let i = 0; i < state.routes.length; i += CHUNK_SIZE) {
+    const chunk = state.routes.slice(i, i + CHUNK_SIZE).map((route) => ({
+      user_id: user.id,
+      route_code: route.code,
+      sort_order: route.sortOrder,
+      title: route.title,
+      area: route.area,
+      reason: route.reason,
+      action: route.action,
+      moment: route.moment,
+      language_note: route.languageNote,
+      source_note: route.sourceNote,
+      book_external_id: route.bookExternalId,
+    }));
+    const { error } = await supabase
+      .from("reading_routes")
+      .upsert(chunk as never, { onConflict: "user_id,route_code" });
+    if (error) throw error;
+  }
+
+  for (const pb of state.playbooks) {
+    await upsertPlaybookToSupabase(user, pb);
+  }
+
+  await saveLearningStateToSupabase(user, state.learning);
+
+  return {
+    booksSynced: state.books.length,
+    routesSynced: state.routes.length,
+    playbooksSynced: state.playbooks.length,
   };
 }
 

@@ -18,6 +18,7 @@ interface AuthDialogProps {
   onOpenChange: (open: boolean) => void;
   user: User | null;
   onAuthChanged: () => Promise<void>;
+  onSyncCatalog?: () => Promise<void>;
 }
 
 export function AuthDialog({
@@ -25,6 +26,7 @@ export function AuthDialog({
   onOpenChange,
   user,
   onAuthChanged,
+  onSyncCatalog,
 }: AuthDialogProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -119,6 +121,32 @@ export function AuthDialog({
               <p className="text-sm text-[var(--ink-secondary)] break-all">
                 {user.email}
               </p>
+              {onSyncCatalog && (
+                <Button
+                  size="sm"
+                  variant="learn"
+                  disabled={loading}
+                  onClick={async () => {
+                    setLoading(true);
+                    setError(null);
+                    setMessage(null);
+                    try {
+                      await onSyncCatalog();
+                      setMessage("Catálogo, rutas y progreso sincronizados a Supabase (esquema mastery).");
+                    } catch (err) {
+                      setError(
+                        err instanceof Error
+                          ? err.message
+                          : "No se pudo sincronizar el catálogo."
+                      );
+                    } finally {
+                      setLoading(false);
+                    }
+                  }}
+                >
+                  Sincronizar catálogo a Supabase
+                </Button>
+              )}
               <div className="flex flex-wrap gap-1.5 pt-1">
                 <Badge variant="read">Esquema mastery</Badge>
                 <Badge variant="done">RLS activo</Badge>

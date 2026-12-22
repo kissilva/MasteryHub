@@ -202,4 +202,68 @@ Antes de proponer o escalar un proyecto de automatización (web, móvil o perfor
 ### 5. Datos de prueba desacoplados en Screenplay + SOLID
 - Evitar depender de una única hoja Excel estática compartida para toda la suite: desacoplar la preparación de datos hacia fixtures dinámicos o llamadas API de setup/cleanup para habilitar ejecución paralela real.`,
   },
+  {
+    id: "pb-ai-executive-function",
+    title: "Prompts de IA para Función Ejecutiva y Bloqueo Mental",
+    subtitle: "5 patrones prácticos para destrabar tareas abrumadoras, ceguera temporal y parálisis por análisis",
+    category: "copilot",
+    tags: ["IA", "Función Ejecutiva", "Productividad", "Prompts", "Foco"],
+    contentMarkdown: `### Cuándo usar este Playbook
+Cuando una tarea técnica o personal se siente demasiado grande, difusa o aburrida y notas resistencia al arranque, usa la IA como **andamiaje externo de función ejecutiva** (no para hacer el trabajo por ti, sino para reducir la fricción de inicio):
+
+1. **Desglose en Micro-Tareas (Regla de 5 minutos):** convierte cualquier entregable gigante en pasos atómicos con un primer paso ridículamente fácil.
+2. **Menú de Dopamina:** diseña descansos breves y recargables (5–10 min) sin caer en scroll infinito.
+3. **El Filtro Basado en Intereses:** conecta una tarea aburrida con curiosidad, reto cronometrado o novedad para activar arranque.
+4. **El Auditor de Ceguera Temporal:** estima tiempos reales por bloque incluyendo transición, pruebas y margen de error.
+5. **El Externalizador de Función Ejecutiva:** vacía todo lo que tienes en la cabeza en texto libre y pide priorización en 3 bloques (Ahora / Después / No hoy).`,
+    commands: [
+      {
+        label: "1 · Micro-tareas anti-bloqueo",
+        command:
+          "Actúa como coach de función ejecutiva. Tengo esta tarea que me genera bloqueo: [TAREA]. Divídela en micro-pasos de máximo 5–10 minutos cada uno y dame SOLO los primeros 3 pasos físicos para empezar ahora mismo.",
+      },
+      {
+        label: "2 · El Auditor de Ceguera Temporal",
+        command:
+          "Estima de forma realista (con margen para imprevistos y cambios de contexto) cuánto tiempo toma realmente cada parte de este plan: [PLAN]. Indícame qué debería recortar para que quepa en [X] minutos.",
+      },
+      {
+        label: "3 · El Externalizador de Función Ejecutiva",
+        command:
+          "Voy a hacer un volcado mental sin orden: [TEXTO]. Agrúpalo en: (A) 1 prioridad crítica hoy, (B) 2 tareas rápidas de <15 min, y (C) cosas que puedo estacionar sin culpa hasta mañana.",
+      },
+    ],
+    links: [
+      {
+        title: "Referencia original — Prompts IA Función Ejecutiva (@colombiatechoficial)",
+        url: "https://www.instagram.com/p/DY5mmeiDdWP/?img_index=1",
+      },
+    ],
+  },
+  {
+    id: "pb-metacognition-study-system",
+    title: "Sistema de Estudio: Pomodoro 25+2+3, Blurting Method & SABED/SAI",
+    subtitle: "Protocolo de retención profunda conectado a Notas Cornell y repetición espaciada Leitner",
+    category: "strategy",
+    tags: ["Metacognición", "Pomodoro", "Blurting", "Leitner", "Lectura"],
+    contentMarkdown: `### 1. Ciclo Pomodoro 25 + 2 + 3 (Barbara Oakley)
+- **25 min — Modo Enfocado:** una sola pestaña, cero interrupciones.
+- **2 min — Recuperación Activa (Blurting):** cierra las notas y escribe de memoria los puntos clave.
+- **3 min — Modo Difuso (Silencio):** aléjate de pantallas para consolidar memoria.
+
+### 2. Conexión Blurting → Notas Cornell → SRS Leitner
+- Compara tu hoja de *Blurting* con la fuente original.
+- Todo lo que olvidaste o explicaste con vaguedad entra en la columna **Recall** de una **Nota Cornell** y se convierte en tarjeta de **Caja 1 Leitner** (1, 3, 7, 14, 30 días).
+
+### 3. Reglas de Lectura (Bill Gates) y Memorización SABED / SAI
+- **Lectura activa:** conversa con el autor en los márgenes, reserva bloques de foco continuo y resume en 3 ideas accionables.
+- **Método SAI:** **S**egmentar en bloques pequeños → **A**sociar con conocimiento previo o imágenes vívidas → **I**nteraccionar explicando en voz alta o resolviendo un caso real.`,
+    commands: [
+      {
+        label: "Mapa mental post-Blurting con ChatGPT",
+        command:
+          "Acabo de hacer Blurting sobre [TEMA] y recordé esto: [MI RESUMEN]. Compáralo con los conceptos clave del tema, dime qué 3 brechas me faltaron y devuélveme un mapa mental jerárquico en Markdown para repasar.",
+      },
+    ],
+  },
 ];

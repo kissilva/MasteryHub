@@ -277,6 +277,30 @@ export const DEMO_PROJECTS: DemoProjectItem[] = [
     description: "READMEs ejecutivos, arquitectura, capturas y guías de reproducción.",
     tags: ["Portafolio", "GitHub"],
   },
+  {
+    id: "demo-pandas-ai-rag",
+    title: "RAG conversacional sobre SQL/CSV/Parquet con PandasAI",
+    description: "Consultas en lenguaje natural sobre datasets estructurados con validación determinista.",
+    tags: ["AI", "Python", "PandasAI", "RAG"],
+  },
+  {
+    id: "demo-rubik-flutter-python",
+    title: "Flutter + Python AI Rubik's Cube Solver (Open-Source Study)",
+    description: "Referencia de arquitectura móvil Flutter integrada con solver IA en Python.",
+    tags: ["Flutter", "Python", "AI", "Mobile"],
+  },
+  {
+    id: "demo-pokeapi-python",
+    title: "Reto Python PokéAPI + Contratos Automatizados",
+    description: "Consumo tipado de API REST, caching local y suite de pruebas de contrato.",
+    tags: ["Python", "API", "QA"],
+  },
+  {
+    id: "demo-build-your-own-x",
+    title: "Proyectos prácticos desde cero (build-your-own-x / JavaScript30 / 50projects50days)",
+    description: "Construcción guiada de mini-sistemas en JS/React/Backend para consolidar fundamentos.",
+    tags: ["GitHub", "JS", "React", "Arquitectura"],
+  },
 ];
 
 export const CAREER_ROADMAP_TASKS: CareerRoadmapTask[] = [
@@ -624,6 +648,55 @@ export const EXTERNAL_COURSES_CATALOG: ExternalCourseItem[] = [
     id: "course-english-b1",
     title: "Inglés Smart B1",
     category: "Languages",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-palo-alto-cyber",
+    title: "Palo Alto Networks — 4 Cursos Gratuitos de Ciberseguridad",
+    category: "Security",
+    url: "https://beacon.paloaltonetworks.com/",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-cisco-cyber-120h",
+    title: "Cisco Networking Academy — Ciberseguridad Gratis (120h)",
+    category: "Security",
+    url: "https://skillsforall.com/",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-cloud-free-labs",
+    title: "Labs Gratuitos sin Registro: Git, Linux, AWS, Kubernetes, Docker & Terraform",
+    category: "AI & Cloud",
+    url: "https://killercoda.com/",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-google-data-cloud",
+    title: "Google Data Analytics & Google Cloud Innovator (Gratuito)",
+    category: "AI & Cloud",
+    url: "https://cloud.google.com/innovators",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-microsoft-ai-free",
+    title: "Microsoft — Curso Gratuito de IA Generativa y Agentes",
+    category: "AI & Cloud",
+    url: "https://microsoft.github.io/generative-ai-for-beginners/",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-istqb-fulladvanced",
+    title: "fullAdvanced.com & Guru99 — Preparación Gratuita ISTQB",
+    category: "Automation",
+    url: "https://www.guru99.com/software-testing.html",
+    defaultStatus: "todo",
+  },
+  {
+    id: "course-codesignal-faang",
+    title: "CodeSignal — Simulacro Técnico Cronometrado (FAANG / Uber)",
+    category: "Automation",
+    url: "https://codesignal.com/",
     defaultStatus: "todo",
   },
 ];

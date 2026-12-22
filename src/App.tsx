@@ -7,17 +7,20 @@ import { CornellWorkspace } from "@/components/cornell/CornellWorkspace";
 import { LearnSpace } from "@/components/learn/LearnSpace";
 import { ReadSpace } from "@/components/read/ReadSpace";
 import { TodayHome } from "@/components/today/TodayHome";
+import { DeviceProvider } from "@/hooks/useDeviceContext";
 import type { GlobalSearchHit } from "@/lib/global-search";
 import { mergeLegacyHabitBackup } from "@/lib/habit-import";
 import {
   canActivateAnotherBook,
   deleteCornellNoteFromSupabase,
   deleteSessionFromSupabase,
+  enqueueMapSrsCard,
   insertSessionToSupabase,
   loadLocalWorkspaceState,
   loadSupabaseWorkspaceState,
   saveLearningStateToSupabase,
   saveLocalWorkspaceState,
+  syncCatalogSeedToSupabase,
   upsertBookToSupabase,
   upsertCornellNoteToSupabase,
   upsertPlaybookToSupabase,
@@ -512,7 +515,7 @@ export default function App() {
   ).length;
 
   return (
-    <>
+    <DeviceProvider>
       <AppShell
         activeSpace={activeSpace}
         onChangeSpace={setActiveSpace}
@@ -592,6 +595,11 @@ export default function App() {
               notify("Sesión Modo 10 min registrada · Racha activa.");
             }}
             onNavigate={handleNavigate}
+            onOpenTrack={(trackId) => {
+              setFocusedLearnTargetId(trackId);
+              setActiveSpace("learn");
+              setLearnSection("tracks");
+            }}
             onCreateCornell={handleCreateCornellFromItem}
             onOpenCornellNote={(noteId) => {
               setSelectedCornellId(noteId);
@@ -629,6 +637,40 @@ export default function App() {
             onDeleteSession={handleDeleteSession}
             onImportLegacyHabit={handleImportLegacyHabit}
             onCreateCornell={handleCreateCornellFromItem}
+            bookTrackLinks={workspace.learning.bookTrackLinks}
+            onLinkBookToTrack={(bookId, trackId) => {
+              handleUpdateLearning((prev) => ({
+                ...prev,
+                bookTrackLinks: {
+                  ...(prev.bookTrackLinks ?? {}),
+                  [bookId]: trackId,
+                },
+              }));
+              notify("Libro vinculado al track.");
+            }}
+            onSendTakeawaysToSrs={(book, trackId, takeaways) => {
+              let addedCount = 0;
+              handleUpdateLearning((prev) => {
+                let cards = prev.trackSrsCards ?? [];
+                takeaways.forEach((idea, idx) => {
+                  const res = enqueueMapSrsCard(cards, {
+                    trackId,
+                    mapId: `book-${book.id}-${idx + 1}`,
+                    mapTitle: `Lectura · ${book.title}`,
+                    front: `[${book.title}] ¿Qué aprendiste sobre: ${idea.slice(0, 80)}?`,
+                    back: idea,
+                  });
+                  if (res.added) addedCount += 1;
+                  cards = res.cards;
+                });
+                return { ...prev, trackSrsCards: cards };
+              });
+              notify(
+                addedCount > 0
+                  ? `${addedCount} ${addedCount === 1 ? "tarjeta enviada" : "tarjetas enviadas"} a SRS (Caja 1).`
+                  : "Esos aprendizajes ya estaban en tu mazo SRS."
+              );
+            }}
           />
         )}
 
@@ -658,6 +700,13 @@ export default function App() {
         onOpenChange={setAuthOpen}
         user={user}
         onAuthChanged={hydrateWorkspace}
+        onSyncCatalog={async () => {
+          if (!workspace || !user) return;
+          const summary = await syncCatalogSeedToSupabase(user, workspace);
+          notify(
+            `Sincronizado: ${summary.booksSynced} libros y ${summary.routesSynced} rutas en Supabase.`
+          );
+        }}
       />
 
       {toast && (
@@ -673,6 +722,6 @@ export default function App() {
           {toast.text}
         </div>
       )}
-    </>
+    </DeviceProvider>
   );
 }

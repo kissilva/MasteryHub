@@ -16,9 +16,11 @@ export type ReadingTheme = "light" | "sepia" | "dark";
 export type LearnSection =
   | "programs"
   | "tracks"
+  | "srs"
   | "playbooks"
   | "languages"
-  | "leadership";
+  | "leadership"
+  | "philosophy";
 
 export type ReadSection = "today" | "catalog" | "routes";
 
@@ -141,6 +143,10 @@ export interface LearningStateData {
   expressSprintChecked: Record<string, boolean>;
   courseStatus: Record<string, ItemStatus>;
   masteredTrackModules: Record<string, string[]>;
+  activeTrackIds?: string[];
+  guidedResourceTasks?: Record<string, boolean>;
+  lessonQuizPassed?: Record<string, boolean>;
+  bookTrackLinks?: Record<string, string>;
   englishImmersionTasks?: Record<string, boolean>;
   trackImmersionTasks?: Record<string, boolean>;
   interviewChecklist?: Record<string, boolean>;

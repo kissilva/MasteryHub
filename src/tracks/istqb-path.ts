@@ -32,9 +32,9 @@ STRICT ZERO-GAP RUBRIC:
     {
       id: "istqb-diag-2",
       levelCode: "CTFL v4.0",
-      topic: "Boundary Value Analysis 2-value vs 3-value (K3)",
+      topic: "Equivalence Partitioning & Boundary Value Analysis 2-val vs 3-val (K3)",
       prompt:
-        "Un campo entero acepta edades válidas entre 18 y 65 inclusive. Lista los valores mínimos de prueba para BVA de 2 valores y BVA de 3 valores según CTFL v4.0, y explica cuándo conviene usar 3-value BVA.",
+        "Un campo entero acepta edades válidas entre 18 y 65 inclusive (y en un segundo ejercicio real ISTQB de partición de equivalencia, un descuento aplica 0% para compras <$50, 10% para $50–$100 y 20% para >$100). Identifica todas las particiones válidas e inválidas y lista los valores mínimos para BVA de 2 valores y BVA de 3 valores según CTFL v4.0.",
     },
     {
       id: "istqb-diag-3",
@@ -89,6 +89,18 @@ STRICT ZERO-GAP RUBRIC:
               title: "ISTQB Glossary (Official)",
               url: "https://glossary.istqb.org/",
             },
+            {
+              title: "YouTube — Playlist 7 Principios ISTQB (Juan Luis Restituyo)",
+              url: "https://www.youtube.com/watch?v=Gd5g-1jFgxY&list=PL6WLlg9zCNItm8KwLdf-6LopuGxSDUvi2",
+            },
+            {
+              title: "fullAdvanced.com — Recursos Gratuitos de Preparación ISTQB",
+              url: "https://www.facebook.com/groups/SoftQualityCO/permalink/688251352071922/",
+            },
+            {
+              title: "Guru99 — Software Testing Complete Tutorial",
+              url: "https://www.guru99.com/software-testing.html",
+            },
           ],
           theoryMarkdown:
             istqbCtflV4Roadmap[0].detailedTheoryMarkdown ??
@@ -115,6 +127,10 @@ STRICT ZERO-GAP RUBRIC:
             {
               title: "ISTQB CTFL v4.0 — Chapter 4 Test Analysis and Design",
               url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+            },
+            {
+              title: "Ejercicio Real ISTQB — Partición de Equivalencia (Comunidad Testing & QA)",
+              url: "https://www.facebook.com/groups/qualitystreamgroup/permalink/1804183366404780/",
             },
           ],
           theoryMarkdown:
@@ -168,6 +184,10 @@ STRICT ZERO-GAP RUBRIC:
             {
               title: "ISTQB Glossary — Risk & Test Management",
               url: "https://glossary.istqb.org/",
+            },
+            {
+              title: "SlideShare — Mind Maps Tutorial aplicados a Agile Testing Days",
+              url: "https://es.slideshare.net/slideshow/mind-maps-tutorial-agile-testing-days/16327588#97",
             },
           ],
           theoryMarkdown: `### 1. Planificación, Criterios de Entrada/Salida y DoR/DoD

@@ -819,4 +819,154 @@ export const englishImmersionMaps: EnglishVisualMap[] = [
     source:
       "CEFR C1 Descriptors — Structured Argumentation, Trade-off Framing & Technical Interviews",
   },
+  {
+    id: "en-b2-voice-tech-precision",
+    level: "B2",
+    topic: "Rutina ChatGPT Voice (4 Pasos), Símbolos Tech, -ough & Alternativas a 'Very'",
+    coreFormula:
+      "Voice CC → Roleplay 3–6m → Transcribe → Top 3 Critical Fixes · Tech Symbols (@ _ - : / *)",
+    whenToUse: [
+      "Practicar speaking diario con feedback quirúrgico sin depender de clases pagas.",
+      "Dictar correos, URLs, endpoints y nombres de variables en pair programming o entrevistas.",
+      "Elevar vocabulario B1→C1 eliminando muletillas como 'very + adjetivo' y errores 'did vs. done'.",
+    ],
+    realExamples: [
+      {
+        phrase:
+          "Please hit forward slash api underscore v2 hyphen auth colon verify at staging.",
+        ipaHint: "/ˈfɔːrwərd slæʃ ... ˈʌndərskɔːr ... ˈhaɪfən ... ˈkoʊlən/",
+        focusTip:
+          "Pronuncia claramente underscore (_), hyphen (-), colon (:) y forward slash (/) al dictar rutas.",
+      },
+      {
+        phrase:
+          "Even though the bug was tough to reproduce, we thought it through and already have it done.",
+        ipaHint: "though /ðoʊ/ · tough /tʌf/ · thought /θɔːt/ · through /θruː/",
+        focusTip:
+          "Contrasta los 4 sonidos distintos de -ough y usa 'have it done' (participio), nunca 'have did'.",
+      },
+    ],
+    spanishSpeakerTraps: [
+      {
+        wrong: "I have did a very important change in api_v1.",
+        right: "I have made a critical change in api underscore v1.",
+        why: "Usa participio ('done'/'made') tras 'have' y reemplaza 'very important' por un adjetivo preciso ('critical/pivotal').",
+      },
+      {
+        wrong: "Pronunciar 'though', 'through' y 'tough' igual.",
+        right: "though (/ðoʊ/), through (/θruː/), tough (/tʌf/), thought (/θɔːt/).",
+        why: "La terminación -ough tiene pronunciaciones completamente distintas en inglés.",
+      },
+    ],
+    immersionHub: [
+      {
+        id: "en-s4-movies",
+        category: "movie",
+        title: "Películas sin Subtítulos por Nivel: Finding Nemo (A1–A2), Forrest Gump (B1), The Intern (B2)",
+        creatorOrSource: "Inmersión Graduada",
+        targetSkill: "listening",
+        whyItWorks:
+          "Entrena comprensión auditiva real escalando ritmo y registro sin depender de texto.",
+        activeTask:
+          "Mira 15 min de Forrest Gump o The Intern sin subtítulos y resume la escena en 3 frases.",
+      },
+      {
+        id: "en-s4-series",
+        category: "series",
+        title: "Series de Inmersión: Friends, Big Mouth, The Office & Sense8",
+        creatorOrSource: "Streaming + Language Reactor",
+        targetSkill: "listening",
+        whyItWorks:
+          "Diálogo cotidiano rápido, humor de oficina y variaciones naturales de 'How are you?'.",
+        activeTask:
+          "Extrae 3 variaciones naturales de saludo o reacción de 1 episodio de The Office.",
+      },
+      {
+        id: "en-s4-writing",
+        category: "app",
+        title: "Stack de Escritura: DeepL, Reverso, WordReference, Linguee, Grammarly, ProWritingAid & Thesaurus",
+        creatorOrSource: "Web Tools",
+        targetSkill: "vocabulary",
+        whyItWorks:
+          "Elimina calcos del español y sustituye 'very + adjetivo' por léxico natural C1.",
+        activeTask:
+          "Revisa 1 correo real en Grammarly/Reverso reemplazando 3 usos de 'very'.",
+        url: "https://www.deepl.com/",
+      },
+      {
+        id: "en-s4-song",
+        category: "song",
+        title: "Inglés con Canciones + Lyricstraining (#78)",
+        creatorOrSource: "Lyricstraining / Spotify",
+        targetSkill: "pronunciation",
+        whyItWorks:
+          "Fija ritmo, enlaces (connected speech) y pronunciación de formas débiles sin esfuerzo.",
+        activeTask:
+          "Completa 1 canción en modo intermedio enfocándote en palabras con -ough y contracciones.",
+      },
+      {
+        id: "en-s4-podcast",
+        category: "podcast",
+        title: "7 Charlas TED de Idiomas (Chris Lonsdale, Lydia Machová, Sid Efromovich, Matthew Youlden, Tim Doner)",
+        creatorOrSource: "TED Talks Audio",
+        targetSkill: "listening",
+        whyItWorks:
+          "Sistemas probados de políglotas para acelerar fluidez sin memorizar listas pasivas.",
+        activeTask:
+          "Escucha la charla de Lydia Machová o Chris Lonsdale y anota 1 hábito para tu semana.",
+      },
+      {
+        id: "en-s4-book",
+        category: "book",
+        title: "Lectura en Inglés Graduada + 12 Tiempos Verbales (#259 / #64)",
+        creatorOrSource: "Cambridge / Graded Readers",
+        targetSkill: "reading",
+        whyItWorks:
+          "Consolida tiempos verbales y vocabulario B2 en contexto natural.",
+        activeTask:
+          "Lee 3 páginas en inglés marcando 2 contrastes de tiempos verbales (ej. Past Simple vs. Present Perfect).",
+      },
+      {
+        id: "en-s4-news",
+        category: "news",
+        title: "BBC Learning English & Curso-Ingles.com (#120)",
+        creatorOrSource: "bbc.co.uk/learningenglish",
+        targetSkill: "reading",
+        whyItWorks:
+          "Cápsulas de noticias actuales en 6 minutos con vocabulario explicado.",
+        activeTask:
+          "Resume 1 cápsula de BBC Learning English en 4 frases usando ChatGPT Voice.",
+        url: "https://www.bbc.co.uk/learningenglish",
+      },
+      {
+        id: "en-s4-article",
+        category: "article",
+        title: "Guía 5 Webs Speaking + Rutina Intensiva 5 Habilidades (#208 / #236 / #21)",
+        creatorOrSource: "Speak & Improve / Rachel's English / EngVid",
+        targetSkill: "speaking",
+        whyItWorks:
+          "Estructura 30m fonética + vocabulario base + gramática + nativos + SRS.",
+        activeTask:
+          "Ejecuta 1 bloque de 15 min combinando PlayPhrase.me y Rachel's English.",
+        url: "https://www.playphrase.me/",
+      },
+    ],
+    miniDrill: {
+      prompt:
+        "¿Cuál frase usa correctamente 'did vs. done', símbolos tech y vocabulario B2/C1?",
+      options: [
+        "I have did a very fast check on user-id_01.",
+        "I already got it done and verified the endpoint user hyphen id underscore 01.",
+        "I done the check yesterday and it was very clear.",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Usa 'done' como participio (nunca sujeto + done ni have + did) y nombra correctamente '-' (hyphen) y '_' (underscore).",
+      srsPrompt:
+        "Corrige y dicta los símbolos: 'I have did a very important check on /api_v2-test:ok'",
+      srsAnswer:
+        "I have done (or completed) a critical check on forward slash api underscore v2 hyphen test colon ok.",
+    },
+    source: "Sección 4.D — ChatGPT Voice 4 Pasos, 5 Webs Speaking, Pelis/Series & Precisión Tech",
+  },
 ];

@@ -149,13 +149,13 @@ describe("Mastery Hub · Integridad de datos y deduplicación", () => {
     expect(new Set(LEADERSHIP_COMPETENCIES.map((c) => c.title)).size).toBe(5);
   });
 
-  it("mantiene el catálogo maestro completo (1.010 entradas, 422 obras, 14 rutas, 3 libros de crianza y CR2 resuelto)", () => {
-    expect(readingSeed.books).toHaveLength(1018);
-    expect(readingSeed.works).toHaveLength(422);
-    expect(readingSeed.routes).toHaveLength(14);
+  it("mantiene el catálogo maestro completo (1.140 entradas, 548 obras, 106 rutas, 3 libros de crianza y CR2 resuelto)", () => {
+    expect(readingSeed.books).toHaveLength(1140);
+    expect(readingSeed.works).toHaveLength(548);
+    expect(readingSeed.routes).toHaveLength(106);
 
     const bookIdSet = new Set(readingSeed.books.map((b) => b.id));
-    expect(bookIdSet.size).toBe(1018);
+    expect(bookIdSet.size).toBe(1140);
 
     const cr2 = normalizedRoutes.find((r) => r.code === "CR2");
     expect(cr2).toBeDefined();
@@ -174,10 +174,10 @@ describe("Mastery Hub · Integridad de datos y deduplicación", () => {
     expect(crianzaBooks).toHaveLength(3);
   });
 
-  it("conserva los 6 playbooks sanitizados, 22 tareas de carrera y 26 cursos externos", () => {
-    expect(BUILTIN_PLAYBOOKS).toHaveLength(6);
+  it("conserva los 8 playbooks sanitizados, 22 tareas de carrera y 33 cursos externos", () => {
+    expect(BUILTIN_PLAYBOOKS).toHaveLength(8);
     expect(CAREER_ROADMAP_TASKS).toHaveLength(22);
-    expect(EXTERNAL_COURSES_CATALOG).toHaveLength(26);
+    expect(EXTERNAL_COURSES_CATALOG).toHaveLength(33);
     expect(CORNELL_SEED_NOTES).toHaveLength(1);
   });
 });
@@ -411,8 +411,8 @@ describe("Estándar Editorial de Estudio Minimalista · Ergonomía Desktop + iPh
 
     const catalogButtons = screen.getAllByText("Catálogo");
     fireEvent.click(catalogButtons[0]);
-    expect(screen.getByText(/Entradas \(1018\)/)).toBeInTheDocument();
-    expect(screen.getByText(/Obras \(422\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Entradas \(1140\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Obras \(548\)/)).toBeInTheDocument();
 
     // Every catalog card has at most 2 badges
     const catalogCards = screen.getAllByTestId("catalog-card");
