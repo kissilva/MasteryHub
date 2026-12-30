@@ -106,27 +106,17 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
     }
   });
 
-  it("verifies Batch 2A + 2B (English Progressive A2+/B1/B2: 8 modules) reach COMPLETE (>= 90/100)", () => {
+  it("verifies Batch 2A + 2B + 2C (ALL 12/12 English Progressive modules) reach COMPLETE (>= 90/100)", () => {
     const engTrack = LEARNING_TRACKS.find((t) => t.id === "english-progressive");
     expect(engTrack).toBeDefined();
 
-    const batch2abIds = [
-      "eng-a2-1",
-      "eng-a2-2",
-      "eng-a2-3",
-      "eng-b1-0",
-      "eng-b1-oct5",
-      "eng-b1-1",
-      "eng-b1-2",
-      "eng-b2-1",
-    ];
-    for (const modId of batch2abIds) {
-      const entry = engTrack!.levels
-        .flatMap((l) => l.modules.map((m) => ({ mod: m, levelCode: l.code })))
-        .find((x) => x.mod.id === modId);
-      expect(entry).toBeDefined();
+    const allEngModules = engTrack!.levels.flatMap((l) =>
+      l.modules.map((m) => ({ mod: m, levelCode: l.code }))
+    );
+    expect(allEngModules).toHaveLength(12);
 
-      const audit = auditModuleDepth(engTrack!, entry!.mod, entry!.levelCode);
+    for (const { mod, levelCode } of allEngModules) {
+      const audit = auditModuleDepth(engTrack!, mod, levelCode);
       expect(audit.outdatedFlags).toHaveLength(0);
       expect(audit.hasDeepContent).toBe(true);
       expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);

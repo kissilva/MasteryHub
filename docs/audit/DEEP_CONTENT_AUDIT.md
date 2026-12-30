@@ -6,9 +6,9 @@
 
 - **Tracks auditados:** 17
 - **Módulos totales auditados:** 94
-- **Puntaje promedio global:** **53/100**
-- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **18** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **63** · `PLACEHOLDER (0–39)`: **13**
-- **Cobertura por Learning Objective:** `Complete`: **18** · `Partial`: **2** · `Superficial`: **74** · `Missing`: **0** · `Incorrect/Outdated`: **0**
+- **Puntaje promedio global:** **55/100**
+- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **22** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **59** · `PLACEHOLDER (0–39)`: **13**
+- **Cobertura por Learning Objective:** `Complete`: **22** · `Partial`: **1** · `Superficial`: **71** · `Missing`: **0** · `Incorrect/Outdated`: **0**
 
 > **Veredicto honesto:** La plataforma **NO es educacionalmente completa** todavía. Aunque cuenta con arquitectura robusta (SRS Leitner, motor de competencias 3D, evaluación con rúbrica y continuidad iPhone/Mac), los **94 módulos** requieren expansión de contenido interno (`deepContent` A–J) para permitir aprendizaje autónomo desde cero sin depender de cursos externos.
 
@@ -26,7 +26,7 @@
 | Track ID | Track | Módulos | Promedio | COMPLETE | NEEDS IMP. | INCOMPLETE | PLACEHOLDER | Outdated |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `ai-for-qa-roadmap` | AI for QA · Roadmap Técnico | 5 | **55/100** | 0 | 0 | 5 | 0 | 0 |
-| `english-progressive` | Inglés Progresivo | 12 | **82/100** | 8 | 0 | 4 | 0 | 0 |
+| `english-progressive` | Inglés Progresivo | 12 | **100/100** | 12 | 0 | 0 | 0 | 0 |
 | `istqb-path` | Ruta ISTQB | 10 | **100/100** | 10 | 0 | 0 | 0 | 0 |
 | `ai-quality-evals` | AI Quality, Agentic AI & Evals | 9 | **38/100** | 0 | 0 | 6 | 3 | 0 |
 | `qa-automation-devops` | QA Automation, Performance & CI/CD | 6 | **40/100** | 0 | 0 | 5 | 1 | 0 |

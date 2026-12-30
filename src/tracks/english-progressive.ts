@@ -11,6 +11,12 @@ import {
   ENG_B1_2_DEEP_CONTENT,
   ENG_B2_1_DEEP_CONTENT,
 } from "./english-deep-content-batch2b";
+import {
+  ENG_B2_2_DEEP_CONTENT,
+  ENG_C1_1_DEEP_CONTENT,
+  ENG_C1_2_DEEP_CONTENT,
+  ENG_IMMERSION_DEEP_CONTENT,
+} from "./english-deep-content-batch2c";
 
 export const englishProgressiveTrack: LearningTrack = {
   id: "english-progressive",
@@ -890,6 +896,33 @@ Un postmortem busca arreglar **sistemas, procesos y barreras de calidad**, jamá
           },
           assessmentPrompt:
             "Escenario (Postmortem interno en inglés): Ayer entre las 16:00 y las 16:35 UTC, el 30% de los usuarios en iOS no pudo completar pagos porque se desplegó una actualización del SDK de antifraude con una API key de sandbox en lugar de producción. Las pruebas smoke en staging pasaron porque staging usa la key de sandbox, y el monitoreo tardó 15 minutos en alertar. Redacta un Post-Incident Summary en inglés con 4 secciones claras: Impact, Root Cause, Contributing Factors y 2 Action Items preventivos (100% blameless, usando voz pasiva y Past Perfect donde corresponda).",
+          deepContent: ENG_B2_2_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engb22-c1",
+              label: "Tono 100% blameless (voz pasiva y sujetos técnicos)",
+              weightPercent: 35,
+              passingStandard:
+                "Cero culpas personales; usa voz pasiva y Past Perfect para condiciones previas.",
+              source: "Google SRE & CEFR B2+",
+            },
+            {
+              id: "engb22-c2",
+              label: "Separación Impact vs. Root Cause vs. Contributing Factors",
+              weightPercent: 35,
+              passingStandard:
+                "Cuantifica impacto (30% iOS, 16:00–16:35 UTC) separado de causa raíz técnica y factores contribuyentes.",
+              source: "CEFR B2+ Analytical Writing",
+            },
+            {
+              id: "engb22-c3",
+              label: "Action Items sistémicos (CAPA con Owner/Due)",
+              weightPercent: 30,
+              passingStandard:
+                "Define 2 acciones verificables (Prevent/Detect) sin vaguedades como 'be more careful'.",
+              source: "SRE Incident Management",
+            },
+          ],
         },
       ],
     },
@@ -971,6 +1004,33 @@ Un VP of Engineering no lee 12 párrafos de logs para descubrir al final si el r
           },
           assessmentPrompt:
             "Escenario (Email al VP of Engineering & Product Lead): Escribe un Release Readiness Brief en inglés (máximo 150 palabras) recomendando un **Conditional Go** para la versión 5.0 de la app móvil. Incluye obligatoriamente: (1) recomendación BLUF en la primera línea, (2) señales de calidad (99.8% crash-free en beta y 100% pass en pagos/login), (3) riesgo residual cuantificado (fallo intermitente en notificaciones push silenciosas en iOS 17, ~3% de usuarios activos), y (4) mitigación con rollout gradual + criterio numérico de rollback en las primeras 24 horas y DRI.",
+          deepContent: ENG_C1_1_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engc11-c1",
+              label: "Estructura BLUF y límite <= 150 palabras",
+              weightPercent: 35,
+              passingStandard:
+                "Decisión Conditional Go en la primera línea con densidad C1 sin relleno y <= 150 palabras.",
+              source: "CEFR C1 Executive Writing",
+            },
+            {
+              id: "engc11-c2",
+              label: "Señales de calidad y riesgo residual cuantificado",
+              weightPercent: 35,
+              passingStandard:
+                "Reporta 99.8% crash-free, 100% pagos/login y ~3% blast radius en iOS 17.",
+              source: "Google Technical Writing",
+            },
+            {
+              id: "engc11-c3",
+              label: "Mitigación, rollback numérico 24h y DRI",
+              weightPercent: 30,
+              passingStandard:
+                "Incluye rollout gradual / kill switch, umbral binario de rollback en 24h y DRI explícito.",
+              source: "CEFR C1 Decision Framing",
+            },
+          ],
         },
         {
           id: "eng-c1-2",
@@ -1044,6 +1104,33 @@ Los RFCs de QA fallan cuando se leen como *"reglas extra que ralentizan a Dev"*.
           },
           assessmentPrompt:
             "Escenario (RFC técnico en inglés para iOS, Android y Backend): Redacta un mini-RFC (180–240 palabras) proponiendo estandarizar `accessibilityIdentifier` / `testTag` obligatorios en todos los componentes interactivos nuevos mediante una regla de lint en CI. Tu RFC debe incluir explícitamente: (1) Problem Statement con costo de inacción cuantificado, (2) Proposal + 1 Non-Goal claro, (3) 1 alternativa descartada con su trade-off, (4) respuesta anticipada a la objeción de fricción para Devs, y (5) plan por fases con DRI y métrica de éxito.",
+          deepContent: ENG_C1_2_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engc12-c1",
+              label: "Cost of Inaction, Proposal y Non-Goal",
+              weightPercent: 35,
+              passingStandard:
+                "Cuantifica el dolor actual, propone estándar CI lint y delimita al menos 1 Non-Goal.",
+              source: "Google Eng Practices & CEFR C1",
+            },
+            {
+              id: "engc12-c2",
+              label: "Alternativa descartada y pre-emption de overhead",
+              weightPercent: 35,
+              passingStandard:
+                "Descarta 1 alternativa con trade-off ('ruled out due to...') y amortiza la objeción de Dev.",
+              source: "CEFR C1 Persuasive Argumentation",
+            },
+            {
+              id: "engc12-c3",
+              label: "Gobernanza (Rollout, DRI, KPI) y léxico C1",
+              weightPercent: 30,
+              passingStandard:
+                "Cierra con fases, DRI y métrica numérica usando verbos C1 de precisión.",
+              source: "CEFR C1 Lexis",
+            },
+          ],
         },
       ],
     },
@@ -1137,6 +1224,33 @@ Los RFCs de QA fallan cuando se leen como *"reglas extra que ralentizan a Dev"*.
           },
           assessmentPrompt:
             "Responde en inglés natural (B2–C1): (1) Corrige y explica: 'I have did a very important deploy yesterday and checked /api_v1-test:run'. (2) Escribe 3 variaciones naturales de 'How are you?' para abrir una llamada con un colega en EE.UU. (3) Explica brevemente cómo aplicarías la rutina de 4 pasos de ChatGPT Voice esta semana.",
+          deepContent: ENG_IMMERSION_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engimm-c1",
+              label: "Corrección gramatical (did/done, yesterday, C1 lexis)",
+              weightPercent: 40,
+              passingStandard:
+                "Elimina 'have did' con 'yesterday', mejora colocación de deploy y reemplaza 'very important'.",
+              source: "CEFR B2–C1 Grammar & Lexis",
+            },
+            {
+              id: "engimm-c2",
+              label: "Dictado de símbolos tech y variaciones naturales",
+              weightPercent: 30,
+              passingStandard:
+                "Nombra correctamente forward slash, underscore, hyphen, colon y da 3 aperturas naturales.",
+              source: "CEFR B2 Phonology & Pragmatics",
+            },
+            {
+              id: "engimm-c3",
+              label: "Plan accionable de rutina Voice 4 pasos + SRS",
+              weightPercent: 30,
+              passingStandard:
+                "Explica cómo ejecutará CC, roleplay, transcripción y auditoría de Top 3 errores hacia SRS.",
+              source: "Active Recall & Deliberate Practice",
+            },
+          ],
         },
       ],
     },
