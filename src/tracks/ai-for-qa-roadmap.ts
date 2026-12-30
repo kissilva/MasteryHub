@@ -6,7 +6,9 @@ import type {
   ModuleExample,
   OfficialResource,
 } from "./types";
+import type { DeepEducationalContent } from "../types/learning";
 import { AI_FOR_QA_PASSING_SCORE } from "@/lib/track-evaluation";
+import { AI_FOR_QA_DEEP_CONTENT_BY_ID } from "./ai-for-qa-deep-content";
 
 export { AI_FOR_QA_PASSING_SCORE } from "@/lib/track-evaluation";
 
@@ -30,6 +32,7 @@ export interface AuditedRoadmapModule {
   commonMistake: string;
   detailedTheoryMarkdown?: string;
   examples?: ModuleExample[];
+  deepContent?: DeepEducationalContent;
   actionableLab: ActionableLab;
   assessmentPrompt: string;
   rubricCriteria: [RubricCriterion, RubricCriterion, RubricCriterion];
@@ -793,6 +796,9 @@ export const aiForQaTrack: LearningTrack = {
                 },
               ],
         actionableLab: roadmapModule.actionableLab,
+        deepContent:
+          roadmapModule.deepContent ??
+          AI_FOR_QA_DEEP_CONTENT_BY_ID[roadmapModule.id],
         assessmentPrompt: roadmapModule.assessmentPrompt,
         rubricCriteria: roadmapModule.rubricCriteria,
       })),
