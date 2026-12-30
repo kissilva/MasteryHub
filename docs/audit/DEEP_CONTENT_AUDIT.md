@@ -6,9 +6,9 @@
 
 - **Tracks auditados:** 17
 - **Módulos totales auditados:** 94
-- **Puntaje promedio global:** **57/100**
-- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **25** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **57** · `PLACEHOLDER (0–39)`: **12**
-- **Cobertura por Learning Objective:** `Complete`: **25** · `Partial`: **1** · `Superficial`: **68** · `Missing`: **0** · `Incorrect/Outdated`: **0**
+- **Puntaje promedio global:** **59/100**
+- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **28** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **54** · `PLACEHOLDER (0–39)`: **12**
+- **Cobertura por Learning Objective:** `Complete`: **28** · `Partial`: **1** · `Superficial`: **65** · `Missing`: **0** · `Incorrect/Outdated`: **0**
 
 > **Veredicto honesto:** La plataforma **NO es educacionalmente completa** todavía. Aunque cuenta con arquitectura robusta (SRS Leitner, motor de competencias 3D, evaluación con rúbrica y continuidad iPhone/Mac), los **94 módulos** requieren expansión de contenido interno (`deepContent` A–J) para permitir aprendizaje autónomo desde cero sin depender de cursos externos.
 
@@ -29,7 +29,7 @@
 | `english-progressive` | Inglés Progresivo | 12 | **100/100** | 12 | 0 | 0 | 0 | 0 |
 | `istqb-path` | Ruta ISTQB | 10 | **100/100** | 10 | 0 | 0 | 0 | 0 |
 | `ai-quality-evals` | AI Quality, Agentic AI & Evals | 9 | **38/100** | 0 | 0 | 6 | 3 | 0 |
-| `qa-automation-devops` | QA Automation, Performance & CI/CD | 6 | **72/100** | 3 | 0 | 3 | 0 | 0 |
+| `qa-automation-devops` | QA Automation, Performance & CI/CD | 6 | **100/100** | 6 | 0 | 0 | 0 | 0 |
 | `systems-architecture` | Ingeniería de Sistemas & Arquitectura | 18 | **40/100** | 0 | 0 | 15 | 3 | 0 |
 | `oratory-vocal-presence` | Oratoria & Presencia Vocal | 4 | **39/100** | 0 | 0 | 3 | 1 | 0 |
 | `german-progressive` | Alemán Progresivo | 4 | **33/100** | 0 | 0 | 1 | 3 | 0 |

@@ -4,6 +4,11 @@ import {
   QAA_M2_API_DEEP_CONTENT,
   QAA_M3_K6_DEEP_CONTENT,
 } from "./qa-automation-deep-content-batch3a";
+import {
+  QAA_M4_CICD_DEEP_CONTENT,
+  QAA_M5_CODING_DEEP_CONTENT,
+  QAA_M6_MOBILE_TESTABILITY_DEEP_CONTENT,
+} from "./qa-automation-deep-content-batch3b";
 
 export const qaAutomationDevopsTrack: LearningTrack = {
   id: "qa-automation-devops",
@@ -516,6 +521,33 @@ jobs:
           },
           assessmentPrompt:
             "Escenario (Nivel 3 — CI/CD Quality Gates): Un equipo de 25 desarrolladores se queja porque el pipeline de QA en Azure DevOps/Jenkins tarda 42 minutos por PR, corre 200 tests E2E secuenciales, tiene 12% de flakiness y cuando falla no guarda evidencias (los devs tienen que adivinar el error mirando stdout). (1) Rediseña la estrategia escalonada (PR vs. Merge vs. Nightly) especificando qué corre en cada fase y el tiempo objetivo. (2) Muestra la estructura técnica del pipeline (sharding, paralelismo, caché, secretos, publicación de JUnit + Playwright traces con condición `always`/`succeededOrFailed`). (3) Define tu política de retries y cuarentena para mantener el PR Gate confiable sin enmascarar bugs reales.",
+          deepContent: QAA_M4_CICD_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "qaam4-c1",
+              label: "Estrategia escalonada (PR <8m vs Merge vs Nightly)",
+              weightPercent: 35,
+              passingStandard:
+                "Asigna suites y presupuestos de tiempo por evento manteniendo PR Gate bloqueante < 8 min.",
+              source: "CI/CD Quality Engineering",
+            },
+            {
+              id: "qaam4-c2",
+              label: "Arquitectura técnica (sharding, caché, secretos, always)",
+              weightPercent: 35,
+              passingStandard:
+                "Incluye sharding con fail-fast: false, caché, secretos seguros y publicación JUnit/Traces con always/succeededOrFailed.",
+              source: "GitHub Actions / AzDO / Jenkins Docs",
+            },
+            {
+              id: "qaam4-c3",
+              label: "Política de retries y cuarentena con SLA",
+              weightPercent: 30,
+              passingStandard:
+                "Define retries controlados (max 1) + @quarantine >2% con ticket SLA 48–72h sin continue-on-error global.",
+              source: "Flakiness Governance",
+            },
+          ],
         },
       ],
     },
@@ -656,6 +688,33 @@ Antes de dar por terminada cualquier función en entrevista o PR:
           },
           assessmentPrompt:
             "Escenario (Nivel 4 — SDET Coding Fluency): Recibes un arreglo de eventos de ejecución en CI: `{ runId: string; suiteId: string; testId: string; status: 'PASS' | 'FAIL' | 'SKIP'; durationMs: number }[]`. (1) Escribe una función en TypeScript que devuelva, por cada `suiteId`, los `testId` flaky (al menos un `PASS` y un `FAIL`) junto con su `flakyRate = failCount / (passCount + failCount)` redondeado a 2 decimales, ordenados de mayor a menor `flakyRate`. (2) Indica la complejidad temporal y espacial exacta (Big-O) y por qué evitaste objetos planos o `.find()` anidados. (3) Lista 5 edge cases críticos y cómo los prueba tu suite unitaria.",
+          deepContent: QAA_M5_CODING_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "qaam5-c1",
+              label: "Implementación TypeScript O(n) con Map/Set y flakyRate",
+              weightPercent: 40,
+              passingStandard:
+                "Ignora SKIP, exige pass>0 && fail>0, calcula flakyRate redondeado y ordena descendentemente con comparador numérico.",
+              source: "TypeScript & SDET Algorithms",
+            },
+            {
+              id: "qaam5-c2",
+              label: "Análisis Big-O y justificación de Map vs. objetos planos",
+              weightPercent: 30,
+              passingStandard:
+                "Reporta O(n + k log k) tiempo, O(u) espacio y explica prevención de O(n²) y colisiones __proto__.",
+              source: "Algorithmic Complexity",
+            },
+            {
+              id: "qaam5-c3",
+              label: "Cobertura de 5 edge cases críticos en unit tests",
+              weightPercent: 30,
+              passingStandard:
+                "Cubre array vacío, solo FAIL (broken), solo SKIP, __proto__ y empates/gran volumen.",
+              source: "Unit Testing Best Practices",
+            },
+          ],
         },
         {
           id: "qaa-m6",
@@ -763,6 +822,33 @@ La testabilidad **se diseña en el código**, no se parchea después con XPaths:
           },
           assessmentPrompt:
             "Escenario (Nivel 4 — QA Mobile Architect): Te unes a un equipo que migra su app a Flutter (con algunos módulos legados en React Native). Actualmente los tests E2E en Appium usan XPaths largos sobre textos en español, fallan por animaciones Lottie y tardan 50 minutos porque cada test pasa por onboarding y login. (1) Define el contrato de testabilidad que acordarías con los devs para React Native (`testID` + trampa de `accessible`) y para Flutter (`ValueKey` vs. `Semantics`). (2) Explica cómo eliminarías los XPaths, el problema de animaciones y la lentitud de onboarding/login (deep links, API setup, permisos por CLI). (3) Propón una pirámide de automatización móvil indicando qué correría en Unit/Widget tests, qué en Detox/Patrol/Maestro/Appium y qué en dispositivos reales.",
+          deepContent: QAA_M6_MOBILE_TESTABILITY_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "qaam6-c1",
+              label: "Contrato de testabilidad RN (testID/accessible) y Flutter (ValueKey/Semantics)",
+              weightPercent: 35,
+              passingStandard:
+                "Define convención de nombres, evita trampa accessible={true} en RN y distingue ValueKey vs Semantics en Flutter.",
+              source: "RN & Flutter Official Testing Docs",
+            },
+            {
+              id: "qaam6-c2",
+              label: "Eliminación de XPaths, Lottie y lentitud (Deep Links/API/CLI)",
+              weightPercent: 35,
+              passingStandard:
+                "Propone accessibility IDs, flag IS_E2E para animaciones, Deep Links + API setup y permisos vía adb/simctl.",
+              source: "Mobile Anti-Flaky Architecture",
+            },
+            {
+              id: "qaam6-c3",
+              label: "Pirámide de automatización móvil 70/20/10",
+              weightPercent: 30,
+              passingStandard:
+                "Asigna correctamente Unit/Widget, Detox/Patrol/Maestro/Appium y Cloud Farm en dispositivos reales.",
+              source: "Mobile QA Strategy",
+            },
+          ],
         },
       ],
     },

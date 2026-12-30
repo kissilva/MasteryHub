@@ -129,17 +129,17 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
     }
   });
 
-  it("verifies Batch 3A (QA Automation & DevOps: qaa-m1, qaa-m2, qaa-m3) reaches COMPLETE (>= 90/100)", () => {
+  it("verifies Batch 3A + 3B (ALL 6/6 QA Automation & DevOps modules) reach COMPLETE (>= 90/100)", () => {
     const qaaTrack = LEARNING_TRACKS.find((t) => t.id === "qa-automation-devops");
     expect(qaaTrack).toBeDefined();
 
-    for (const modId of ["qaa-m1", "qaa-m2", "qaa-m3"]) {
-      const entry = qaaTrack!.levels
-        .flatMap((l) => l.modules.map((m) => ({ mod: m, levelCode: l.code })))
-        .find((x) => x.mod.id === modId);
-      expect(entry).toBeDefined();
+    const allQaaModules = qaaTrack!.levels.flatMap((l) =>
+      l.modules.map((m) => ({ mod: m, levelCode: l.code }))
+    );
+    expect(allQaaModules).toHaveLength(6);
 
-      const audit = auditModuleDepth(qaaTrack!, entry!.mod, entry!.levelCode);
+    for (const { mod, levelCode } of allQaaModules) {
+      const audit = auditModuleDepth(qaaTrack!, mod, levelCode);
       expect(audit.outdatedFlags).toHaveLength(0);
       expect(audit.hasDeepContent).toBe(true);
       expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
