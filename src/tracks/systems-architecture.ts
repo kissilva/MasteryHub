@@ -3,13 +3,19 @@ import {
   SYSTEMS_ARCH_DEEP_BATCH4A_BY_ID,
   SYSTEMS_ARCH_RUBRICS_BATCH4A_BY_ID,
 } from "./systems-architecture-deep-content-batch4a";
+import {
+  SYSTEMS_ARCH_DEEP_BATCH4B_BY_ID,
+  SYSTEMS_ARCH_RUBRICS_BATCH4B_BY_ID,
+} from "./systems-architecture-deep-content-batch4b";
 
 const SYSTEMS_ARCH_DEEP_CONTENT_BY_ID = {
   ...SYSTEMS_ARCH_DEEP_BATCH4A_BY_ID,
+  ...SYSTEMS_ARCH_DEEP_BATCH4B_BY_ID,
 };
 
 const SYSTEMS_ARCH_RUBRICS_BY_ID = {
   ...SYSTEMS_ARCH_RUBRICS_BATCH4A_BY_ID,
+  ...SYSTEMS_ARCH_RUBRICS_BATCH4B_BY_ID,
 };
 
 const rawSystemsArchitectureTrack: LearningTrack = {

@@ -198,16 +198,29 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
     }
   });
 
-  it("verifies Batch 4A (Systems Architecture D1–D6: 6 modules) reach COMPLETE (>= 90/100)", () => {
+  it("verifies Batch 4A + 4B (Systems Architecture D1–D12: 12 modules) reach COMPLETE (>= 90/100)", () => {
     const sysTrack = LEARNING_TRACKS.find((t) => t.id === "systems-architecture");
     expect(sysTrack).toBeDefined();
 
-    const targetIds = ["sys-d1", "sys-d2", "sys-d3", "sys-d4", "sys-d5", "sys-d6"];
+    const targetIds = [
+      "sys-d1",
+      "sys-d2",
+      "sys-d3",
+      "sys-d4",
+      "sys-d5",
+      "sys-d6",
+      "sys-d7",
+      "sys-d8",
+      "sys-d9",
+      "sys-d10",
+      "sys-d11",
+      "sys-d12",
+    ];
     const targetModules = sysTrack!.levels
       .flatMap((l) => l.modules.map((m) => ({ mod: m, levelCode: l.code })))
       .filter(({ mod }) => targetIds.includes(mod.id));
 
-    expect(targetModules).toHaveLength(6);
+    expect(targetModules).toHaveLength(12);
 
     for (const { mod, levelCode } of targetModules) {
       const audit = auditModuleDepth(sysTrack!, mod, levelCode);
