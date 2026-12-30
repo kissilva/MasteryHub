@@ -75,6 +75,7 @@ import { EnglishCefrCurriculumView } from "@/components/learn/EnglishCefrCurricu
 import { EnglishAdaptiveProgramView } from "@/components/learn/EnglishAdaptiveProgramView";
 import { createDefaultEnglishAdaptiveState } from "@/tracks/english-b2-c1-program";
 import { GuidedLessonView } from "@/components/learn/GuidedLessonView";
+import { DeepLessonContentView } from "@/components/learn/DeepLessonContentView";
 import { PhilosophyPanel } from "@/components/learn/PhilosophyPanel";
 import { QaInterviewPlaybookView } from "@/components/learn/QaInterviewPlaybookView";
 import { SrsReviewPanel } from "@/components/learn/SrsReviewPanel";
@@ -1512,6 +1513,17 @@ export function LearnSpace({
                   </section>
                 )}
               </>
+            )}
+
+            {/* Contenido Educativo Profundo A–J (cuando el módulo fue expandido) */}
+            {activeMod.deepContent && (
+              <DeepLessonContentView
+                trackId={selectedTrack.id}
+                moduleId={activeMod.id}
+                deep={activeMod.deepContent}
+                srsCards={learning.trackSrsCards}
+                onSendToSrs={handleSendEnglishMapToSrs}
+              />
             )}
 
             {/* Evaluación con rúbrica o Active Recall */}

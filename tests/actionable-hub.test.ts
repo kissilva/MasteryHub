@@ -68,7 +68,7 @@ describe("Actionable Hub · Labs, Rúbricas 100%, Límite 2 Tracks y Modo 10 min
     const istqbEvaluatedModules = istqbPathTrack.levels[0].modules.filter(
       (m) => Boolean(m.rubricCriteria)
     );
-    expect(istqbEvaluatedModules).toHaveLength(5);
+    expect(istqbEvaluatedModules.length).toBeGreaterThanOrEqual(6);
     expect(
       istqbEvaluatedModules.every((m) => Boolean(m.actionableLab))
     ).toBe(true);

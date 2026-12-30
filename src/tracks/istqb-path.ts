@@ -3,6 +3,17 @@ import {
   istqbCtflV4Roadmap,
   toIstqbLearningModule,
 } from "./istqb-ctfl-v4-roadmap";
+import {
+  ISTQB_CTFL_M4_BLACKBOX_DEEP_CONTENT,
+  ISTQB_CTFL_M5_WHITEBOX_EXP_DEEP_CONTENT,
+  ISTQB_CTFL_M6_MANAGEMENT_DEEP_CONTENT,
+} from "./istqb-deep-content-batch1b";
+import {
+  ISTQB_CTMAT_M1_DEEP_CONTENT,
+  ISTQB_CTMAT_M2_DEEP_CONTENT,
+  ISTQB_CTAI_M1_DEEP_CONTENT,
+  ISTQB_CTAI_M2_DEEP_CONTENT,
+} from "./istqb-deep-content-batch1c";
 
 export const istqbPathTrack: LearningTrack = {
   id: "istqb-path",
@@ -109,6 +120,7 @@ STRICT ZERO-GAP RUBRIC:
           assessmentPrompt:
             istqbCtflV4Roadmap[0].assessmentPrompt,
           actionableLab: istqbCtflV4Roadmap[0].actionableLab,
+          deepContent: istqbCtflV4Roadmap[0].deepContent,
           rubricCriteria: istqbCtflV4Roadmap[0].rubricCriteria,
         },
         toIstqbLearningModule(istqbCtflV4Roadmap[1]),
@@ -140,6 +152,7 @@ STRICT ZERO-GAP RUBRIC:
           assessmentPrompt:
             istqbCtflV4Roadmap[3].assessmentPrompt,
           actionableLab: istqbCtflV4Roadmap[3].actionableLab,
+          deepContent: ISTQB_CTFL_M4_BLACKBOX_DEEP_CONTENT,
           rubricCriteria: istqbCtflV4Roadmap[3].rubricCriteria,
         },
         {
@@ -163,6 +176,7 @@ STRICT ZERO-GAP RUBRIC:
             istqbCtflV4Roadmap[4].coreConcept,
           examples: istqbCtflV4Roadmap[4].examples ?? [],
           actionableLab: istqbCtflV4Roadmap[4].actionableLab,
+          deepContent: ISTQB_CTFL_M5_WHITEBOX_EXP_DEEP_CONTENT,
           assessmentPrompt: istqbCtflV4Roadmap[4].assessmentPrompt,
           rubricCriteria: istqbCtflV4Roadmap[4].rubricCriteria,
         },
@@ -268,6 +282,33 @@ En **CTFL v4.0 (Capítulo 5)**, el *Test Plan* documenta objetivos, alcance, cro
           },
           assessmentPrompt:
             "Escenario CTFL v4.0 Cap. 5 (K3): Quedan 3 días antes del lanzamiento de un módulo de transferencias bancarias. Identificas: (A) fallo potencial de doble débito ante reintentos de red (Probabilidad 4, Impacto 5), (B) un bug visual menor en el footer del sitio (Probabilidad 5, Impacto 1), y (C) el único ingeniero de performance salió de licencia médica. Además, para probar el módulo estimas a = 8h, m = 14h, b = 32h. (1) Clasifica A, B y C en Product Risk vs. Project Risk y calcula el Risk Level de A y B. (2) Calcula E y SD con Three-Point Estimation. (3) Ubica en los Testing Quadrants (Q1–Q4) qué pruebas ejecutarías para mitigar A y define 3 Exit Criteria concretos para decidir si salir a producción.",
+          deepContent: ISTQB_CTFL_M6_MANAGEMENT_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "ctfl4-c1",
+              label: "Clasificación Product vs. Project Risk y Risk Level",
+              weightPercent: 35,
+              passingStandard:
+                "Clasifica A y B como Product Risks (20 y 5) y C como Project Risk.",
+              source: "ISTQB CTFL v4.0 5.2",
+            },
+            {
+              id: "ctfl4-c2",
+              label: "Cálculo Three-Point Estimation (PERT)",
+              weightPercent: 35,
+              passingStandard:
+                "Calcula exactamente E = 16h y SD = 4h aplicando (a+4m+b)/6 y (b-a)/6.",
+              source: "ISTQB CTFL v4.0 5.1.4",
+            },
+            {
+              id: "ctfl4-c3",
+              label: "Testing Quadrants y Exit Criteria medibles",
+              weightPercent: 30,
+              passingStandard:
+                "Ubica pruebas en Q2/Q4 para mitigar A y define 3 Exit Criteria objetivos (DoD).",
+              source: "ISTQB CTFL v4.0 5.1.3 & 5.1.7",
+            },
+          ],
         },
       ],
     },
@@ -361,6 +402,33 @@ En **CT-MAT (Capítulo 1)**, probar "en todos los dispositivos" es imposible por
           },
           assessmentPrompt:
             "Escenario CT-MAT Cap. 1 (K3): Lanzas una billetera digital en Latinoamérica (app Hybrid con WebView para flujos informativos y módulos nativos para biometría/QR). El 68% de tu mercado usa Android 11–14 (gama media/baja) y el 32% iOS 16–18. Un manager sugiere ejecutar el 100% de las pruebas en simuladores iOS y emuladores Android para ahorrar costos. (1) Explica 3 fallos críticos que los emuladores/simuladores NO detectarán en esta app. (2) Propón una Device Matrix en 3 Tiers (máximo 6 dispositivos reales) justificando cada uno. (3) Indica qué riesgos específicos introduce la arquitectura Hybrid y cómo dividirías pruebas entre emuladores, cloud farm y laboratorio físico.",
+          deepContent: ISTQB_CTMAT_M1_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "ctmat1-c1",
+              label: "Limitaciones de emuladores/simuladores",
+              weightPercent: 35,
+              passingStandard:
+                "Identifica 3 fallos reales que requieren hardware físico (batería/thermal, biometría/cámara, OEM/redes).",
+              source: "ISTQB CT-MAT Ch. 1",
+            },
+            {
+              id: "ctmat1-c2",
+              label: "Device Matrix en 3 Tiers basada en analítica",
+              weightPercent: 35,
+              passingStandard:
+                "Propone <= 6 dispositivos reales cubriendo Android gama media/baja, OEM y iOS con justificación.",
+              source: "ISTQB CT-MAT Ch. 1",
+            },
+            {
+              id: "ctmat1-c3",
+              label: "Riesgos Hybrid y estrategia multi-entorno",
+              weightPercent: 30,
+              passingStandard:
+                "Detalla riesgos de WebView/bridge y divide pruebas entre emuladores, cloud farm y lab físico.",
+              source: "ISTQB CT-MAT Ch. 1",
+            },
+          ],
         },
         {
           id: "istqb-ctmat-2",
@@ -449,6 +517,33 @@ Checklist obligatorio de red móvil:
           },
           assessmentPrompt:
             "Escenario CT-MAT Cap. 2–3 (K4): Auditas una app móvil de telemedicina (videollamada, receta digital y pago con tarjeta) antes de enviarla a App Store y Google Play. (1) Diseña 4 casos de prueba críticos de interrupciones y conectividad (incluyendo handover y revocación de permisos) especificando el resultado esperado exacto. (2) ¿Qué 2 pruebas no funcionales (batería, memoria, almacenamiento o seguridad local) priorizarías durante una videollamada de 20 minutos y cómo las medirías? (3) Menciona 3 motivos concretos por los que Apple o Google podrían rechazar esta app en revisión y cómo los verificarías antes del envío.",
+          deepContent: ISTQB_CTMAT_M2_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "ctmat2-c1",
+              label: "Interrupciones, handover y permisos",
+              weightPercent: 40,
+              passingStandard:
+                "Define 4 casos concretos con resultados esperados deterministas incluyendo Idempotency-Key y graceful degradation.",
+              source: "ISTQB CT-MAT Ch. 2",
+            },
+            {
+              id: "ctmat2-c2",
+              label: "Pruebas no funcionales y medición",
+              weightPercent: 30,
+              passingStandard:
+                "Prioriza 2 pruebas (RAM/ANR, batería o seguridad local) especificando herramienta y métrica.",
+              source: "ISTQB CT-MAT Ch. 2",
+            },
+            {
+              id: "ctmat2-c3",
+              label: "Store Compliance (App Store / Google Play)",
+              weightPercent: 30,
+              passingStandard:
+                "Identifica 3 motivos reales de rechazo (privacidad/permisos/eliminación de cuenta/IPv6) y su verificación.",
+              source: "ISTQB CT-MAT Ch. 3",
+            },
+          ],
         },
       ],
     },
@@ -550,6 +645,33 @@ En ML, los defectos viven tanto en los **datos** como en el código:
           },
           assessmentPrompt:
             "Escenario CT-AI v2.0 (K4): Evalúas un modelo de detección temprana de sepsis en urgencias médicas (prevalencia real: 2% de los pacientes). Sobre 1,000 pacientes de prueba obtienes: TP = 16, FN = 4, FP = 64, TN = 916. Además, en entrenamiento el modelo tenía F1 = 96%. (1) Calcula Accuracy, Precision, Recall y F1 exactos. (2) Justifica por qué Accuracy es inadecuada y cuál métrica (Precision vs. Recall) debe priorizarse aquí analizando el costo de FP vs. FN. (3) ¿Qué síntoma revela la brecha entre F1 de entrenamiento (96%) y F1 de prueba, y qué 2 controles de calidad de datos/validación aplicarías para descartar data leakage y sesgo por subgrupos?",
+          deepContent: ISTQB_CTAI_M1_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "ctai1-c1",
+              label: "Cálculo exacto de métricas ML",
+              weightPercent: 35,
+              passingStandard:
+                "Calcula Accuracy=93.2%, Precision=20%, Recall=80% y F1=32%.",
+              source: "ISTQB CT-AI",
+            },
+            {
+              id: "ctai1-c2",
+              label: "Trade-off FP vs. FN y desbalanceo",
+              weightPercent: 35,
+              passingStandard:
+                "Descarta Accuracy por prevalencia 2% y prioriza Recall explicando el costo mortal de FN.",
+              source: "ISTQB CT-AI",
+            },
+            {
+              id: "ctai1-c3",
+              label: "Diagnóstico Overfitting, Leakage y Slices",
+              weightPercent: 30,
+              passingStandard:
+                "Identifica Overfitting (96% vs 32%) y propone controles contra data leakage y slice-based evaluation.",
+              source: "ISTQB CT-AI",
+            },
+          ],
         },
         {
           id: "istqb-ctai-2",
@@ -634,6 +756,33 @@ Un modelo validado hoy degrada con el tiempo aunque el código no cambie:
           },
           assessmentPrompt:
             "Escenario CT-AI v2.0 (K4): Tu empresa lanzará un copiloto de soporte basado en LLM + RAG conectado a la base de conocimiento interna y a tickets de clientes. (1) Explica qué es el Test Oracle Problem en este sistema y diseña 2 Relaciones Metamórficas concretas para probarlo sin depender de igualdad exacta de texto. (2) Diseña 2 pruebas adversariales (una de Direct y otra de Indirect Prompt Injection) indicando el comportamiento esperado y qué guardrail las mitiga. (3) Tres meses después del lanzamiento, los usuarios reportan respuestas obsoletas tras un cambio de políticas comerciales: clasifica si corresponde a Data Drift o Concept Drift y define un plan de monitoreo + regression gate.",
+          deepContent: ISTQB_CTAI_M2_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "ctai2-c1",
+              label: "Test Oracle Problem y Relaciones Metamórficas",
+              weightPercent: 35,
+              passingStandard:
+                "Explica el Test Oracle Problem y diseña 2 Relaciones Metamórficas verificables.",
+              source: "ISTQB CT-AI",
+            },
+            {
+              id: "ctai2-c2",
+              label: "Pruebas adversariales (Direct/Indirect Injection) y guardrails",
+              weightPercent: 35,
+              passingStandard:
+                "Define 1 prueba Direct y 1 Indirect Prompt Injection con comportamiento seguro y guardrail determinista.",
+              source: "ISTQB CT-AI & OWASP LLM01",
+            },
+            {
+              id: "ctai2-c3",
+              label: "Clasificación de Drift y monitoreo continuo",
+              weightPercent: 30,
+              passingStandard:
+                "Clasifica correctamente Concept Drift (cambio de reglas/políticas P(Y|X)) y propone regression eval gate.",
+              source: "ISTQB CT-AI",
+            },
+          ],
         },
       ],
     },

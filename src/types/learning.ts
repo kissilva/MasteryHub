@@ -113,6 +113,128 @@ export interface GuidedLesson {
   rubricCriteria: RubricCriterion[];
 }
 
+export interface BilingualTerm {
+  en: string;
+  es: string;
+  definition: string;
+}
+
+export interface WorkedExampleItem {
+  level: "basic" | "intermediate" | "advanced";
+  domain:
+    | "banking_fintech"
+    | "mobile_android_ios"
+    | "apis_microservices"
+    | "automation_appium_playwright"
+    | "performance"
+    | "security"
+    | "cicd"
+    | "ai_systems"
+    | "general_english";
+  scenario: string;
+  reasoning: string;
+  solution: string;
+}
+
+export interface MisconceptionItem {
+  mistake: string;
+  whyItHappens: string;
+  incorrectExample: string;
+  correctedExample: string;
+  examTrapNote?: string;
+}
+
+export interface GuidedLabDeepSpec {
+  title: string;
+  environmentSetup: string;
+  prerequisites: string[];
+  commandsOrCode: string;
+  expectedOutputs: string;
+  verificationSteps: string[];
+  troubleshooting: string[];
+  deliverables: string[];
+}
+
+export interface ProgressiveExerciseItem {
+  tier: "beginner" | "intermediate" | "advanced" | "transfer";
+  assessmentRole: "formative_practice" | "mastery_check" | "exam_simulation";
+  prompt: string;
+  hint: string;
+  /** Hidden by default in UI until learner attempts active recall. */
+  hiddenSolution: string;
+  specificFeedback: string;
+}
+
+export interface StructuredEducationalResource {
+  source: string;
+  author: string;
+  resourceType: "syllabus" | "book" | "documentation" | "video" | "course" | "paper" | "tool";
+  authorityLevel: "official_syllabus" | "official_standard" | "supplementary_third_party";
+  language: "en" | "es" | "en/es";
+  estimatedMinutes: number;
+  version: string;
+  validatedAt: string; // YYYY-MM-DD
+  url: string;
+  associatedActivity: string;
+  recommendationReason: string;
+}
+
+export interface DeepEducationalContent {
+  learningObjectiveId: string;
+  cognitiveLevel: "K1" | "K2" | "K3" | "K4" | "B1" | "B2" | "C1" | "Apply" | "Analyze" | "Evaluate";
+  officialSyllabusSource: string;
+  isOfficialSyllabusRequirement: boolean;
+  /** A. Learning context */
+  learningContext: {
+    whyItMatters: string;
+    problemItSolves: string;
+    prerequisites: string[];
+    expectedCompetencies: string[];
+  };
+  /** B. Foundations */
+  foundations: {
+    formalDefinition: string;
+    pedagogicalExplanation: string;
+    analogyOrMentalModel: string;
+    corePrinciples: string[];
+    bilingualTerminology: BilingualTerm[];
+  };
+  /** C. Detailed instruction */
+  detailedInstruction: {
+    stepByStep: string[];
+    internalMechanisms: string;
+    formulasOrRules?: string[];
+    conceptRelationships: string[];
+    limitationsAndExceptions: string[];
+  };
+  /** D. Worked examples (min 3: basic, intermediate, advanced) */
+  workedExamples: WorkedExampleItem[];
+  /** E. Misconceptions & exam traps */
+  misconceptions: MisconceptionItem[];
+  /** F. Comparisons / visual representation */
+  comparisonOrVisualMarkdown: string;
+  /** G. Practical application */
+  practicalApplication: GuidedLabDeepSpec;
+  /** H. Progressive exercises (beginner -> intermediate -> advanced -> transfer) */
+  progressiveExercises: ProgressiveExerciseItem[];
+  /** I. Assessment separation (formative vs mastery vs certification simulation) */
+  assessmentSeparation: {
+    formativeCheck: string;
+    masteryEvaluation: string;
+    certificationSimulation?: string;
+  };
+  /** J. Consolidation */
+  consolidation: {
+    essentialSummary: string[];
+    activeRecallQuestions: string[];
+    srsCandidates: Array<{ front: string; back: string }>;
+    connectionsToPrevious: string[];
+    suggestedNextLessonId?: string;
+  };
+  /** Structured resource registry distinguishing official vs supplementary */
+  structuredResources: StructuredEducationalResource[];
+}
+
 export interface Module {
   id: string;
   title: string;
@@ -129,6 +251,7 @@ export interface Module {
   examples: ModuleExample[];
   actionableLab?: ActionableLab;
   guidedLesson?: GuidedLesson;
+  deepContent?: DeepEducationalContent;
   assessmentPrompt: string;
   rubricCriteria?: RubricCriterion[];
   /** True when the module is a roadmap stub ready to be authored on-demand by Gemini */

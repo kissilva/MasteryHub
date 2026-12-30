@@ -1,9 +1,15 @@
 import type {
   ActionableLab,
+  DeepEducationalContent,
   Module,
   ModuleExample,
   RubricCriterion,
 } from "@/types/learning";
+import {
+  ISTQB_CTFL_M1_DEEP_CONTENT,
+  ISTQB_CTFL_M2_DEEP_CONTENT,
+  ISTQB_CTFL_M3_DEEP_CONTENT,
+} from "./istqb-deep-content-batch1a";
 
 export const ISTQB_CTFL_V4_PASSING_SCORE = 80;
 
@@ -18,6 +24,7 @@ export interface AuditedRoadmapModule {
   commonMistake: string;
   detailedTheoryMarkdown?: string;
   examples?: ModuleExample[];
+  deepContent?: DeepEducationalContent;
   actionableLab: ActionableLab;
   assessmentPrompt: string;
   rubricCriteria: [RubricCriterion, RubricCriterion, RubricCriterion];
@@ -95,6 +102,7 @@ Tras el debugging, el equipo de QA ejecuta **Confirmation Testing** (verificar q
       ],
       deliverable: "Tabla de triage con cadena causal + nota de comunicación al PO.",
     },
+    deepContent: ISTQB_CTFL_M1_DEEP_CONTENT,
     assessmentPrompt: "Un PO pide garantizar 0 bugs ejecutando todas las combinaciones. Responde en máximo 200 palabras usando 3 principios ISTQB y explica error, defecto y fallo.",
     rubricCriteria: [
       { id: "m1-c1", label: "Cadena Error-Defecto-Fallo", weightPercent: 35, passingStandard: "Distingue los conceptos con un ejemplo concreto.", source: "ISTQB CTFL 1.2.3" },
@@ -176,6 +184,7 @@ Se dispara cuando el sistema ya está en producción ante: modificaciones (corre
       ],
       deliverable: "Checklist Shift-Left + spec etiquetado con confirmación vs. regresión.",
     },
+    deepContent: ISTQB_CTFL_M2_DEEP_CONTENT,
     assessmentPrompt: "Corrigieron un bug de intereses en pagos. Diseña una estrategia con nivel inicial, confirmación vs. regresión y una acción Shift-Left.",
     rubricCriteria: [
       { id: "m2-c1", label: "Niveles de prueba", weightPercent: 35, passingStandard: "Prioriza niveles rápidos y aislados antes de E2E.", source: "ISTQB CTFL 2.2.1" },
@@ -258,6 +267,7 @@ Proceso en 5 pasos: **Planning → Review Initiation → Individual Review → C
       ],
       deliverable: "Checklist de revisión técnica + reporte de hallazgos estáticos.",
     },
+    deepContent: ISTQB_CTFL_M3_DEEP_CONTENT,
     assessmentPrompt: "Diseña un plan con una herramienta estática y una revisión formal, roles clave y dos defectos propios del enfoque.",
     rubricCriteria: [
       { id: "m3-c1", label: "Análisis vs. revisión", weightPercent: 30, passingStandard: "Asigna herramientas al código y revisión humana a artefactos.", source: "ISTQB CTFL 3.1.2" },
@@ -503,6 +513,7 @@ export function toIstqbLearningModule(roadmapModule: AuditedRoadmapModule): Modu
             { label: "Ejemplo aplicado", output: roadmapModule.realWorldExample },
           ],
     actionableLab: roadmapModule.actionableLab,
+    deepContent: roadmapModule.deepContent,
     assessmentPrompt: roadmapModule.assessmentPrompt,
     rubricCriteria: roadmapModule.rubricCriteria,
   };

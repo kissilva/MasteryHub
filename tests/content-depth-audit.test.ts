@@ -1,0 +1,108 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { LEARNING_TRACKS } from "@/tracks";
+import {
+  auditAllTracks,
+  auditModuleDepth,
+  type TrackDepthAuditSummary,
+} from "@/lib/content-depth-audit";
+import type { Module } from "@/types/learning";
+
+describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
+  it("audits 100% of tracks and modules deterministically and enforces anti-inflation rules", () => {
+    const summaries: TrackDepthAuditSummary[] = auditAllTracks(LEARNING_TRACKS);
+    expect(summaries.length).toBe(LEARNING_TRACKS.length);
+
+    const totalModules = summaries.reduce((sum, s) => sum + s.moduleCount, 0);
+    expect(totalModules).toBeGreaterThanOrEqual(40);
+
+    // Optional doc generation when AUDIT_WRITE_DOCS=1 is set
+    if (process.env.AUDIT_WRITE_DOCS === "1") {
+      const outPath = path.resolve(
+        __dirname,
+        "../.audit-snapshot.json"
+      );
+      fs.writeFileSync(outPath, JSON.stringify(summaries, null, 2), "utf-8");
+    }
+
+    // Anti-inflation rule: a module with ONLY assessmentPrompt + officialResources is NEVER COMPLETE
+    const thinModule: Module = {
+      id: "thin-test-mod",
+      title: "Thin Module",
+      objectives: ["Understand X"],
+      officialResources: [
+        { title: "Official Spec", url: "https://example.com/spec" },
+        { title: "Guide", url: "https://example.com/guide" },
+      ],
+      theoryMarkdown: "Short summary definition only.",
+      examples: [],
+      assessmentPrompt: "Explain X in 150 words with examples and trade-offs.",
+      rubricCriteria: [
+        {
+          id: "c1",
+          label: "Accuracy",
+          weightPercent: 50,
+          passingStandard: "Accurate",
+          source: "Spec",
+        },
+        {
+          id: "c2",
+          label: "Clarity",
+          weightPercent: 50,
+          passingStandard: "Clear",
+          source: "Spec",
+        },
+      ],
+    };
+
+    const thinAudit = auditModuleDepth(LEARNING_TRACKS[0], thinModule, "L1");
+    expect(thinAudit.classification).not.toBe("COMPLETE");
+    expect(thinAudit.classification).not.toBe("NEEDS IMPROVEMENT");
+    expect(thinAudit.totalScore).toBeLessThanOrEqual(45);
+    expect(thinAudit.loCoverageStatus).toBe("Missing");
+  });
+
+  it("detects outdated terminology (e.g. gemini-2.0-flash or pesticide paradox without Tests wear out)", () => {
+    const outdatedMod: Module = {
+      id: "outdated-mod",
+      title: "Outdated Test",
+      objectives: ["Apply principles"],
+      officialResources: [{ title: "Ref", url: "https://example.com" }],
+      theoryMarkdown:
+        "Usamos gemini-2.0-flash y aplicamos la paradoja del pesticida en pruebas repetidas. ".repeat(
+          10
+        ),
+      examples: [],
+      assessmentPrompt: "Explain the principle.",
+    };
+
+    const res = auditModuleDepth(LEARNING_TRACKS[0], outdatedMod, "L1");
+    expect(res.outdatedFlags.length).toBeGreaterThanOrEqual(2);
+    expect(res.loCoverageStatus).toBe("Incorrect/Outdated");
+    expect(res.classification).not.toBe("COMPLETE");
+  });
+
+  it("verifies Batch 1A + 1B + 1C (ALL 10/10 ISTQB modules: CTFL v4.0 + CT-MAT + CT-AI) reach COMPLETE (>= 90/100) with full A–J schema and zero outdated flags", () => {
+    const istqbTrack = LEARNING_TRACKS.find((t) => t.id === "istqb-path");
+    expect(istqbTrack).toBeDefined();
+
+    const allIstqbModules = istqbTrack!.levels.flatMap((l) =>
+      l.modules.map((m) => ({ mod: m, levelCode: l.code }))
+    );
+    expect(allIstqbModules).toHaveLength(10);
+
+    for (const { mod, levelCode } of allIstqbModules) {
+      const audit = auditModuleDepth(istqbTrack!, mod, levelCode);
+      expect(audit.outdatedFlags).toHaveLength(0);
+      expect(audit.hasDeepContent).toBe(true);
+      expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+      expect(audit.hasMisconceptions).toBe(true);
+      expect(audit.hasProgressiveExercises).toBe(true);
+      expect(audit.hasHiddenSolutions).toBe(true);
+      expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+      expect(audit.classification).toBe("COMPLETE");
+      expect(audit.loCoverageStatus).toBe("Complete");
+    }
+  });
+});
