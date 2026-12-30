@@ -1,4 +1,10 @@
 import type { LearningTrack } from "./types";
+import {
+  ENG_A2_1_DEEP_CONTENT,
+  ENG_A2_2_DEEP_CONTENT,
+  ENG_A2_3_DEEP_CONTENT,
+  ENG_B1_0_DEEP_CONTENT,
+} from "./english-deep-content-batch2a";
 
 export const englishProgressiveTrack: LearningTrack = {
   id: "english-progressive",
@@ -155,6 +161,33 @@ En equipos remotos, una mala solicitud genera 3–4 mensajes extra de ida y vuel
           ],
           assessmentPrompt:
             "Escenario: Estás en Slack (#platform-ops). Necesitas acceso de lectura a los logs de Datadog del servicio `payments-api` en staging porque actualmente no puedes investigar un timeout que ocurre al pagar con Apple Pay en iOS. El release freeze es hoy a las 4 PM. Escribe el mensaje en inglés (3–4 líneas) e incluye también una frase corta cotidiana pidiéndole a un compañero que te comparta el enlace de la reunión de mañana.",
+          deepContent: ENG_A2_1_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "enga21-c1",
+              label: "Modales de cortesía y preposiciones exactas",
+              weightPercent: 40,
+              passingStandard:
+                "Usa 'Could you please' / 'Would you mind + -ing' y 'access to' (0 calcos como 'access of' o 'for to').",
+              source: "CEFR A2+–B1 Grammar & Pragmatics",
+            },
+            {
+              id: "enga21-c2",
+              label: "Claridad técnica del recurso, bloqueo y plazo",
+              weightPercent: 35,
+              passingStandard:
+                "Especifica read-only logs de payments-api en staging, impacto Apple Pay y deadline 4 PM.",
+              source: "Google Technical Writing",
+            },
+            {
+              id: "enga21-c3",
+              label: "Naturalidad en registro cotidiano",
+              weightPercent: 25,
+              passingStandard:
+                "Incluye frase corta natural pidiendo el enlace de la reunión de mañana.",
+              source: "CEFR A2+–B1 Interaction",
+            },
+          ],
         },
         {
           id: "eng-a2-2",
@@ -199,6 +232,33 @@ El error #1 de hispanohablantes en updates diarios es mezclar **Simple Past** y 
           ],
           assessmentPrompt:
             "Escribe un EOD Update en inglés para #mobile-release: hoy completaste las pruebas de regresión de notificaciones push en iOS, ya reportaste un bug de duplicación en Jira, sigues ejecutando las pruebas de rendimiento en Android, y estás bloqueado en el flujo de KYC porque el proveedor externo de sandbox está caído desde el mediodía. Menciona cuál será tu primer paso mañana.",
+          deepContent: ENG_A2_2_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "enga22-c1",
+              label: "Simple Past vs. Present Perfect y Present Continuous",
+              weightPercent: 40,
+              passingStandard:
+                "Usa tiempos verbales exactos sin mezclar tiempo cerrado con Present Perfect.",
+              source: "CEFR B1 Grammar",
+            },
+            {
+              id: "enga22-c2",
+              label: "Colocaciones profesionales QA y bloqueos",
+              weightPercent: 35,
+              passingStandard:
+                "Usa verbos precisos (completed, logged, running) y 'blocked by' (0 calcos).",
+              source: "CEFR B1 Lexis",
+            },
+            {
+              id: "enga22-c3",
+              label: "Formato EOD escaneable y siguiente paso",
+              weightPercent: 25,
+              passingStandard:
+                "Estructura clara Done / In Progress / Blocker con primer paso accionable para mañana.",
+              source: "Async Engineering Communication",
+            },
+          ],
         },
         {
           id: "eng-a2-3",
@@ -283,6 +343,33 @@ Nunca digas solo *"I can't make it"* sin ofrecer salida. Usa la fórmula **Apolo
           },
           assessmentPrompt:
             "Escenario doble (responde en inglés): (1) Escribe un breve saludo de apertura (2–3 frases) para iniciar una llamada del viernes con un colega en Londres antes de pasar a revisar los tickets del sprint. (2) Redacta un mensaje de Slack para reprogramar tu reunión de hoy a las 2 PM con el Tech Lead porque surgió un bloqueo urgente en el release de Android; ofrece exactamente dos horarios alternativos con zona horaria y agradece la flexibilidad.",
+          deepContent: ENG_A2_3_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "enga23-c1",
+              label: "Small talk natural y transición a agenda",
+              weightPercent: 35,
+              passingStandard:
+                "Saludo cálido sin sonar robótico y transición suave hacia los tickets del sprint.",
+              source: "CEFR A2+–B1 Spoken Interaction",
+            },
+            {
+              id: "enga23-c2",
+              label: "Reprogramación con 2 alternativas y zona horaria",
+              weightPercent: 40,
+              passingStandard:
+                "Disculpa breve, motivo conciso, 2 horarios con zona horaria y agradecimiento por flexibilidad.",
+              source: "CEFR B1 Pragmatics",
+            },
+            {
+              id: "enga23-c3",
+              label: "Cero falsos amigos del español",
+              weightPercent: 25,
+              passingStandard:
+                "Usa attend/make it y move/reschedule sin 'assist', 'pass' ni 'compromise'.",
+              source: "CEFR B1 Vocabulary",
+            },
+          ],
         },
       ],
     },
@@ -343,6 +430,33 @@ Nunca digas solo *"I can't make it"* sin ofrecer salida. Usa la fórmula **Apolo
           ],
           assessmentPrompt:
             "Evaluación de cierre de brecha (100% obligatorio): Escribe en inglés un reporte breve de incidente (4–5 oraciones) para tu equipo de ingeniería cubriendo exactamente estos 4 hechos: (1) Qué estaba haciendo la suite de Appium en Kobiton cuando ocurrió un corte de red (acción en curso + interrupción), (2) Dos acciones que ocurrían simultáneamente entre Dev y QA durante el incidente, (3) Dos acciones completadas en secuencia que hiciste después para documentar el defecto, y (4) Una frase usando correctamente 'was/were + verb-ing' en contexto de una reunión de sprint.",
+          deepContent: ENG_B1_0_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engb10-c1",
+              label: "Cero errores 'was/were + past-tense verb'",
+              weightPercent: 40,
+              passingStandard:
+                "Usa estrictamente was/were + verb-ing en voz activa y Past Simple solo para eventos puntuales.",
+              source: "CEFR B1–B2 Tense & Aspect",
+            },
+            {
+              id: "engb10-c2",
+              label: "Contraste interrupción, simultaneidad y secuencia",
+              weightPercent: 35,
+              passingStandard:
+                "Cubre correctamente los 4 hechos requeridos usando while/when y tiempos apropiados.",
+              source: "CEFR B1 Narrative Precision",
+            },
+            {
+              id: "engb10-c3",
+              label: "Claridad técnica QA en el reporte",
+              weightPercent: 25,
+              passingStandard:
+                "Vocabulario preciso de QA/CI-CD con redacción clara y natural.",
+              source: "CEFR B1–B2 Professional Register",
+            },
+          ],
         },
         {
           id: "eng-b1-oct5",

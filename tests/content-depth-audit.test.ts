@@ -105,4 +105,28 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
       expect(audit.loCoverageStatus).toBe("Complete");
     }
   });
+
+  it("verifies Batch 2A (English Progressive A2+/B1: eng-a2-1, eng-a2-2, eng-a2-3, eng-b1-0) reaches COMPLETE (>= 90/100)", () => {
+    const engTrack = LEARNING_TRACKS.find((t) => t.id === "english-progressive");
+    expect(engTrack).toBeDefined();
+
+    const batch2aIds = ["eng-a2-1", "eng-a2-2", "eng-a2-3", "eng-b1-0"];
+    for (const modId of batch2aIds) {
+      const entry = engTrack!.levels
+        .flatMap((l) => l.modules.map((m) => ({ mod: m, levelCode: l.code })))
+        .find((x) => x.mod.id === modId);
+      expect(entry).toBeDefined();
+
+      const audit = auditModuleDepth(engTrack!, entry!.mod, entry!.levelCode);
+      expect(audit.outdatedFlags).toHaveLength(0);
+      expect(audit.hasDeepContent).toBe(true);
+      expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+      expect(audit.hasMisconceptions).toBe(true);
+      expect(audit.hasProgressiveExercises).toBe(true);
+      expect(audit.hasHiddenSolutions).toBe(true);
+      expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+      expect(audit.classification).toBe("COMPLETE");
+      expect(audit.loCoverageStatus).toBe("Complete");
+    }
+  });
 });
