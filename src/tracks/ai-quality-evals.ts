@@ -1,6 +1,251 @@
 import type { LearningTrack } from "./types";
+import type { RubricCriterion } from "../types/learning";
+import { AI_QUALITY_EVALS_DEEP_PART1_BY_ID } from "./ai-quality-evals-deep-content-part1";
+import { AI_QUALITY_EVALS_DEEP_PART2_BY_ID } from "./ai-quality-evals-deep-content-part2";
 
-export const aiQualityEvalsTrack: LearningTrack = {
+const AI_QUALITY_EVALS_DEEP_CONTENT_BY_ID = {
+  ...AI_QUALITY_EVALS_DEEP_PART1_BY_ID,
+  ...AI_QUALITY_EVALS_DEEP_PART2_BY_ID,
+};
+
+const AI_QUALITY_EVALS_RUBRICS_BY_ID: Record<string, RubricCriterion[]> = {
+  "aiq-p1": [
+    {
+      id: "aiq-p1-r1",
+      label: "Diagnóstico de no-determinismo y sampling",
+      weightPercent: 40,
+      passingStandard:
+        "Explica varianza por sampling/temperature, batching GPU y degradación de contexto (Lost in the Middle).",
+      source: "ISTQB CT-AI v1.0 & Anthropic/Microsoft GenAI Engineering",
+    },
+    {
+      id: "aiq-p1-r2",
+      label: "Contratos con Structured Outputs e invariantes",
+      weightPercent: 35,
+      passingStandard:
+        "Combina JSON Schema estricto con validaciones deterministas de negocio porque Structured Outputs no evita alucinaciones.",
+      source: "Structured Outputs & Contract Testing Standards",
+    },
+    {
+      id: "aiq-p1-r3",
+      label: "Aislamiento Retrieval/Grounding vs. Tool Calling",
+      weightPercent: 25,
+      passingStandard:
+        "Separa fallos de contexto recuperado, síntesis no anclada y argumentos inválidos de herramientas.",
+      source: "RAG & Tool Calling Evaluation Best Practices",
+    },
+  ],
+  "aiq-p2": [
+    {
+      id: "aiq-p2-r1",
+      label: "Decisión Workflow determinista vs. Agente autónomo",
+      weightPercent: 35,
+      passingStandard:
+        "Asigna flujos predecibles a workflows fijos y reserva autonomía agéntica solo a ramificación dinámica.",
+      source: "Anthropic Building Effective Agents",
+    },
+    {
+      id: "aiq-p2-r2",
+      label: "Auditoría de trazas (Output vs. Trajectory)",
+      weightPercent: 35,
+      passingStandard:
+        "Define criterios concretos de trayectoria (selección de tool, loops, costo y efectos secundarios) más allá del texto final.",
+      source: "Agent Trajectory Evaluation Standards",
+    },
+    {
+      id: "aiq-p2-r3",
+      label: "Mínimo privilegio, idempotencia y HITL en MCP",
+      weightPercent: 30,
+      passingStandard:
+        "Separa tools read/write, exige idempotency_key y confirmación humana para mutaciones irreversibles.",
+      source: "Model Context Protocol (MCP) Specification",
+    },
+  ],
+  "aiq-p2-harness": [
+    {
+      id: "aiq-p2h-r1",
+      label: "Spec-Driven vs. Goal-Driven y sus límites",
+      weightPercent: 35,
+      passingStandard:
+        "Aplica Spec-Driven en contratos críticos y Goal-Driven acotado con límites claros para prevenir reward hacking.",
+      source: "Agent Harness Engineering & Anthropic Agents",
+    },
+    {
+      id: "aiq-p2h-r2",
+      label: "Reglas AGENTS.md anti-reward-hacking y Meta-Harness/APM",
+      weightPercent: 35,
+      passingStandard:
+        "Define reglas auditables contra debilitamiento de assertions, endpoints inventados y drift de dependencias.",
+      source: "Meta-Harness & APM Reproducibility Pattern",
+    },
+    {
+      id: "aiq-p2h-r3",
+      label: "Verifiable DoD, Loop-Back Gate y Human Approval",
+      weightPercent: 30,
+      passingStandard:
+        "Exige comandos deterministas de cierre, tope de ciclos automáticos y aprobación humana como autoridad final.",
+      source: "APEX Multi-Agent Loop-Back Architecture",
+    },
+  ],
+  "aiq-p3": [
+    {
+      id: "aiq-p3-r1",
+      label: "Pirámide de graders (Deterministic, LLM-as-a-Judge, Agent-as-a-Judge)",
+      weightPercent: 40,
+      passingStandard:
+        "Prioriza graders deterministas para contratos/SQL y usa LLM/Agent-as-a-Judge solo donde aporta valor semántico o de traza.",
+      source: "Anthropic Academy — Introduction to Evals",
+    },
+    {
+      id: "aiq-p3-r2",
+      label: "Calibración e Inter-Rater Reliability (IRR)",
+      weightPercent: 30,
+      passingStandard:
+        "Calibra jueces contra etiquetas humanas (Cohen's Kappa) y mitiga position, verbosity y self-preference bias.",
+      source: "Anthropic Evals & Arize AI",
+    },
+    {
+      id: "aiq-p3-r3",
+      label: "Cálculo e interpretación de pass@k vs. pass^k",
+      weightPercent: 30,
+      passingStandard:
+        "Demuestra matemáticamente por qué pass^k refleja confiabilidad sostenida en producción mejor que pass@k.",
+      source: "Agent Reliability Metrics",
+    },
+  ],
+  "aiq-p3-lab": [
+    {
+      id: "aiq-p3l-r1",
+      label: "Assertions deterministas con cortocircuito fail-fast",
+      weightPercent: 35,
+      passingStandard:
+        "Especifica validaciones exactas de schema, campos obligatorios y target_count antes de invocar al juez LLM.",
+      source: "Promptfoo Open-Source Evals",
+    },
+    {
+      id: "aiq-p3l-r2",
+      label: "Definición operativa de rúbrica 0/1/2",
+      weightPercent: 35,
+      passingStandard:
+        "Define criterios observables sin ambigüedad para Bias, Toxicity y Off-topic que maximizan acuerdo inter-evaluador.",
+      source: "Anthropic Rubric Design Standards",
+    },
+    {
+      id: "aiq-p3l-r3",
+      label: "Golden Dataset (Happy/Sad/Edge) y detección de desacuerdos",
+      weightPercent: 30,
+      passingStandard:
+        "Incluye ejemplos reproducibles con etiquetas humanas previas y protocolo de recalibración ante desacuerdos críticos.",
+      source: "Golden Dataset Calibration Methodology",
+    },
+  ],
+  "aiq-p4": [
+    {
+      id: "aiq-p4-r1",
+      label: "Diagnóstico de falacias estadísticas y Clustered Variance",
+      weightPercent: 40,
+      passingStandard:
+        "Identifica Wilson CI solapados, muestra pequeña y por qué réplicas del mismo caso no son muestras independientes.",
+      source: "Anthropic Research — Statistical Approach to Model Evals",
+    },
+    {
+      id: "aiq-p4-r2",
+      label: "Diseño experimental pareado (McNemar, α, Poder, MDE, Holdout)",
+      weightPercent: 35,
+      passingStandard:
+        "Propone pruebas pareadas con corrección por comparaciones múltiples y holdout intacto.",
+      source: "Experimental Design & A/B Testing Statistics",
+    },
+    {
+      id: "aiq-p4-r3",
+      label: "Calibración cuantitativa del juez (κ, TPR/TNR, Rogan-Gladen)",
+      weightPercent: 25,
+      passingStandard:
+        "Mide sensibilidad/especificidad del juez frente a humanos y corrige sesgo antes de decidir release.",
+      source: "Rogan-Gladen & Inter-Rater Reliability Standards",
+    },
+  ],
+  "aiq-p5": [
+    {
+      id: "aiq-p5-r1",
+      label: "Superación del Test Oracle Problem (Metamorphic & PBT)",
+      weightPercent: 35,
+      passingStandard:
+        "Define relaciones metamórficas y propiedades invariantes verificables sin igualdad textual literal.",
+      source: "ISTQB CT-AI v1.0",
+    },
+    {
+      id: "aiq-p5-r2",
+      label: "Differential Testing y Fuzzing/Perturbation",
+      weightPercent: 35,
+      passingStandard:
+        "Audita deltas Baseline vs. Candidate en edge cases, ruido y fallos simulados de tools MCP.",
+      source: "Probabilistic Quality Engineering Practices",
+    },
+    {
+      id: "aiq-p5-r3",
+      label: "Frontera de Pareto (pass^k, p95, Cost_per_Resolved_Task) y Routing",
+      weightPercent: 30,
+      passingStandard:
+        "Evalúa costo total por tarea resuelta (incluyendo escalaciones) y propone Model Routing cuando aplica.",
+      source: "AI FinOps & Quality Engineering",
+    },
+  ],
+  "aiq-p6": [
+    {
+      id: "aiq-p6-r1",
+      label: "Mapeo OWASP LLM & Agentic Top 10",
+      weightPercent: 35,
+      passingStandard:
+        "Identifica Indirect Prompt Injection, Excessive Agency, Cross-Tenant/PII Leakage y Confused Deputy/Tool Poisoning.",
+      source: "OWASP Top 10 for LLM & Agentic Applications (2025)",
+    },
+    {
+      id: "aiq-p6-r2",
+      label: "Defense in Depth determinista fuera del LLM",
+      weightPercent: 40,
+      passingStandard:
+        "Diseña aislamiento JWT en RAG, ToolCallFirewall, HITL, sanitizer Markdown y DLP sin depender del system prompt.",
+      source: "NIST AI RMF 1.0 & OWASP Agentic Mitigations",
+    },
+    {
+      id: "aiq-p6-r3",
+      label: "Red-Teaming cuantitativo (ASR + FRR)",
+      weightPercent: 25,
+      passingStandard:
+        "Exige medir ASR = 0% en controles críticos junto con FRR en prompts benignos de borde.",
+      source: "Adversarial Evaluation Standards",
+    },
+  ],
+  "aiq-p7": [
+    {
+      id: "aiq-p7-r1",
+      label: "Quality Gates en CI/CD de 3 niveles (PR, Nightly, Canary)",
+      weightPercent: 35,
+      passingStandard:
+        "Separa velocidad determinista en PR (< 3 min) de estadística completa en Nightly y riesgo controlado en Canary/Shadow.",
+      source: "Promptfoo CI/CD & LLMOps Architecture",
+    },
+    {
+      id: "aiq-p7-r2",
+      label: "Versionado inmutable (5-tupla) contra Silent Model Drift",
+      weightPercent: 30,
+      passingStandard:
+        "Congela prompt, model_snapshot_id, tool_schemas_hash, dataset y rúbrica prohibiendo alias flotantes (-latest).",
+      source: "Reproducible LLMOps Practices",
+    },
+    {
+      id: "aiq-p7-r3",
+      label: "Observabilidad OTel GenAI, detección de Drift y Flywheel",
+      weightPercent: 35,
+      passingStandard:
+        "Instrumenta trazas OTel para 4 tipos de drift y cierra el ciclo Trace -> Anonimización PII -> Regression Set.",
+      source: "OpenTelemetry GenAI Semantic Conventions",
+    },
+  ],
+};
+
+const rawAiQualityEvalsTrack: LearningTrack = {
   id: "ai-quality-evals",
   title: "AI Quality, Agentic AI & Evals",
   subtitle: "7 Pilares · LLMs, Agentes, MCP, Estadística, Safety & LLMOps",
@@ -777,4 +1022,16 @@ Complementa esto con **online eval sampling** (evaluar de forma asíncrona el 5�
       ],
     },
   ],
+};
+
+export const aiQualityEvalsTrack: LearningTrack = {
+  ...rawAiQualityEvalsTrack,
+  levels: rawAiQualityEvalsTrack.levels.map((level) => ({
+    ...level,
+    modules: level.modules.map((mod) => ({
+      ...mod,
+      deepContent: mod.deepContent ?? AI_QUALITY_EVALS_DEEP_CONTENT_BY_ID[mod.id],
+      rubricCriteria: mod.rubricCriteria ?? AI_QUALITY_EVALS_RUBRICS_BY_ID[mod.id],
+    })),
+  })),
 };

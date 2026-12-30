@@ -174,4 +174,27 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
       expect(audit.loCoverageStatus).toBe("Complete");
     }
   });
+
+  it("verifies Batch 5B (ALL 9/9 AI Quality, Agentic AI & Evals modules) reach COMPLETE (>= 90/100)", () => {
+    const aiQualityTrack = LEARNING_TRACKS.find((t) => t.id === "ai-quality-evals");
+    expect(aiQualityTrack).toBeDefined();
+
+    const allAiQualityModules = aiQualityTrack!.levels.flatMap((l) =>
+      l.modules.map((m) => ({ mod: m, levelCode: l.code }))
+    );
+    expect(allAiQualityModules).toHaveLength(9);
+
+    for (const { mod, levelCode } of allAiQualityModules) {
+      const audit = auditModuleDepth(aiQualityTrack!, mod, levelCode);
+      expect(audit.outdatedFlags).toHaveLength(0);
+      expect(audit.hasDeepContent).toBe(true);
+      expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+      expect(audit.hasMisconceptions).toBe(true);
+      expect(audit.hasProgressiveExercises).toBe(true);
+      expect(audit.hasHiddenSolutions).toBe(true);
+      expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+      expect(audit.classification).toBe("COMPLETE");
+      expect(audit.loCoverageStatus).toBe("Complete");
+    }
+  });
 });
