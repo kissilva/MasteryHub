@@ -1,6 +1,18 @@
 import type { LearningTrack } from "./types";
+import {
+  SYSTEMS_ARCH_DEEP_BATCH4A_BY_ID,
+  SYSTEMS_ARCH_RUBRICS_BATCH4A_BY_ID,
+} from "./systems-architecture-deep-content-batch4a";
 
-export const systemsArchitectureTrack: LearningTrack = {
+const SYSTEMS_ARCH_DEEP_CONTENT_BY_ID = {
+  ...SYSTEMS_ARCH_DEEP_BATCH4A_BY_ID,
+};
+
+const SYSTEMS_ARCH_RUBRICS_BY_ID = {
+  ...SYSTEMS_ARCH_RUBRICS_BATCH4A_BY_ID,
+};
+
+const rawSystemsArchitectureTrack: LearningTrack = {
   id: "systems-architecture",
   title: "Ingeniería de Sistemas & Arquitectura",
   subtitle: "17 Dominios · Distribuidos, OWASP MASVS, Observabilidad & IA/RAG",
@@ -1430,4 +1442,16 @@ Cuando un sistema RAG alucina un 12% de las veces, iterar el *system prompt* a c
       ],
     },
   ],
+};
+
+export const systemsArchitectureTrack: LearningTrack = {
+  ...rawSystemsArchitectureTrack,
+  levels: rawSystemsArchitectureTrack.levels.map((level) => ({
+    ...level,
+    modules: level.modules.map((mod) => ({
+      ...mod,
+      deepContent: mod.deepContent ?? SYSTEMS_ARCH_DEEP_CONTENT_BY_ID[mod.id],
+      rubricCriteria: mod.rubricCriteria ?? SYSTEMS_ARCH_RUBRICS_BY_ID[mod.id],
+    })),
+  })),
 };
