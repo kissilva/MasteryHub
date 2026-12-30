@@ -1,6 +1,24 @@
 import type { LearningTrack } from "./types";
+import {
+  PT_IT_DEEP_CONTENT_BY_ID,
+  PT_IT_RUBRICS_BY_ID,
+} from "./pt-it-deep-content";
 
-export const portugueseProgressiveTrack: LearningTrack = {
+function enrichLangMusicTrack(track: LearningTrack): LearningTrack {
+  return {
+    ...track,
+    levels: track.levels.map((level) => ({
+      ...level,
+      modules: level.modules.map((mod) => ({
+        ...mod,
+        deepContent: PT_IT_DEEP_CONTENT_BY_ID[mod.id] ?? mod.deepContent,
+        rubricCriteria: PT_IT_RUBRICS_BY_ID[mod.id] ?? mod.rubricCriteria,
+      })),
+    })),
+  };
+}
+
+const portugueseProgressiveTrackRaw: LearningTrack = {
   id: "portuguese-progressive",
   title: "Portugués Progresivo",
   subtitle: "A1 → B2 · Adiós Portuñol, Tiempos Reales BR y Portugués Tech",
@@ -1101,7 +1119,7 @@ Antes de cantar una canción completa, entrena **pitch matching** (igualar una n
   ],
 };
 
-export const italianProgressiveTrack: LearningTrack = {
+const italianProgressiveTrackRaw: LearningTrack = {
   id: "italian-progressive",
   title: "Italiano Progresivo",
   subtitle: "A0 → B1 · Italiano Real, Falsos Amigos, @parla_con_tutti & Inmersión en Series",
@@ -1271,6 +1289,14 @@ RÚBRICA CERO-BRECHAS:
     },
   ],
 };
+
+export const portugueseProgressiveTrack: LearningTrack = enrichLangMusicTrack(
+  portugueseProgressiveTrackRaw,
+);
+
+export const italianProgressiveTrack: LearningTrack = enrichLangMusicTrack(
+  italianProgressiveTrackRaw,
+);
 
 export const BACKLOG_LANGUAGES_MUSIC_TRACKS: LearningTrack[] = [
   portugueseProgressiveTrack,

@@ -285,4 +285,36 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
 
     expect(totalChecked).toBe(9);
   });
+
+  it("verifies Batch 6C-1 (German 4/4 + Portuguese 3/3 + Italian 2/2 = 9 modules) reach COMPLETE (>= 90/100)", () => {
+    const trackIds = [
+      "german-progressive",
+      "portuguese-progressive",
+      "italian-progressive",
+    ];
+    let totalChecked = 0;
+
+    for (const trackId of trackIds) {
+      const track = LEARNING_TRACKS.find((t) => t.id === trackId);
+      expect(track).toBeDefined();
+
+      for (const level of track!.levels) {
+        for (const mod of level.modules) {
+          const audit = auditModuleDepth(track!, mod, level.code);
+          expect(audit.outdatedFlags).toHaveLength(0);
+          expect(audit.hasDeepContent).toBe(true);
+          expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+          expect(audit.hasMisconceptions).toBe(true);
+          expect(audit.hasProgressiveExercises).toBe(true);
+          expect(audit.hasHiddenSolutions).toBe(true);
+          expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+          expect(audit.classification).toBe("COMPLETE");
+          expect(audit.loCoverageStatus).toBe("Complete");
+          totalChecked++;
+        }
+      }
+    }
+
+    expect(totalChecked).toBe(9);
+  });
 });

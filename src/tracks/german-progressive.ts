@@ -1,6 +1,10 @@
 import type { LearningTrack } from "./types";
+import {
+  GERMAN_DEEP_CONTENT_BY_ID,
+  GERMAN_RUBRICS_BY_ID,
+} from "./german-deep-content";
 
-export const germanProgressiveTrack: LearningTrack = {
+const germanProgressiveTrackRaw: LearningTrack = {
   id: "german-progressive",
   title: "Alemán Progresivo",
   subtitle: "A1 → B1 · Pronunciación, Alemán Hablado Real, Casos & Inmersión",
@@ -356,4 +360,16 @@ En alemán, usar imperativo o \`Ich will\` en correos formales suena brusco. Usa
       ],
     },
   ],
+};
+
+export const germanProgressiveTrack: LearningTrack = {
+  ...germanProgressiveTrackRaw,
+  levels: germanProgressiveTrackRaw.levels.map((level) => ({
+    ...level,
+    modules: level.modules.map((mod) => ({
+      ...mod,
+      deepContent: GERMAN_DEEP_CONTENT_BY_ID[mod.id] ?? mod.deepContent,
+      rubricCriteria: GERMAN_RUBRICS_BY_ID[mod.id] ?? mod.rubricCriteria,
+    })),
+  })),
 };
