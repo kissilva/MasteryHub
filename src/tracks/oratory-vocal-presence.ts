@@ -1,6 +1,10 @@
 import type { LearningTrack } from "./types";
+import {
+  ORATORY_DEEP_CONTENT_BY_ID,
+  ORATORY_RUBRICS_BY_ID,
+} from "./oratory-deep-content";
 
-export const oratoryVocalPresenceTrack: LearningTrack = {
+const rawOratoryVocalPresenceTrack: LearningTrack = {
   id: "oratory-vocal-presence",
   title: "Oratoria & Presencia Vocal",
   subtitle: "Dicción, Modulación, Ritmo, Persuasión y Comunicación Ejecutiva",
@@ -340,4 +344,16 @@ Cuando alguien te interrumpe con *"QA siempre frena los releases"*, el instinto 
       ],
     },
   ],
+};
+
+export const oratoryVocalPresenceTrack: LearningTrack = {
+  ...rawOratoryVocalPresenceTrack,
+  levels: rawOratoryVocalPresenceTrack.levels.map((level) => ({
+    ...level,
+    modules: level.modules.map((mod) => ({
+      ...mod,
+      deepContent: mod.deepContent ?? ORATORY_DEEP_CONTENT_BY_ID[mod.id],
+      rubricCriteria: mod.rubricCriteria ?? ORATORY_RUBRICS_BY_ID[mod.id],
+    })),
+  })),
 };

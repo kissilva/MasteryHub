@@ -221,4 +221,36 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
       expect(audit.loCoverageStatus).toBe("Complete");
     }
   });
+
+  it("verifies Batch 6A-1 (Oratory 4/4 + PMBOK/Scrum 3/3 + Negotiation 3/3 = 10 modules) reach COMPLETE (>= 90/100)", () => {
+    const trackIds = [
+      "oratory-vocal-presence",
+      "pmbok-scrum-master",
+      "negotiation-influence",
+    ];
+    let totalChecked = 0;
+
+    for (const trackId of trackIds) {
+      const track = LEARNING_TRACKS.find((t) => t.id === trackId);
+      expect(track).toBeDefined();
+
+      for (const level of track!.levels) {
+        for (const mod of level.modules) {
+          const audit = auditModuleDepth(track!, mod, level.code);
+          expect(audit.outdatedFlags).toHaveLength(0);
+          expect(audit.hasDeepContent).toBe(true);
+          expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+          expect(audit.hasMisconceptions).toBe(true);
+          expect(audit.hasProgressiveExercises).toBe(true);
+          expect(audit.hasHiddenSolutions).toBe(true);
+          expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+          expect(audit.classification).toBe("COMPLETE");
+          expect(audit.loCoverageStatus).toBe("Complete");
+          totalChecked++;
+        }
+      }
+    }
+
+    expect(totalChecked).toBe(10);
+  });
 });

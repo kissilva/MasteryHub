@@ -1,6 +1,32 @@
 import type { LearningTrack } from "./types";
+import {
+  PMBOK_NEGOTIATION_DEEP_BY_ID,
+  PMBOK_NEGOTIATION_RUBRICS_BY_ID,
+} from "./pmbok-negotiation-deep-content";
 
-export const pmbokScrumMasterTrack: LearningTrack = {
+const CAREER_LIFE_DEEP_BY_ID = {
+  ...PMBOK_NEGOTIATION_DEEP_BY_ID,
+};
+
+const CAREER_LIFE_RUBRICS_BY_ID = {
+  ...PMBOK_NEGOTIATION_RUBRICS_BY_ID,
+};
+
+function enrichCareerLifeTrack(track: LearningTrack): LearningTrack {
+  return {
+    ...track,
+    levels: track.levels.map((level) => ({
+      ...level,
+      modules: level.modules.map((mod) => ({
+        ...mod,
+        deepContent: mod.deepContent ?? CAREER_LIFE_DEEP_BY_ID[mod.id],
+        rubricCriteria: mod.rubricCriteria ?? CAREER_LIFE_RUBRICS_BY_ID[mod.id],
+      })),
+    })),
+  };
+}
+
+export const pmbokScrumMasterTrack: LearningTrack = enrichCareerLifeTrack({
   id: "pmbok-scrum-master",
   title: "PMBOK 7 & Scrum Master",
   subtitle: "Entrega de Valor, Gestión de Riesgos, Flujo Ágil y Facilitación",
@@ -288,7 +314,7 @@ Una retrospectiva sin experimentos verificables se convierte en sesión de queja
       ],
     },
   ],
-};
+});
 
 export const finanzasImpuestosCoTrack: LearningTrack = {
   id: "finanzas-impuestos-co",
@@ -836,7 +862,7 @@ Como profesional tech o QA, eres línea directa de defensa frente a fugas de PII
   ],
 };
 
-export const negotiationInfluenceTrack: LearningTrack = {
+export const negotiationInfluenceTrack: LearningTrack = enrichCareerLifeTrack({
   id: "negotiation-influence",
   title: "Negociación, Influencia & Decisiones",
   subtitle: "Alto ROI · Ofertas Salariales USD, BATNA, Anclaje y Criterio Ejecutivo",
@@ -1094,7 +1120,7 @@ Para decisiones Tipo 1, registra en 10 líneas antes de saber el resultado: cont
       ],
     },
   ],
-};
+});
 
 export const healthSleepEnergyTrack: LearningTrack = {
   id: "health-sleep-energy",
