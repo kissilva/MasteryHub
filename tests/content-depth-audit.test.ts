@@ -128,4 +128,27 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
       expect(audit.loCoverageStatus).toBe("Complete");
     }
   });
+
+  it("verifies Batch 3A (QA Automation & DevOps: qaa-m1, qaa-m2, qaa-m3) reaches COMPLETE (>= 90/100)", () => {
+    const qaaTrack = LEARNING_TRACKS.find((t) => t.id === "qa-automation-devops");
+    expect(qaaTrack).toBeDefined();
+
+    for (const modId of ["qaa-m1", "qaa-m2", "qaa-m3"]) {
+      const entry = qaaTrack!.levels
+        .flatMap((l) => l.modules.map((m) => ({ mod: m, levelCode: l.code })))
+        .find((x) => x.mod.id === modId);
+      expect(entry).toBeDefined();
+
+      const audit = auditModuleDepth(qaaTrack!, entry!.mod, entry!.levelCode);
+      expect(audit.outdatedFlags).toHaveLength(0);
+      expect(audit.hasDeepContent).toBe(true);
+      expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+      expect(audit.hasMisconceptions).toBe(true);
+      expect(audit.hasProgressiveExercises).toBe(true);
+      expect(audit.hasHiddenSolutions).toBe(true);
+      expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+      expect(audit.classification).toBe("COMPLETE");
+      expect(audit.loCoverageStatus).toBe("Complete");
+    }
+  });
 });

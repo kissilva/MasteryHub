@@ -1,4 +1,9 @@
 import type { LearningTrack } from "./types";
+import {
+  QAA_M1_PLAYWRIGHT_DEEP_CONTENT,
+  QAA_M2_API_DEEP_CONTENT,
+  QAA_M3_K6_DEEP_CONTENT,
+} from "./qa-automation-deep-content-batch3a";
 
 export const qaAutomationDevopsTrack: LearningTrack = {
   id: "qa-automation-devops",
@@ -147,6 +152,33 @@ STRICT ZERO-GAP RUBRIC:
           },
           assessmentPrompt:
             "Escenario (Nivel 1): Heredaste una suite de 120 tests E2E (Playwright para Web y WebdriverIO+Appium para Mobile) que tarda 38 minutos, falla aleatoriamente y usa `pause(5000)`. Además, un vendor propone activar 'AI Self-Healing automático en producción de CI'. Diseña: (1) tu plan técnico concreto para bajar tiempo y flakiness (fixtures, locators, paralelismo/sharding), y (2) qué reglas estrictas pondrías al AI self-healing para evitar falsos positivos que oculten bugs reales.",
+          deepContent: QAA_M1_PLAYWRIGHT_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "qaam1-c1",
+              label: "Plan anti-flaky (esperas, locators, aislamiento)",
+              weightPercent: 40,
+              passingStandard:
+                "Elimina pause(5000) por web-first assertions, migra a locators semánticos y aísla datos vía API fixtures.",
+              source: "Playwright Best Practices",
+            },
+            {
+              id: "qaam1-c2",
+              label: "Reducción de tiempo (storageState + sharding + trace)",
+              weightPercent: 30,
+              passingStandard:
+                "Propone API auth/storageState, paralelismo/sharding en CI y trace on-first-retry.",
+              source: "Playwright & WDIO CI Architecture",
+            },
+            {
+              id: "qaam1-c3",
+              label: "Gobernanza segura de AI Self-Healing",
+              weightPercent: 30,
+              passingStandard:
+                "Prohíbe auto-pass silencioso en CI; exige reporte/PR sugerido con revisión humana.",
+              source: "Test Oracle & QA Governance",
+            },
+          ],
         },
         {
           id: "qaa-m2",
@@ -257,6 +289,33 @@ pm.test("Status 201 y contrato JSON Schema válido", () => {
           },
           assessmentPrompt:
             "Escenario (Nivel 1 — API Testing): Tu equipo mantiene una colección de Postman con 60 endpoints que hoy se corre manualmente antes de cada release, guarda el `Bearer token` fijo dentro del archivo `staging.json` en Git y solo valida `pm.response.to.have.status(200)`. (1) Identifica 4 riesgos críticos de la situación actual (seguridad, cobertura, mantenibilidad, CI). (2) Diseña la estructura refactorizada: manejo de secretos/auth chain, validación de contratos con JSON Schema, casos negativos (incluyendo BOLA/IDOR) y aislamiento/limpieza de datos. (3) Escribe el comando exacto de Newman o Inso CLI para correrlo en CI con reporte JUnit y salida fallida ante regresiones.",
+          deepContent: QAA_M2_API_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "qaam2-c1",
+              label: "Diagnóstico de riesgos (seguridad, contratos, CI)",
+              weightPercent: 30,
+              passingStandard:
+                "Identifica fuga de token en Git, falsa confianza de solo status 200, acoplamiento y falta de CI.",
+              source: "OWASP API Security & JSON Schema",
+            },
+            {
+              id: "qaam2-c2",
+              label: "Arquitectura refactorizada (Auth Chain, Schema, BOLA, Teardown)",
+              weightPercent: 40,
+              passingStandard:
+                "Define CI Secrets, Pre-request Auth Chain, validación JSON Schema, pruebas BOLA/IDOR y limpieza DELETE.",
+              source: "Postman/Insomnia Contract-First",
+            },
+            {
+              id: "qaam2-c3",
+              label: "Comando CLI headless (Newman/Inso) con JUnit XML",
+              weightPercent: 30,
+              passingStandard:
+                "Proporciona comando exacto inyectando secretos por --env-var y exportando reporte JUnit.",
+              source: "Newman / Inso CLI Docs",
+            },
+          ],
         },
       ],
     },
@@ -308,6 +367,33 @@ pm.test("Status 201 y contrato JSON Schema válido", () => {
           ],
           assessmentPrompt:
             "Escenario (Nivel 2): Vas a lanzar una campaña push a 500,000 usuarios móviles que abrirán el catálogo y harán checkout simultáneamente. (1) ¿Qué 2 tipos de pruebas de performance ejecutarías primero y por qué? (2) ¿Por qué usarías un executor `ramping-arrival-rate` en k6 en lugar de solo `vus` fijos? (3) Define los thresholds exactos en k6 y qué 3 paneles de backend cruzarías en Grafana para aislar el cuello de botella.",
+          deepContent: QAA_M3_K6_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "qaam3-c1",
+              label: "Selección de tipos de prueba (Smoke + Spike)",
+              weightPercent: 30,
+              passingStandard:
+                "Justifica Smoke (sanidad del script) seguido de Spike Test para la ola súbita de la campaña push.",
+              source: "Grafana k6 Load Types",
+            },
+            {
+              id: "qaam3-c2",
+              label: "Arrival Rate vs. VUs (Coordinated Omission)",
+              weightPercent: 35,
+              passingStandard:
+                "Explica Coordinated Omission y por qué ramping-arrival-rate mantiene RPS reales.",
+              source: "Grafana k6 Executors",
+            },
+            {
+              id: "qaam3-c3",
+              label: "Thresholds SLO en k6 y correlación en Grafana",
+              weightPercent: 35,
+              passingStandard:
+                "Define thresholds p95/p99 + error rate y 3 paneles backend (CPU/pods, DB pool/locks, caché/downstream).",
+              source: "Grafana Observability",
+            },
+          ],
         },
       ],
     },
