@@ -11,6 +11,11 @@
     "lint": "eslint .",
     "check": "tsc --noEmit && npm run lint",
     "test": "vitest run",
+    "test:unit": "vitest run tests/unit-srs-migrations.test.ts tests/competency-engine.test.ts tests/competency-3d-architecture.test.ts tests/english-b2-c1-program.test.ts tests/device-router.test.ts tests/guided-lessons.test.ts",
+    "test:integration": "vitest run tests/integration-sync-auth.test.ts tests/evaluate-api.test.ts",
+    "test:e2e": "vitest run tests/e2e-learning-journeys.test.tsx",
+    "test:security": "vitest run tests/security-validation.test.ts",
+    "test:a11y": "vitest run tests/accessibility-usability.test.tsx",
     "test:watch": "vitest"
   },
   "dependencies": {

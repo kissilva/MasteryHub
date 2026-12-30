@@ -41,3 +41,13 @@
 - Las respuestas de evaluación se validan con Zod antes de persistir progreso. No usar `any`.
 - Las lecciones gated aprueban únicamente al alcanzar >= 80/100; el servidor calcula el puntaje ponderado y nunca confía en un puntaje de aprobación enviado por el cliente. Al reprobar, se generan automáticamente `GapLogEntry` y `SrsCard` en Caja 1 Leitner.
 - Cambios del proveedor, modelo o límites de generación requieren aprobación HITL.
+
+
+## Arquitectura de Competencias (Motor + 3D + Inglés B2→C1)
+- **Tablas aditivas en esquema `mastery` (RLS estricto `auth.uid() = user_id`):**
+  - `mastery.competency_attempts` (`supabase/migrations/20261229_competency_engine.sql`): historial versionado de intentos, puntajes por criterio, errores y evidencia práctica.
+  - `mastery.competency_3d_evidence` (`supabase/migrations/20261229_competency_3d.sql`): evidencias independientes por dimensión (`knowledge`, `skills`, `professional`) con criterios críticos obligatorios y reevaluaciones diferidas por dimensión.
+- **Estado unificado aditivo en `mastery_hub_unified_state_v2` / `mastery.learning_state.state`:**
+  - `competencyStateByTrack`: diagnóstico inicial, historial de intentos y estado de retención independiente por track.
+  - `competency3dByTrack`: modelo normalizado 3D (`schemaVersion: "3d-v1"`) no compensatorio con estados `not_assessed | in_progress | demonstrated | mastered | retention_confirmed`.
+  - `englishAdaptiveState`: 8 habilidades independientes, 8 escenarios profesionales QA Architect, radar de errores recurrentes (`was/were + past verb`, calcos, falsos amigos) y puertas CEFR B2/C1 anti-MCQ.

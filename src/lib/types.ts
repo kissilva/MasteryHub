@@ -7,7 +7,10 @@ import type {
   GapLogEntry,
   PlaybookEntry,
   SrsCard,
+  TrackCompetencyState,
 } from "@/types/learning";
+import type { EnglishAdaptiveState } from "@/tracks/english-b2-c1-program";
+import type { TrackCompetency3dState } from "@/types/competency-3d";
 
 export type AppSpace = "today" | "read" | "learn" | "cornell";
 
@@ -153,6 +156,9 @@ export interface LearningStateData {
   tenMinuteSessions?: TenMinuteSession[];
   trackGapLog?: GapLogEntry[];
   trackSrsCards?: SrsCard[];
+  competencyStateByTrack?: Record<string, TrackCompetencyState>;
+  competency3dByTrack?: Record<string, TrackCompetency3dState>;
+  englishAdaptiveState?: EnglishAdaptiveState;
   languageHabits: Record<string, boolean>;
   languageMilestones: Record<string, boolean>;
   languageWeeklyChecks: Record<string, boolean>;

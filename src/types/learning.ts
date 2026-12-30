@@ -172,6 +172,98 @@ export interface LearningTrack {
   isCustom?: boolean;
 }
 
+// --- Competency-Based Learning Engine Types ---
+
+export type CompetencyCognitiveLevel =
+  | "K1"
+  | "K2"
+  | "K3"
+  | "K4"
+  | "Apply"
+  | "Analyze"
+  | "Evaluate"
+  | "Create";
+
+export type AssessmentMethod =
+  | "conceptual_rubric"
+  | "practical_lab"
+  | "transfer_scenario"
+  | "diagnostic_interview";
+
+export interface MasteryGateConfig {
+  minWeightedScore: number;
+  minCriticalCriterionScore: number;
+  criticalCriterionIds: string[];
+  requiresPracticalEvidence: boolean;
+  requiresConceptualAssessment: boolean;
+  allowPassiveCompletion: false;
+}
+
+export interface CompetencyObjective {
+  id: string;
+  trackId: string;
+  moduleId: string;
+  description: string;
+  parentCompetencyId: string | null;
+  prerequisiteIds: string[];
+  cognitiveLevel: CompetencyCognitiveLevel;
+  assessmentMethod: AssessmentMethod;
+  masteryCriteria: MasteryGateConfig;
+  relatedResources: OfficialResource[];
+  contentVersion: string;
+}
+
+export interface CompetencyDiagnosticRecord {
+  trackId: string;
+  completedAt: string;
+  knownConcepts: string[];
+  knowledgeGaps: string[];
+  practicalWeaknesses: string[];
+  confidenceLevel: 1 | 2 | 3 | 4 | 5;
+  previousAttemptCount: number;
+  recommendedStartCompetencyId: string;
+}
+
+export interface CompetencyAttemptRecord {
+  id: string;
+  trackId: string;
+  competencyId: string;
+  moduleId: string;
+  kind: "initial" | "remediation" | "delayed_reassessment" | "transfer_exercise";
+  weightedScore: number;
+  passed: boolean;
+  criterionScores: Array<{
+    criterionId: string;
+    score: number;
+    evidence: string;
+  }>;
+  errors: string[];
+  remediationSummary: string | null;
+  practicalEvidenceNote: string | null;
+  contentVersion: string;
+  createdAt: string;
+}
+
+export interface CompetencyEvidenceRecord {
+  competencyId: string;
+  moduleId: string;
+  status: "not_started" | "in_progress" | "mastered" | "needs_reassessment";
+  masteredAt: string | null;
+  masteringAttemptId: string | null;
+  practicalEvidenceSubmitted: boolean;
+  practicalEvidenceNote: string | null;
+  delayedReassessmentDueAt: string | null;
+  transferExercisePassed: boolean;
+  contentVersion: string;
+}
+
+export interface TrackCompetencyState {
+  trackId: string;
+  diagnostic: CompetencyDiagnosticRecord | null;
+  evidenceByCompetency: Record<string, CompetencyEvidenceRecord>;
+  attempts: CompetencyAttemptRecord[];
+}
+
 // --- Learning Modes ---
 
 export type LearningMode = "standard" | "feynman" | "active-recall" | "timed";

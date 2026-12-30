@@ -12,6 +12,7 @@ import {
   Heart,
   HeartHandshake,
   Layers,
+  Lock,
   NotebookPen,
   Plus,
   Terminal,
@@ -51,17 +52,28 @@ import {
   hasMatchingMapSrsCard,
   reviewSrsCard,
 } from "@/lib/mastery-repo";
+import { getMasterySupabase } from "@/lib/supabase";
 import {
   buildRemediationArtifacts,
   TrackEvaluationResponseSchema,
   type TrackEvaluationResponse,
 } from "@/lib/track-evaluation";
 import {
+  computeTrackProgression,
+  createEmptyTrackCompetencyState,
+  measureCompetencyRetention,
+  recordCompetencyAttempt,
+} from "@/lib/competency-engine";
+import { CompetencyDiagnosticCard } from "@/components/learn/CompetencyDiagnosticCard";
+import { Competency3dDashboard } from "@/components/learn/Competency3dDashboard";
+import {
   EnglishVisualMapCard,
   type SendMapToSrsPayload,
 } from "@/components/learn/EnglishVisualMapCard";
 import { TrackVisualMapCard } from "@/components/learn/TrackVisualMapCard";
 import { EnglishCefrCurriculumView } from "@/components/learn/EnglishCefrCurriculumView";
+import { EnglishAdaptiveProgramView } from "@/components/learn/EnglishAdaptiveProgramView";
+import { createDefaultEnglishAdaptiveState } from "@/tracks/english-b2-c1-program";
 import { GuidedLessonView } from "@/components/learn/GuidedLessonView";
 import { PhilosophyPanel } from "@/components/learn/PhilosophyPanel";
 import { QaInterviewPlaybookView } from "@/components/learn/QaInterviewPlaybookView";
@@ -157,6 +169,12 @@ export function LearnSpace({
   );
   const [onlyFavoritePodcasts, setOnlyFavoritePodcasts] = useState(false);
   const [evaluationDrafts, setEvaluationDrafts] = useState<Record<string, string>>({});
+  const [practicalEvidenceDrafts, setPracticalEvidenceDrafts] = useState<
+    Record<string, string>
+  >({});
+  const [attemptKindByModule, setAttemptKindByModule] = useState<
+    Record<string, "initial" | "delayed_reassessment" | "transfer_exercise">
+  >({});
   const [evaluatingModuleId, setEvaluatingModuleId] = useState<string | null>(null);
   const [evaluationResults, setEvaluationResults] = useState<
     Record<string, TrackEvaluationResponse>
@@ -346,9 +364,23 @@ export function LearnSpace({
     setEvaluatingModuleId(moduleId);
     setEvaluationErrors((current) => ({ ...current, [moduleId]: "" }));
     try {
+      const supabase = getMasterySupabase();
+      const sessionResult = supabase
+        ? await supabase.auth.getSession()
+        : { data: { session: null } };
+      const accessToken = sessionResult.data.session?.access_token;
+      if (!accessToken) {
+        throw new Error(
+          "Inicia sesión en Sincronización en la nube para usar el evaluador IA."
+        );
+      }
+
       const response = await fetch("/api/evaluate", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
         body: JSON.stringify({ moduleId, response: responseText }),
       });
       const payload: unknown = await response.json();
@@ -371,28 +403,73 @@ export function LearnSpace({
       }
       setEvaluationResults((current) => ({ ...current, [moduleId]: result }));
 
-      const remediation = result.evaluation.passed
-        ? { gapLog: [], srsCards: [] }
-        : buildRemediationArtifacts(
-            selectedTrack.id,
-            moduleId,
-            roadmapModule.title,
-            result.evaluation.gaps,
-            result.evaluation.polishedResponse,
-            result.evaluation.nuanceNotes
-          );
+      const practicalNote = practicalEvidenceDrafts[moduleId]?.trim() ?? "";
+      const attemptKind = attemptKindByModule[moduleId] ?? "initial";
+      const trackProgression = computeTrackProgression(
+        selectedTrack,
+        learning.competencyStateByTrack?.[selectedTrack.id],
+        learning.masteredTrackModules[selectedTrack.id] ?? []
+      );
+      const targetNode = trackProgression.nodes.find(
+        (n) => n.objective.moduleId === moduleId
+      );
+
       onUpdateLearning((prev) => {
+        const currentTrackComp =
+          prev.competencyStateByTrack?.[selectedTrack.id] ??
+          createEmptyTrackCompetencyState(selectedTrack.id);
+
+        let gatePassed = result.evaluation.passed;
+        let nextTrackComp = currentTrackComp;
+
+        if (targetNode) {
+          const hasPractical =
+            !targetNode.objective.masteryCriteria.requiresPracticalEvidence ||
+            practicalNote.length >= 10 ||
+            Boolean(targetNode.evidence?.practicalEvidenceSubmitted);
+
+          const recorded = recordCompetencyAttempt({
+            trackState: currentTrackComp,
+            objective: targetNode.objective,
+            kind: attemptKind,
+            weightedScore: result.evaluation.score,
+            criterionScores: result.criterionAssessments,
+            errors: result.evaluation.gaps.map((g) => g.concept),
+            remediationSummary: result.evaluation.remediationExercise,
+            practicalEvidenceSubmitted: hasPractical,
+            practicalEvidenceNote: practicalNote || null,
+          });
+          nextTrackComp = recorded.nextState;
+          gatePassed = recorded.gate.passed;
+        }
+
+        const remediation = gatePassed
+          ? { gapLog: [], srsCards: [] }
+          : buildRemediationArtifacts(
+              selectedTrack.id,
+              moduleId,
+              roadmapModule.title,
+              result.evaluation.gaps,
+              result.evaluation.polishedResponse,
+              result.evaluation.nuanceNotes
+            );
+
         const mastered = prev.masteredTrackModules[selectedTrack.id] ?? [];
-        const nextMastered = result.evaluation.passed
+        const nextMastered = gatePassed
           ? mastered.includes(moduleId)
             ? mastered
             : [...mastered, moduleId]
           : mastered.filter((id) => id !== moduleId);
+
         return {
           ...prev,
           masteredTrackModules: {
             ...prev.masteredTrackModules,
             [selectedTrack.id]: nextMastered,
+          },
+          competencyStateByTrack: {
+            ...(prev.competencyStateByTrack ?? {}),
+            [selectedTrack.id]: nextTrackComp,
           },
           trackGapLog: [...(prev.trackGapLog ?? []), ...remediation.gapLog],
           trackSrsCards: [...(prev.trackSrsCards ?? []), ...remediation.srsCards],
@@ -1084,6 +1161,27 @@ export function LearnSpace({
         Boolean(activeMod.rubricCriteria) ||
         Boolean(activeMod.guidedLesson)
       : false;
+    const trackCompState = learning.competencyStateByTrack?.[selectedTrack.id];
+    const progression = computeTrackProgression(
+      selectedTrack,
+      trackCompState,
+      masteredIds
+    );
+    const progressionByModId = new Map(
+      progression.nodes.map((node) => [node.objective.moduleId, node])
+    );
+    const activeNode = activeMod ? progressionByModId.get(activeMod.id) : undefined;
+    const activeRetention = activeNode
+      ? measureCompetencyRetention(
+          activeNode.objective,
+          activeNode.evidence,
+          learning.trackSrsCards ?? [],
+          getTodayIsoDate()
+        )
+      : null;
+    const activeAttempts = (trackCompState?.attempts ?? []).filter(
+      (a) => a.moduleId === activeMod?.id
+    );
 
     const trackLevelsContent = (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -1101,6 +1199,8 @@ export function LearnSpace({
                 {level.modules.map((mod) => {
                   const done = masteredIds.includes(mod.id);
                   const isCurrent = activeMod?.id === mod.id;
+                  const node = progressionByModId.get(mod.id);
+                  const isLocked = node ? !node.unlocked : false;
                   return (
                     <button
                       key={mod.id}
@@ -1111,11 +1211,15 @@ export function LearnSpace({
                           ? "border-[var(--accent-learn)] bg-[var(--accent-learn-soft)]"
                           : done
                             ? "border-[var(--accent-done-border)] bg-[var(--accent-done-soft)]/40 hover:bg-[var(--accent-done-soft)]/70"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-muted)]/60"
+                            : isLocked
+                              ? "border-dashed border-[var(--border-subtle)] bg-[var(--bg-muted)]/40 opacity-80"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-muted)]/60"
                       }`}
                     >
                       {done ? (
                         <CheckCircle2 className="h-4 w-4 text-[var(--accent-done-ink)] shrink-0 mt-0.5" />
+                      ) : isLocked ? (
+                        <Lock className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
                       ) : (
                         <Circle className="h-4 w-4 text-[var(--ink-secondary)] shrink-0 mt-0.5" />
                       )}
@@ -1160,6 +1264,7 @@ export function LearnSpace({
                   <Button
                     size="sm"
                     variant={activeModDone ? "secondary" : "learn"}
+                    disabled={Boolean(activeNode && !activeNode.unlocked && !activeModDone)}
                     onClick={() =>
                       toggleMasteredTrackModule(selectedTrack.id, activeMod.id)
                     }
@@ -1168,6 +1273,11 @@ export function LearnSpace({
                       <>
                         <CheckCircle2 className="h-4 w-4 text-[var(--accent-done-ink)]" />
                         Dominado
+                      </>
+                    ) : activeNode && !activeNode.unlocked ? (
+                      <>
+                        <Lock className="h-4 w-4" />
+                        Prerrequisito pendiente
                       </>
                     ) : (
                       <>
@@ -1193,6 +1303,90 @@ export function LearnSpace({
                 </Button>
               </div>
             </header>
+
+            {/* Bloqueo de prerrequisitos obligatorio (no bypass) */}
+            {activeNode && !activeNode.unlocked && (
+              <div
+                role="alert"
+                className="rounded-xl border border-amber-300 bg-amber-50/80 p-4 space-y-2"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                  <Lock className="h-4 w-4" />
+                  Competencia bloqueada por prerrequisito obligatorio
+                </p>
+                <ul className="list-disc pl-5 text-xs text-amber-950 space-y-1">
+                  {activeNode.blockedBy.map((b) => (
+                    <li key={b.competencyId}>{b.reason}</li>
+                  ))}
+                </ul>
+                {activeNode.blockedBy[0] && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      selectModule(activeNode.blockedBy[0].moduleId)
+                    }
+                  >
+                    Ir al prerrequisito requerido
+                  </Button>
+                )}
+              </div>
+            )}
+
+            {/* Estado de Retención Independiente & Historial de Intentos */}
+            {activeRetention && (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                    Competencia & Retención ({activeNode?.objective.cognitiveLevel} · v{activeNode?.objective.contentVersion})
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    <Badge
+                      variant={
+                        activeRetention.retentionState === "retained"
+                          ? "done"
+                          : activeRetention.retentionState === "decayed" ||
+                              activeRetention.retentionState === "due_reassessment"
+                            ? "amber"
+                            : "default"
+                      }
+                    >
+                      Retención: {activeRetention.retentionState}
+                    </Badge>
+                    <Badge variant="default">
+                      SRS ligadas: {activeRetention.srsCardsLinked} (Cajas 4–5:{" "}
+                      {activeRetention.srsStrongCardsBox45})
+                    </Badge>
+                  </div>
+                </div>
+                <p className="text-xs text-[var(--ink-secondary)]">
+                  {activeRetention.note}
+                </p>
+                {activeAttempts.length > 0 && (
+                  <details className="pt-1">
+                    <summary className="text-xs font-semibold text-[var(--accent-learn-ink)] cursor-pointer">
+                      Ver historial de intentos ({activeAttempts.length})
+                    </summary>
+                    <ul className="mt-2 space-y-1.5">
+                      {activeAttempts.slice(0, 5).map((att) => (
+                        <li
+                          key={att.id}
+                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
+                        >
+                          <span>
+                            <strong>{att.weightedScore}%</strong> · {att.kind} ·{" "}
+                            {att.passed ? "Aprobado" : "Reprobado"} (v{att.contentVersion})
+                          </span>
+                          <span className="text-[var(--ink-secondary)]">
+                            {att.createdAt.slice(0, 10)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
+            )}
 
             {/* Objetivos completos */}
             {activeMod.objectives.length > 0 && (
@@ -1346,6 +1540,40 @@ export function LearnSpace({
                     ))}
                   </ul>
                 </details>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <select
+                    aria-label="Tipo de evaluación"
+                    value={attemptKindByModule[activeMod.id] ?? "initial"}
+                    onChange={(e) =>
+                      setAttemptKindByModule((prev) => ({
+                        ...prev,
+                        [activeMod.id]: e.target.value as
+                          | "initial"
+                          | "delayed_reassessment"
+                          | "transfer_exercise",
+                      }))
+                    }
+                    className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--ink-primary)]"
+                  >
+                    <option value="initial">Evaluación inicial / remediación</option>
+                    <option value="delayed_reassessment">
+                      Reevaluación diferida (+14 días)
+                    </option>
+                    <option value="transfer_exercise">
+                      Ejercicio de transferencia (nuevo escenario)
+                    </option>
+                  </select>
+                  <Input
+                    value={practicalEvidenceDrafts[activeMod.id] ?? ""}
+                    onChange={(e) =>
+                      setPracticalEvidenceDrafts((prev) => ({
+                        ...prev,
+                        [activeMod.id]: e.target.value,
+                      }))
+                    }
+                    placeholder="Evidencia práctica / entregable del lab (min 10 chars si hay lab)"
+                  />
+                </div>
                 <Textarea
                   value={evaluationDrafts[activeMod.id] ?? ""}
                   onChange={(event) =>
@@ -1361,14 +1589,17 @@ export function LearnSpace({
                   size="sm"
                   variant="learn"
                   disabled={
+                    Boolean(activeNode && !activeNode.unlocked) ||
                     evaluatingModuleId === activeMod.id ||
                     (evaluationDrafts[activeMod.id]?.trim().length ?? 0) < 20
                   }
                   onClick={() => void handleEvaluateTrackModule(activeMod.id)}
                 >
-                  {evaluatingModuleId === activeMod.id
-                    ? "Evaluando con la rúbrica..."
-                    : "Enviar evaluación"}
+                  {activeNode && !activeNode.unlocked
+                    ? "Bloqueado por prerrequisito"
+                    : evaluatingModuleId === activeMod.id
+                      ? "Evaluando con la rúbrica..."
+                      : "Enviar evaluación"}
                 </Button>
                 {evaluationErrors[activeMod.id] && (
                   <p
@@ -1698,6 +1929,46 @@ export function LearnSpace({
               )}
             </div>
 
+            {/* Diagnóstico Inicial de Competencias (Línea Base) */}
+            <CompetencyDiagnosticCard
+              track={selectedTrack}
+              diagnostic={trackCompState?.diagnostic ?? null}
+              onSaveDiagnostic={(record) =>
+                onUpdateLearning((prev) => {
+                  const curr =
+                    prev.competencyStateByTrack?.[selectedTrack.id] ??
+                    createEmptyTrackCompetencyState(selectedTrack.id);
+                  return {
+                    ...prev,
+                    competencyStateByTrack: {
+                      ...(prev.competencyStateByTrack ?? {}),
+                      [selectedTrack.id]: {
+                        ...curr,
+                        diagnostic: record,
+                      },
+                    },
+                  };
+                })
+              }
+            />
+
+            {/* Dashboard de Competencias 3D (Knowledge / Skills / Professional) */}
+            <Competency3dDashboard
+              track={selectedTrack}
+              trackState={learning.competency3dByTrack?.[selectedTrack.id]}
+              legacyMasteredModuleIds={masteredIds}
+              onUpdateTrackState={(next3d) =>
+                onUpdateLearning((prev) => ({
+                  ...prev,
+                  competency3dByTrack: {
+                    ...(prev.competency3dByTrack ?? {}),
+                    [selectedTrack.id]: next3d,
+                  },
+                }))
+              }
+              onSelectModule={(modId) => selectModule(modId)}
+            />
+
             {/* Diagnóstico de Nivel por Track */}
             {selectedTrack.diagnosticQuestions.length > 0 && (
               <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
@@ -1750,6 +2021,9 @@ export function LearnSpace({
                   <TabsTrigger value="cefr">
                     Currículo A1–C2 (Completo)
                   </TabsTrigger>
+                  <TabsTrigger value="b2c1">
+                    Programa B2→C1 (8 Habilidades)
+                  </TabsTrigger>
                   <TabsTrigger value="maps">
                     Mapas Visuales ({englishImmersionMaps.length})
                   </TabsTrigger>
@@ -1764,6 +2038,23 @@ export function LearnSpace({
                 <TabsContent value="cefr">
                   <EnglishCefrCurriculumView
                     srsCards={learning.trackSrsCards}
+                    onSendToSrs={handleSendEnglishMapToSrs}
+                  />
+                </TabsContent>
+
+                <TabsContent value="b2c1">
+                  <EnglishAdaptiveProgramView
+                    state={
+                      learning.englishAdaptiveState ??
+                      createDefaultEnglishAdaptiveState()
+                    }
+                    onUpdateState={(nextAdaptive) =>
+                      onUpdateLearning((prev) => ({
+                        ...prev,
+                        englishAdaptiveState: nextAdaptive,
+                      }))
+                    }
+                    srsCards={learning.trackSrsCards ?? []}
                     onSendToSrs={handleSendEnglishMapToSrs}
                   />
                 </TabsContent>

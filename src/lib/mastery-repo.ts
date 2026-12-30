@@ -4,6 +4,7 @@ import { CORNELL_SEED_NOTES } from "@/content/cornell-seed";
 import { EXTERNAL_COURSES_CATALOG } from "@/content/career-plan";
 import { HABITO_SOSTENIBLE_GUIDE } from "@/content/reading-guides";
 import { LEARNING_TRACKS } from "@/tracks";
+import { createDefaultEnglishAdaptiveState } from "@/tracks/english-b2-c1-program";
 import {
   LEITNER_INTERVALS_DAYS,
   type CornellNote,
@@ -101,6 +102,9 @@ export function createDefaultLearningState(): LearningStateData {
     tenMinuteSessions: [],
     trackGapLog: [],
     trackSrsCards: [],
+    competencyStateByTrack: {},
+    competency3dByTrack: {},
+    englishAdaptiveState: createDefaultEnglishAdaptiveState(),
     languageHabits: {},
     languageMilestones: {},
     languageWeeklyChecks: {},
@@ -188,6 +192,28 @@ export function mergeLearningState(
     trackSrsCards: Array.isArray(saved.trackSrsCards)
       ? saved.trackSrsCards
       : defaults.trackSrsCards,
+    competencyStateByTrack: mergeRecord(
+      defaults.competencyStateByTrack ?? {},
+      saved.competencyStateByTrack
+    ),
+    competency3dByTrack: mergeRecord(
+      defaults.competency3dByTrack ?? {},
+      saved.competency3dByTrack
+    ),
+    englishAdaptiveState: isPlainRecord(saved.englishAdaptiveState)
+      ? {
+          ...createDefaultEnglishAdaptiveState(),
+          ...saved.englishAdaptiveState,
+          skills: mergeRecord(
+            createDefaultEnglishAdaptiveState().skills,
+            saved.englishAdaptiveState.skills
+          ),
+          recurringErrors: mergeRecord(
+            {},
+            saved.englishAdaptiveState.recurringErrors
+          ),
+        }
+      : createDefaultEnglishAdaptiveState(),
     languageHabits: mergeRecord(defaults.languageHabits, saved.languageHabits),
     languageMilestones: mergeRecord(
       defaults.languageMilestones,

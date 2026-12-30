@@ -26,3 +26,9 @@
 - `src/components/learn/` (`LearnSpace.tsx`, `GuidedLessonView.tsx`, `SrsReviewPanel.tsx`, `PhilosophyPanel.tsx`)
 - `src/hooks/useDeviceContext.tsx` y `src/lib/device-router.ts`
 - `src/components/read/ReadSpace.tsx`, `src/components/today/TodayHome.tsx`, `public/data/reading-seed.json`, `src/lib/mastery-repo.ts`
+
+- **Motor de Competencias 3D y Validación Continua:**
+  - `src/types/competency-3d.ts`, `src/lib/competency-3d-engine.ts`, `src/components/learn/Competency3dDashboard.tsx` (madurez independiente Knowledge / Skills / Professional Competency transversal a todos los tracks).
+  - `src/tracks/english-b2-c1-program.ts`, `src/components/learn/EnglishAdaptiveProgramView.tsx` (programa adaptativo 8 habilidades + 8 escenarios QA Architect + detector determinista de errores).
+  - `api/evaluate.ts`, `api/security.ts`, `api/gemini-config.ts` (evaluación server-side autenticada con Supabase, rate limit, `gemini-3.8-flash`).
+  - `.github/workflows/ci.yml` (8 quality gates: check, unit, integration, security, e2e, a11y, full test, production build + PWA artifacts).
