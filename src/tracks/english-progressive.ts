@@ -5,6 +5,12 @@ import {
   ENG_A2_3_DEEP_CONTENT,
   ENG_B1_0_DEEP_CONTENT,
 } from "./english-deep-content-batch2a";
+import {
+  ENG_B1_OCT5_DEEP_CONTENT,
+  ENG_B1_1_DEEP_CONTENT,
+  ENG_B1_2_DEEP_CONTENT,
+  ENG_B2_1_DEEP_CONTENT,
+} from "./english-deep-content-batch2b";
 
 export const englishProgressiveTrack: LearningTrack = {
   id: "english-progressive",
@@ -498,6 +504,33 @@ En análisis QA profesional en inglés, **nunca declares un defecto si la especi
           ],
           assessmentPrompt:
             "Ronda Pendiente (5 Oct) — Responde EN INGLÉS analizando brevemente estos 5 casos usando tu metodología de 4 categorías (sin inventar reglas) y formulando 1 pregunta precisa al BA/PO cuando falte información:\n1. Verification-code validity: 'Users receive a 6-digit code valid for 5 minutes.' (A user enters an expired code and receives HTTP 200 with an error JSON, and no max-attempt limit is stated.)\n2. API authorization & HTTP status: 'Only account owners can view transactions.' (An authenticated user requests another user's ID and gets HTTP 404 instead of 403.)\n3. Cancellation requirements: 'Orders can be canceled before shipping.' (Status is 'Preparing shipment' and the Cancel button is disabled.)\n4. Withdrawal validation: 'Daily withdrawal limit is $1,000.' (User makes two $600 withdrawals at 11:59 PM and 12:01 AM UTC.)\n5. Concurrent notification preferences: User toggles email notifications OFF on iOS and ON on Web simultaneously; no conflict policy is specified.",
+          deepContent: ENG_B1_OCT5_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engoct5-c1",
+              label: "Clasificación exacta en 4 categorías sin inventar reglas",
+              weightPercent: 40,
+              passingStandard:
+                "Clasifica correctamente Compliance, Non-compliance, Undetermined e Identified risks sin asumir reglas no escritas.",
+              source: "ISTQB Static Testing & CEFR B1+",
+            },
+            {
+              id: "engoct5-c2",
+              label: "Precisión lingüística en inglés técnico",
+              weightPercent: 35,
+              passingStandard:
+                "Usa 'The requirement does not define whether...', 0 dobles negaciones y vocabulario técnico preciso.",
+              source: "CEFR B1+ Grammar & Lexis",
+            },
+            {
+              id: "engoct5-c3",
+              label: "Preguntas accionables al BA/PO",
+              weightPercent: 25,
+              passingStandard:
+                "Formula 1 pregunta concreta y verificable por cada caso Undetermined.",
+              source: "Google Technical Writing",
+            },
+          ],
         },
         {
           id: "eng-b1-1",
@@ -538,6 +571,33 @@ Un bug report en inglés debe permitir que un ingeniero reproduzca el fallo en m
           ],
           assessmentPrompt:
             "Redacta un bug report completo en inglés (Title, Preconditions, Steps, Actual, Expected, Impact) para este caso: en Android 14 (Pixel 7), cuando el usuario activa modo avión durante la subida de una foto de perfil y luego recupera la conexión, la app muestra 'Upload successful' pero la imagen queda en blanco y el botón 'Save' deja de responder. Se reproduce 4 de cada 5 veces.",
+          deepContent: ENG_B1_1_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engb11-c1",
+              label: "Título estructurado y pasos en modo imperativo",
+              weightPercent: 35,
+              passingStandard:
+                "Título sigue fórmula observable y pasos usan imperativo limpio sin 'you have to'.",
+              source: "Mozilla Bug Writing Guidelines",
+            },
+            {
+              id: "engb11-c2",
+              label: "Contraste Actual vs. Expected ('instead of + -ing')",
+              weightPercent: 40,
+              passingStandard:
+                "Describe hechos observables (unresponsive, blank) usando 'instead of + verb-ing' y 'should'.",
+              source: "CEFR B1+ Grammar",
+            },
+            {
+              id: "engb11-c3",
+              label: "Impacto y reproducibilidad cuantificada",
+              weightPercent: 25,
+              passingStandard:
+                "Incluye reproducibilidad 4/5 en Pixel 7 (Android 14) y severidad justificada.",
+              source: "ISTQB Defect Management",
+            },
+          ],
         },
         {
           id: "eng-b1-2",
@@ -614,6 +674,33 @@ Escalar tarde rompe el release; escalar mal rompe la relación con Dev/Backend. 
           },
           assessmentPrompt:
             "Escenario (Slack #release-coordination): Estás bloqueado desde las 10:00 AM en la suite de regresión de iOS porque el nuevo build en TestFlight crashea al iniciar sesión con Google OAuth. Si no recibes un build corregido antes de las 4:00 PM EST, el envío a App Store Connect se retrasará 24 horas. Escribe un mensaje de escalación colaborativo (4–5 líneas) dirigido a @ios-lead y @pm que incluya: (1) el bloqueo objetivo, (2) el impacto con First Conditional, (3) una alternativa parcial usando Second Conditional, y (4) una solicitud clara de ETA.",
+          deepContent: ENG_B1_2_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engb12-c1",
+              label: "First & Second Conditionals sin errores",
+              weightPercent: 40,
+              passingStandard:
+                "Usa First Conditional para el corte 4 PM (sin 'will' tras 'if') y Second Conditional para el workaround.",
+              source: "CEFR B1+–B2 Conditionals",
+            },
+            {
+              id: "engb12-c2",
+              label: "Tono blameless (marco B-I-A-N)",
+              weightPercent: 35,
+              passingStandard:
+                "Enfoca en el sistema/impacto sin culpar personas ni usar 'ASAP' ni 'depend of'.",
+              source: "CEFR B2 Professional Pragmatics",
+            },
+            {
+              id: "engb12-c3",
+              label: "Owner y solicitud clara de ETA",
+              weightPercent: 25,
+              passingStandard:
+                "Etiqueta @ios-lead y @pm con solicitud concreta de ETA y ventana horaria.",
+              source: "Engineering Escalation Playbook",
+            },
+          ],
         },
       ],
     },
@@ -700,6 +787,33 @@ Decir *"No, we can't ship this, it's too risky"* te posiciona como un cuello de 
           },
           assessmentPrompt:
             "Escenario (Slack #product-mobile): Faltan 6 horas para el release freeze de v5.2 y el Product Lead pide incluir un cambio de último minuto en el flujo de suscripción anual que aún no ha pasado por pruebas de renovación ni cancelación en iOS. Escribe tu respuesta en inglés (5–6 líneas) aplicando la fórmula A-C-E-O: valida el objetivo de negocio, expresa tu preocupación con hedging firme y evidencia de riesgo, propón dos opciones concretas (ej. feature flag o fast-follow) y cierra con tu recomendación.",
+          deepContent: ENG_B2_1_DEEP_CONTENT,
+          rubricCriteria: [
+            {
+              id: "engb21-c1",
+              label: "Estructura A-C-E-O y trade-offs concretos",
+              weightPercent: 40,
+              passingStandard:
+                "Valida objetivo de negocio, expone riesgo con evidencia y ofrece 2 opciones + recomendación clara.",
+              source: "CEFR B2 Negotiation",
+            },
+            {
+              id: "engb21-c2",
+              label: "Conectores B2 y hedging estratégico firme",
+              weightPercent: 35,
+              passingStandard:
+                "Usa While/That said/Given that sin 'Although...but' ni debilitadores ('maybe', 'a little bit').",
+              source: "Cambridge B2 Grammar & Pragmatics",
+            },
+            {
+              id: "engb21-c3",
+              label: "Tono colaborativo y ejecutivo",
+              weightPercent: 25,
+              passingStandard:
+                "Firme en riesgo de ingresos/App Store sin sonar combativo ni pasivo.",
+              source: "CEFR B2–C1 Register",
+            },
+          ],
         },
         {
           id: "eng-b2-2",

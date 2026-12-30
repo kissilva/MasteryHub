@@ -106,12 +106,21 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
     }
   });
 
-  it("verifies Batch 2A (English Progressive A2+/B1: eng-a2-1, eng-a2-2, eng-a2-3, eng-b1-0) reaches COMPLETE (>= 90/100)", () => {
+  it("verifies Batch 2A + 2B (English Progressive A2+/B1/B2: 8 modules) reach COMPLETE (>= 90/100)", () => {
     const engTrack = LEARNING_TRACKS.find((t) => t.id === "english-progressive");
     expect(engTrack).toBeDefined();
 
-    const batch2aIds = ["eng-a2-1", "eng-a2-2", "eng-a2-3", "eng-b1-0"];
-    for (const modId of batch2aIds) {
+    const batch2abIds = [
+      "eng-a2-1",
+      "eng-a2-2",
+      "eng-a2-3",
+      "eng-b1-0",
+      "eng-b1-oct5",
+      "eng-b1-1",
+      "eng-b1-2",
+      "eng-b2-1",
+    ];
+    for (const modId of batch2abIds) {
       const entry = engTrack!.levels
         .flatMap((l) => l.modules.map((m) => ({ mod: m, levelCode: l.code })))
         .find((x) => x.mod.id === modId);
