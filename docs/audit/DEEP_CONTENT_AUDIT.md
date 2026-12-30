@@ -6,9 +6,9 @@
 
 - **Tracks auditados:** 17
 - **Módulos totales auditados:** 94
-- **Puntaje promedio global:** **82/100**
-- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **70** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **19** · `PLACEHOLDER (0–39)`: **5**
-- **Cobertura por Learning Objective:** `Complete`: **70** · `Partial`: **0** · `Superficial`: **24** · `Missing`: **0** · `Incorrect/Outdated`: **0**
+- **Puntaje promedio global:** **87/100**
+- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **79** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **10** · `PLACEHOLDER (0–39)`: **5**
+- **Cobertura por Learning Objective:** `Complete`: **79** · `Partial`: **0** · `Superficial`: **15** · `Missing`: **0** · `Incorrect/Outdated`: **0**
 
 > **Veredicto honesto:** La plataforma **NO es educacionalmente completa** todavía. Aunque cuenta con arquitectura robusta (SRS Leitner, motor de competencias 3D, evaluación con rúbrica y continuidad iPhone/Mac), los **94 módulos** requieren expansión de contenido interno (`deepContent` A–J) para permitir aprendizaje autónomo desde cero sin depender de cursos externos.
 
@@ -34,10 +34,10 @@
 | `oratory-vocal-presence` | Oratoria & Presencia Vocal | 4 | **93/100** | 4 | 0 | 0 | 0 | 0 |
 | `german-progressive` | Alemán Progresivo | 4 | **33/100** | 0 | 0 | 1 | 3 | 0 |
 | `pmbok-scrum-master` | PMBOK 7 & Scrum Master | 3 | **92/100** | 3 | 0 | 0 | 0 | 0 |
-| `finanzas-impuestos-co` | Finanzas e Impuestos (Tech CO) | 3 | **43/100** | 0 | 0 | 3 | 0 | 0 |
-| `derecho-tech-practico` | Derecho Práctico para Tech | 3 | **43/100** | 0 | 0 | 3 | 0 | 0 |
+| `finanzas-impuestos-co` | Finanzas e Impuestos (Tech CO) | 3 | **93/100** | 3 | 0 | 0 | 0 | 0 |
+| `derecho-tech-practico` | Derecho Práctico para Tech | 3 | **93/100** | 3 | 0 | 0 | 0 | 0 |
 | `negotiation-influence` | Negociación, Influencia & Decisiones | 3 | **93/100** | 3 | 0 | 0 | 0 | 0 |
-| `health-sleep-energy` | Salud, Sueño & Gestión de Energía | 3 | **43/100** | 0 | 0 | 3 | 0 | 0 |
+| `health-sleep-energy` | Salud, Sueño & Gestión de Energía | 3 | **93/100** | 3 | 0 | 0 | 0 | 0 |
 | `portuguese-progressive` | Portugués Progresivo | 3 | **44/100** | 0 | 0 | 3 | 0 | 0 |
 | `italian-progressive` | Italiano Progresivo | 2 | **37/100** | 0 | 0 | 0 | 2 | 0 |
 | `japanese-progressive` | Japonés desde 0 (JLPT N5) | 3 | **44/100** | 0 | 0 | 3 | 0 | 0 |

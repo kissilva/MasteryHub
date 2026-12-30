@@ -253,4 +253,36 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
 
     expect(totalChecked).toBe(10);
   });
+
+  it("verifies Batch 6B (Finanzas CO 3/3 + Derecho Tech 3/3 + Health 3/3 = 9 modules) reach COMPLETE (>= 90/100)", () => {
+    const trackIds = [
+      "finanzas-impuestos-co",
+      "derecho-tech-practico",
+      "health-sleep-energy",
+    ];
+    let totalChecked = 0;
+
+    for (const trackId of trackIds) {
+      const track = LEARNING_TRACKS.find((t) => t.id === trackId);
+      expect(track).toBeDefined();
+
+      for (const level of track!.levels) {
+        for (const mod of level.modules) {
+          const audit = auditModuleDepth(track!, mod, level.code);
+          expect(audit.outdatedFlags).toHaveLength(0);
+          expect(audit.hasDeepContent).toBe(true);
+          expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+          expect(audit.hasMisconceptions).toBe(true);
+          expect(audit.hasProgressiveExercises).toBe(true);
+          expect(audit.hasHiddenSolutions).toBe(true);
+          expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+          expect(audit.classification).toBe("COMPLETE");
+          expect(audit.loCoverageStatus).toBe("Complete");
+          totalChecked++;
+        }
+      }
+    }
+
+    expect(totalChecked).toBe(9);
+  });
 });

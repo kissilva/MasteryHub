@@ -3,13 +3,25 @@ import {
   PMBOK_NEGOTIATION_DEEP_BY_ID,
   PMBOK_NEGOTIATION_RUBRICS_BY_ID,
 } from "./pmbok-negotiation-deep-content";
+import {
+  FINANZAS_DERECHO_DEEP_BY_ID,
+  FINANZAS_DERECHO_RUBRICS_BY_ID,
+} from "./finanzas-derecho-deep-content";
+import {
+  HEALTH_DEEP_CONTENT_BY_ID,
+  HEALTH_RUBRICS_BY_ID,
+} from "./health-deep-content";
 
 const CAREER_LIFE_DEEP_BY_ID = {
   ...PMBOK_NEGOTIATION_DEEP_BY_ID,
+  ...FINANZAS_DERECHO_DEEP_BY_ID,
+  ...HEALTH_DEEP_CONTENT_BY_ID,
 };
 
 const CAREER_LIFE_RUBRICS_BY_ID = {
   ...PMBOK_NEGOTIATION_RUBRICS_BY_ID,
+  ...FINANZAS_DERECHO_RUBRICS_BY_ID,
+  ...HEALTH_RUBRICS_BY_ID,
 };
 
 function enrichCareerLifeTrack(track: LearningTrack): LearningTrack {
@@ -316,7 +328,7 @@ Una retrospectiva sin experimentos verificables se convierte en sesión de queja
   ],
 });
 
-export const finanzasImpuestosCoTrack: LearningTrack = {
+export const finanzasImpuestosCoTrack: LearningTrack = enrichCareerLifeTrack({
   id: "finanzas-impuestos-co",
   title: "Finanzas e Impuestos (Tech CO)",
   subtitle: "Flujo de Caja, ETFs, Renta Colombia, Ingresos USD y Criterio Fiscal",
@@ -587,9 +599,9 @@ Si recibes ingresos como prestador de servicios o contractor B2B (local o USD), 
       ],
     },
   ],
-};
+});
 
-export const derechoTechPracticoTrack: LearningTrack = {
+export const derechoTechPracticoTrack: LearningTrack = enrichCareerLifeTrack({
   id: "derecho-tech-practico",
   title: "Derecho Práctico para Tech",
   subtitle: "Contratos Laborales vs. B2B/USD, Propiedad Intelectual, NDA y Datos",
@@ -860,7 +872,7 @@ Como profesional tech o QA, eres línea directa de defensa frente a fugas de PII
       ],
     },
   ],
-};
+});
 
 export const negotiationInfluenceTrack: LearningTrack = enrichCareerLifeTrack({
   id: "negotiation-influence",
@@ -1122,7 +1134,7 @@ Para decisiones Tipo 1, registra en 10 líneas antes de saber el resultado: cont
   ],
 });
 
-export const healthSleepEnergyTrack: LearningTrack = {
+export const healthSleepEnergyTrack: LearningTrack = enrichCareerLifeTrack({
   id: "health-sleep-energy",
   title: "Salud, Sueño & Gestión de Energía",
   subtitle: "Alto ROI Diario · Sueño, Fuerza, Nutrición Sostenible y Ergonomía Remota",
@@ -1403,7 +1415,7 @@ Herramientas prácticas de regulación rápida:
       ],
     },
   ],
-};
+});
 
 export const BACKLOG_CAREER_LIFE_TRACKS: LearningTrack[] = [
   pmbokScrumMasterTrack,
