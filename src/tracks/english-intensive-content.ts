@@ -1,3 +1,5 @@
+import { ENGLISH_INTENSIVE_BATCH4B_BY_ID } from "./english-intensive-batch4b";
+
 export type IntensiveDomain = "professional_qa" | "everyday_life";
 
 export interface ExplainedExample {
@@ -80,7 +82,7 @@ export interface EnglishIntensiveLessonPack {
   srsFlashcards: { front: string; back: string }[];
 }
 
-export const ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID: Record<
+const ENGLISH_INTENSIVE_BATCH4A_BY_ID: Record<
   string,
   EnglishIntensiveLessonPack
 > = {
@@ -723,6 +725,14 @@ export const ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID: Record<
       },
     ],
   },
+};
+
+export const ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID: Record<
+  string,
+  EnglishIntensiveLessonPack
+> = {
+  ...ENGLISH_INTENSIVE_BATCH4A_BY_ID,
+  ...ENGLISH_INTENSIVE_BATCH4B_BY_ID,
 };
 
 export interface EnglishIntensiveCoverageRow {

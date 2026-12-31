@@ -11,7 +11,17 @@ import {
 describe("Prompt 4 — Intensive English A2–C1 Content Integrity & Coverage Matrix", () => {
   it("1. cada pack intensivo implementado cumple estrictamente cantidades, 4 habilidades y doble contexto (QA + cotidiano)", () => {
     const packIds = Object.keys(ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID);
-    expect(packIds).toEqual(expect.arrayContaining(["eng-a2-1", "eng-b1-0", "eng-b1-1"]));
+    expect(packIds).toEqual(
+      expect.arrayContaining([
+        "eng-a2-1",
+        "eng-a2-2",
+        "eng-a2-3",
+        "eng-b1-0",
+        "eng-b1-oct5",
+        "eng-b1-1",
+        "eng-b1-2",
+      ])
+    );
 
     for (const moduleId of packIds) {
       const unified = getUnifiedEnglishModuleById(moduleId);
@@ -58,7 +68,7 @@ describe("Prompt 4 — Intensive English A2–C1 Content Integrity & Coverage Ma
     const pendingCount = matrix.filter(
       (r) => r.status === "PENDING_EXPANSION"
     ).length;
-    expect(completedCount).toBe(3);
-    expect(pendingCount).toBe(8);
+    expect(completedCount).toBe(7);
+    expect(pendingCount).toBe(4);
   });
 });
