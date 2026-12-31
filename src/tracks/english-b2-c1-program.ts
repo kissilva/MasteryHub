@@ -1,5 +1,6 @@
 import type { RubricCriterion } from "@/types/learning";
 import type { AdaptiveDiagnosticSession } from "@/lib/english-adaptive-diagnostic";
+import type { IncompleteEnglishSession } from "@/lib/english-continuity-planner";
 
 export type EnglishSkillKey =
   | "reading"
@@ -44,6 +45,7 @@ export interface EnglishAdaptiveState {
   completedScenarioIds: string[];
   nextReassessmentDueAt: string | null;
   diagnosticHistory?: AdaptiveDiagnosticSession[];
+  incompleteSession?: IncompleteEnglishSession | null;
 }
 
 export interface EnglishSkillMeta {
@@ -414,6 +416,7 @@ export function createDefaultEnglishAdaptiveState(): EnglishAdaptiveState {
     completedScenarioIds: [],
     nextReassessmentDueAt: null,
     diagnosticHistory: [],
+    incompleteSession: null,
   };
 }
 

@@ -19,6 +19,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import type { SendMapToSrsPayload } from "@/components/learn/EnglishVisualMapCard";
 import { EnglishAdaptiveDiagnosticPanel } from "@/components/learn/EnglishAdaptiveDiagnosticPanel";
+import { EnglishContinuitySessionPanel } from "@/components/learn/EnglishContinuitySessionPanel";
 import { EnglishListeningSpeakingLab } from "@/components/learn/EnglishListeningSpeakingLab";
 import { hasMatchingMapSrsCard } from "@/lib/mastery-repo";
 import {
@@ -191,6 +192,13 @@ export function EnglishAdaptiveProgramView({
 
   return (
     <div className="space-y-6">
+      {/* 10 / 20 / 30 min Continuity & Adherence Session Planner */}
+      <EnglishContinuitySessionPanel
+        state={state}
+        onUpdateState={onUpdateState}
+        srsCards={srsCards}
+      />
+
       {/* Multidimensional Adaptive Diagnostic A2-C1 */}
       <EnglishAdaptiveDiagnosticPanel
         state={state}
