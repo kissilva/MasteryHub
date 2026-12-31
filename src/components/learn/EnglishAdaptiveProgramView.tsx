@@ -19,6 +19,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import type { SendMapToSrsPayload } from "@/components/learn/EnglishVisualMapCard";
 import { EnglishAdaptiveDiagnosticPanel } from "@/components/learn/EnglishAdaptiveDiagnosticPanel";
+import { EnglishListeningSpeakingLab } from "@/components/learn/EnglishListeningSpeakingLab";
 import { hasMatchingMapSrsCard } from "@/lib/mastery-repo";
 import {
   analyzeEnglishErrors,
@@ -192,6 +193,12 @@ export function EnglishAdaptiveProgramView({
     <div className="space-y-6">
       {/* Multidimensional Adaptive Diagnostic A2-C1 */}
       <EnglishAdaptiveDiagnosticPanel
+        state={state}
+        onUpdateState={onUpdateState}
+      />
+
+      {/* Real Listening & Speaking Lab (A2-C1) */}
+      <EnglishListeningSpeakingLab
         state={state}
         onUpdateState={onUpdateState}
       />
