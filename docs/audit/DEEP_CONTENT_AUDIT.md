@@ -6,9 +6,9 @@
 
 - **Tracks auditados:** 17
 - **Módulos totales auditados:** 94
-- **Puntaje promedio global:** **92/100**
-- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **88** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **6** · `PLACEHOLDER (0–39)`: **0**
-- **Cobertura por Learning Objective:** `Complete`: **88** · `Partial`: **0** · `Superficial`: **6** · `Missing`: **0** · `Incorrect/Outdated`: **0**
+- **Puntaje promedio global:** **96/100**
+- **Clasificación de profundidad (0–100):** `COMPLETE (90–100)`: **94** · `NEEDS IMPROVEMENT (70–89)`: **0** · `INCOMPLETE (40–69)`: **0** · `PLACEHOLDER (0–39)`: **0**
+- **Cobertura por Learning Objective:** `Complete`: **94** · `Partial`: **0** · `Superficial`: **0** · `Missing`: **0** · `Incorrect/Outdated`: **0**
 
 > **Veredicto honesto:** La plataforma **NO es educacionalmente completa** todavía. Aunque cuenta con arquitectura robusta (SRS Leitner, motor de competencias 3D, evaluación con rúbrica y continuidad iPhone/Mac), los **94 módulos** requieren expansión de contenido interno (`deepContent` A–J) para permitir aprendizaje autónomo desde cero sin depender de cursos externos.
 
@@ -40,8 +40,8 @@
 | `health-sleep-energy` | Salud, Sueño & Gestión de Energía | 3 | **93/100** | 3 | 0 | 0 | 0 | 0 |
 | `portuguese-progressive` | Portugués Progresivo | 3 | **93/100** | 3 | 0 | 0 | 0 | 0 |
 | `italian-progressive` | Italiano Progresivo | 2 | **93/100** | 2 | 0 | 0 | 0 | 0 |
-| `japanese-progressive` | Japonés desde 0 (JLPT N5) | 3 | **44/100** | 0 | 0 | 3 | 0 | 0 |
-| `music-foundations` | Música desde 0: Guitarra, Piano & Canto | 3 | **43/100** | 0 | 0 | 3 | 0 | 0 |
+| `japanese-progressive` | Japonés desde 0 (JLPT N5) | 3 | **99/100** | 3 | 0 | 0 | 0 | 0 |
+| `music-foundations` | Música desde 0: Guitarra, Piano & Canto | 3 | **100/100** | 3 | 0 | 0 | 0 | 0 |
 
 ## 4. Prioridades de Expansión por Materia
 1. **ISTQB (`istqb-path` — 10 módulos: CTFL v4.0, CT-MAT, CT-AI):** corregir primero terminología desactualizada (`Tests wear out` v4.0), alinear estrictamente niveles K1–K4 sin inventar Learning Objectives oficiales, y añadir trampas de examen + 3 ejemplos trabajados por módulo.

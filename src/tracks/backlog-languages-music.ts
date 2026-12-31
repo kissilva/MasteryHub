@@ -3,6 +3,20 @@ import {
   PT_IT_DEEP_CONTENT_BY_ID,
   PT_IT_RUBRICS_BY_ID,
 } from "./pt-it-deep-content";
+import {
+  JP_MUSIC_DEEP_CONTENT_BY_ID,
+  JP_MUSIC_RUBRICS_BY_ID,
+} from "./jp-music-deep-content";
+
+const LANG_MUSIC_DEEP_CONTENT_BY_ID = {
+  ...PT_IT_DEEP_CONTENT_BY_ID,
+  ...JP_MUSIC_DEEP_CONTENT_BY_ID,
+};
+
+const LANG_MUSIC_RUBRICS_BY_ID = {
+  ...PT_IT_RUBRICS_BY_ID,
+  ...JP_MUSIC_RUBRICS_BY_ID,
+};
 
 function enrichLangMusicTrack(track: LearningTrack): LearningTrack {
   return {
@@ -11,8 +25,8 @@ function enrichLangMusicTrack(track: LearningTrack): LearningTrack {
       ...level,
       modules: level.modules.map((mod) => ({
         ...mod,
-        deepContent: PT_IT_DEEP_CONTENT_BY_ID[mod.id] ?? mod.deepContent,
-        rubricCriteria: PT_IT_RUBRICS_BY_ID[mod.id] ?? mod.rubricCriteria,
+        deepContent: LANG_MUSIC_DEEP_CONTENT_BY_ID[mod.id] ?? mod.deepContent,
+        rubricCriteria: LANG_MUSIC_RUBRICS_BY_ID[mod.id] ?? mod.rubricCriteria,
       })),
     })),
   };
@@ -409,7 +423,7 @@ En Brasil, ir demasiado directo o seco (*"Isso está errado, refaça"*) suele pe
   ],
 };
 
-export const japaneseProgressiveTrack: LearningTrack = {
+const japaneseProgressiveTrackRaw: LearningTrack = {
   id: "japanese-progressive",
   title: "Japonés desde 0 (JLPT N5)",
   subtitle:
@@ -763,7 +777,7 @@ Estás listo para sacar máximo ROI de un profesor (italki / academia) cuando cu
   ],
 };
 
-export const musicFoundationsTrack: LearningTrack = {
+const musicFoundationsTrackRaw: LearningTrack = {
   id: "music-foundations",
   title: "Música desde 0: Guitarra, Piano & Canto",
   subtitle:
@@ -1296,6 +1310,14 @@ export const portugueseProgressiveTrack: LearningTrack = enrichLangMusicTrack(
 
 export const italianProgressiveTrack: LearningTrack = enrichLangMusicTrack(
   italianProgressiveTrackRaw,
+);
+
+export const japaneseProgressiveTrack: LearningTrack = enrichLangMusicTrack(
+  japaneseProgressiveTrackRaw,
+);
+
+export const musicFoundationsTrack: LearningTrack = enrichLangMusicTrack(
+  musicFoundationsTrackRaw,
 );
 
 export const BACKLOG_LANGUAGES_MUSIC_TRACKS: LearningTrack[] = [

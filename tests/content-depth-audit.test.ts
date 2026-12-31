@@ -317,4 +317,66 @@ describe("Content Depth Audit Engine & Real Curriculum Telemetry", () => {
 
     expect(totalChecked).toBe(9);
   });
+
+  it("verifies Batch 6C-2 (Japanese 3/3 + Music 3/3 = 6 modules) and 100% platform-wide COMPLETE (94/94 across all 17 tracks)", () => {
+    const batchTrackIds = ["japanese-progressive", "music-foundations"];
+    let batchChecked = 0;
+
+    for (const trackId of batchTrackIds) {
+      const track = LEARNING_TRACKS.find((t) => t.id === trackId);
+      expect(track).toBeDefined();
+
+      for (const level of track!.levels) {
+        for (const mod of level.modules) {
+          const audit = auditModuleDepth(track!, mod, level.code);
+          expect(audit.outdatedFlags).toHaveLength(0);
+          expect(audit.hasDeepContent).toBe(true);
+          expect(audit.workedExampleCount).toBeGreaterThanOrEqual(3);
+          expect(audit.hasMisconceptions).toBe(true);
+          expect(audit.hasProgressiveExercises).toBe(true);
+          expect(audit.hasHiddenSolutions).toBe(true);
+          expect(audit.totalScore).toBeGreaterThanOrEqual(90);
+          expect(audit.classification).toBe("COMPLETE");
+          expect(audit.loCoverageStatus).toBe("Complete");
+          batchChecked++;
+        }
+      }
+    }
+
+    expect(batchChecked).toBe(6);
+
+    // Platform-wide 100% gate: ALL 94/94 modules across ALL 17 tracks must be COMPLETE
+    const summaries = auditAllTracks(LEARNING_TRACKS);
+    expect(summaries).toHaveLength(17);
+
+    const totalModules = summaries.reduce((sum, s) => sum + s.moduleCount, 0);
+    const totalComplete = summaries.reduce(
+      (sum, s) => sum + s.countsByClassification.COMPLETE,
+      0,
+    );
+    const totalNeedsImprovement = summaries.reduce(
+      (sum, s) => sum + s.countsByClassification["NEEDS IMPROVEMENT"],
+      0,
+    );
+    const totalIncomplete = summaries.reduce(
+      (sum, s) => sum + s.countsByClassification.INCOMPLETE,
+      0,
+    );
+    const totalPlaceholder = summaries.reduce(
+      (sum, s) => sum + s.countsByClassification.PLACEHOLDER,
+      0,
+    );
+    const totalOutdated = summaries.reduce(
+      (sum, s) =>
+        sum + s.modules.filter((m) => m.outdatedFlags.length > 0).length,
+      0,
+    );
+
+    expect(totalModules).toBe(94);
+    expect(totalComplete).toBe(94);
+    expect(totalNeedsImprovement).toBe(0);
+    expect(totalIncomplete).toBe(0);
+    expect(totalPlaceholder).toBe(0);
+    expect(totalOutdated).toBe(0);
+  });
 });
