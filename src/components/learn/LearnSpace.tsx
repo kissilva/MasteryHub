@@ -37,9 +37,6 @@ import {
   SELF_TALK_PHASES,
 } from "@/content";
 import { LEARNING_TRACKS, getAllTrackModules } from "@/tracks";
-import {
-  AI_FOR_QA_PASSING_SCORE,
-} from "@/tracks/ai-for-qa-roadmap";
 import { englishImmersionMaps } from "@/tracks/english-immersion-maps";
 import { getVisualMapsForTrack } from "@/tracks/track-immersion-maps";
 import {
@@ -55,6 +52,7 @@ import {
 import { getMasterySupabase } from "@/lib/supabase";
 import {
   buildRemediationArtifacts,
+  getTrackEvaluationPolicy,
   TrackEvaluationResponseSchema,
   type TrackEvaluationResponse,
 } from "@/lib/track-evaluation";
@@ -1531,7 +1529,12 @@ export function LearnSpace({
               <section className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-learn-ink)]">
-                    Evaluación · aprobación desde {AI_FOR_QA_PASSING_SCORE}%
+                    Evaluación · aprobación desde{" "}
+                    {getTrackEvaluationPolicy(selectedTrack.id).passingScore}%
+                    {getTrackEvaluationPolicy(selectedTrack.id)
+                      .requireZeroCriticalErrors
+                      ? " · cero errores críticos"
+                      : ""}
                   </p>
                   <p className="mt-2 text-sm text-[var(--ink-primary)] leading-relaxed">
                     {activeMod.assessmentPrompt}

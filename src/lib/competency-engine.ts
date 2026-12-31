@@ -1,5 +1,5 @@
 import { getAllTrackModules } from "@/tracks";
-import { AI_FOR_QA_PASSING_SCORE } from "@/lib/track-evaluation";
+import { getTrackEvaluationPolicy } from "@/lib/track-evaluation";
 import { createClientId } from "@/lib/utils";
 import type {
   AssessmentMethod,
@@ -84,7 +84,7 @@ export function buildCompetencyGraphForTrack(
       cognitiveLevel: normalizeCognitiveLevel(mod.cognitiveLevel),
       assessmentMethod: resolveAssessmentMethod(hasLab, rubric.length > 0),
       masteryCriteria: {
-        minWeightedScore: AI_FOR_QA_PASSING_SCORE,
+        minWeightedScore: getTrackEvaluationPolicy(track.id).passingScore,
         minCriticalCriterionScore: CRITICAL_CRITERION_MIN_SCORE,
         criticalCriterionIds,
         requiresPracticalEvidence: hasLab,

@@ -12,6 +12,8 @@ import {
 import {
   buildRemediationArtifacts,
   calculateWeightedScore,
+  evaluateMasteryDecision,
+  getTrackEvaluationPolicy,
   TrackEvaluationResponseSchema,
   validateRubricCriteria,
 } from "@/lib/track-evaluation";
@@ -487,24 +489,27 @@ describe("API /api/evaluate — Security, Gemini Integration & Rubric Engine", (
     ).toThrow(/Puntaje inválido/);
   });
 
-  it("10. valida frontera exacta 79 (reprueba) vs 80 (aprueba)", async () => {
-    // eng-a2-1 weights: 40%, 35%, 25%
-    // 79 boundary: 80*40 + 80*35 + 76*25 = 3200 + 2800 + 1900 = 7900 / 100 = 79
-    const target = resolveEvaluationTarget("eng-a2-1")!;
+  it("10. valida frontera exacta 79 (reprueba) vs 80 (aprueba) en tracks con política 80%", async () => {
+    const target = resolveEvaluationTarget("ai-qa-m1-nondeterministic")!;
+    expect(target.policy.passingScore).toBe(80);
     mockSupabaseAuthOk("u-boundary-79");
     fetchMock.mockResolvedValueOnce(
       new Response(
         JSON.stringify(
           makeGeminiSuccessBody({
-            criterionAssessments: [
-              { criterionId: target.rubric[0].id, score: 80, evidence: "ok", gap: null },
-              { criterionId: target.rubric[1].id, score: 80, evidence: "ok", gap: null },
-              { criterionId: target.rubric[2].id, score: 76, evidence: "falta tono", gap: VALID_GAP },
-            ],
+            criterionAssessments: target.rubric.map((criterion, idx) => ({
+              criterionId: criterion.id,
+              score: 79,
+              evidence: idx === 0 ? "Falta justificación cuantitativa." : "Casi completo.",
+              criticalError: false,
+              gap: VALID_GAP,
+            })),
+            criticalErrors: [],
+            acceptedNaturalEquivalent: false,
             strengths: ["Buena claridad."],
             polishedResponse: "Polished.",
-            nuanceNotes: "Ajusta tono.",
-            remediationExercise: "Reescribe con modal cortés.",
+            nuanceNotes: "Ajusta detalle técnico.",
+            remediationExercise: "Refuerza métricas de evaluación.",
           })
         ),
         { status: 200 }
@@ -516,27 +521,33 @@ describe("API /api/evaluate — Security, Gemini Integration & Rubric Engine", (
       {
         method: "POST",
         headers: { authorization: "Bearer valid-jwt" },
-        body: { moduleId: "eng-a2-1", response: VALID_RESPONSE_TEXT },
+        body: { moduleId: "ai-qa-m1-nondeterministic", response: VALID_RESPONSE_TEXT },
       },
       res79.res
     );
     expect(res79.state.statusCode).toBe(200);
     const parsed79 = TrackEvaluationResponseSchema.parse(res79.state.body);
     expect(parsed79.evaluation.score).toBe(79);
+    expect(parsed79.evaluation.passingScore).toBe(80);
     expect(parsed79.evaluation.passed).toBe(false);
-    expect(parsed79.evaluation.gaps).toHaveLength(1);
+    expect(parsed79.evaluation.masteryGranted).toBe(false);
+    expect(parsed79.evaluation.gaps.length).toBeGreaterThanOrEqual(1);
 
-    // 80 boundary: 80*40 + 80*35 + 80*25 = 8000 / 100 = 80
+    // 80 boundary
     mockSupabaseAuthOk("u-boundary-80");
     fetchMock.mockResolvedValueOnce(
       new Response(
         JSON.stringify(
           makeGeminiSuccessBody({
-            criterionAssessments: [
-              { criterionId: target.rubric[0].id, score: 80, evidence: "ok", gap: null },
-              { criterionId: target.rubric[1].id, score: 80, evidence: "ok", gap: null },
-              { criterionId: target.rubric[2].id, score: 80, evidence: "ok", gap: null },
-            ],
+            criterionAssessments: target.rubric.map((criterion) => ({
+              criterionId: criterion.id,
+              score: 80,
+              evidence: "Cumple estándar mínimo.",
+              criticalError: false,
+              gap: null,
+            })),
+            criticalErrors: [],
+            acceptedNaturalEquivalent: false,
             strengths: ["Cumple estándar mínimo."],
             polishedResponse: "Polished.",
             nuanceNotes: "",
@@ -552,14 +563,16 @@ describe("API /api/evaluate — Security, Gemini Integration & Rubric Engine", (
       {
         method: "POST",
         headers: { authorization: "Bearer valid-jwt" },
-        body: { moduleId: "eng-a2-1", response: VALID_RESPONSE_TEXT },
+        body: { moduleId: "ai-qa-m1-nondeterministic", response: VALID_RESPONSE_TEXT },
       },
       res80.res
     );
     expect(res80.state.statusCode).toBe(200);
     const parsed80 = TrackEvaluationResponseSchema.parse(res80.state.body);
     expect(parsed80.evaluation.score).toBe(80);
+    expect(parsed80.evaluation.passingScore).toBe(80);
     expect(parsed80.evaluation.passed).toBe(true);
+    expect(parsed80.evaluation.masteryGranted).toBe(true);
   });
 
   it("11 & 12. evaluación reprobada genera remediación Leitner sin dominar; aprobada registra dominio", () => {
@@ -589,5 +602,360 @@ describe("API /api/evaluate — Security, Gemini Integration & Rubric Engine", (
     // Successful evaluation -> records mastery
     const nextMastered = [...state.masteredTrackModules[trackId], moduleId];
     expect(nextMastered).toContain(moduleId);
+  });
+
+  it("13. Inglés (english-progressive) con score 80 NO aprueba y genera remediación", async () => {
+    const target = resolveEvaluationTarget("eng-b1-0")!;
+    expect(target.trackId).toBe("english-progressive");
+    expect(target.policy.passingScore).toBe(100);
+    expect(target.policy.requireZeroCriticalErrors).toBe(true);
+
+    mockSupabaseAuthOk("u-eng-80");
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          makeGeminiSuccessBody({
+            criterionAssessments: target.rubric.map((criterion) => ({
+              criterionId: criterion.id,
+              score: 80,
+              evidence: "Comprensible pero con brechas de aspecto verbal.",
+              criticalError: false,
+              gap: VALID_GAP,
+            })),
+            criticalErrors: [],
+            acceptedNaturalEquivalent: false,
+            strengths: ["Idea principal comprensible."],
+            polishedResponse: "I was running the regression suite when the sandbox crashed.",
+            nuanceNotes: "Falta precisión en Past Continuous vs Past Simple.",
+            remediationExercise: "Reescribe 2 frases con interrupción en pasado.",
+          })
+        ),
+        { status: 200 }
+      )
+    );
+
+    const { res, state } = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid-jwt" },
+        body: {
+          moduleId: "eng-b1-0",
+          response:
+            "Yesterday I ran the regression suite and the sandbox crashed while we tested checkout.",
+        },
+      },
+      res
+    );
+
+    expect(state.statusCode).toBe(200);
+    const parsed = TrackEvaluationResponseSchema.parse(state.body);
+    expect(parsed.evaluation.score).toBe(80);
+    expect(parsed.evaluation.passingScore).toBe(100);
+    expect(parsed.evaluation.passed).toBe(false);
+    expect(parsed.evaluation.masteryGranted).toBe(false);
+    expect(parsed.evaluation.gaps.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("14. Inglés (english-progressive) con score 99 NO aprueba", async () => {
+    const target = resolveEvaluationTarget("eng-b1-0")!;
+    mockSupabaseAuthOk("u-eng-99");
+    // Build scores that produce weighted score = 99
+    const assessments = target.rubric.map((criterion, idx) => ({
+      criterionId: criterion.id,
+      score: idx === target.rubric.length - 1 ? 96 : 100,
+      evidence: idx === target.rubric.length - 1 ? "Pequeña imprecisión de registro." : "Exacto.",
+      criticalError: false,
+      gap: idx === target.rubric.length - 1 ? VALID_GAP : null,
+    }));
+    const expectedWeighted = calculateWeightedScore(target.rubric, assessments);
+    expect(expectedWeighted).toBe(99);
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          makeGeminiSuccessBody({
+            criterionAssessments: assessments,
+            criticalErrors: [],
+            acceptedNaturalEquivalent: false,
+            strengths: ["Casi impecable."],
+            polishedResponse: "While I was debugging the checkout crash, the API returned 503.",
+            nuanceNotes: "Ajusta matiz menor.",
+            remediationExercise: "Pule el cierre ejecutivo.",
+          })
+        ),
+        { status: 200 }
+      )
+    );
+
+    const { res, state } = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid-jwt" },
+        body: {
+          moduleId: "eng-b1-0",
+          response:
+            "While I was debugging the checkout crash, the staging API returned 503 and blocked QA.",
+        },
+      },
+      res
+    );
+
+    expect(state.statusCode).toBe(200);
+    const parsed = TrackEvaluationResponseSchema.parse(state.body);
+    expect(parsed.evaluation.score).toBe(99);
+    expect(parsed.evaluation.passingScore).toBe(100);
+    expect(parsed.evaluation.passed).toBe(false);
+    expect(parsed.evaluation.masteryGranted).toBe(false);
+    expect(parsed.evaluation.gaps).toHaveLength(1);
+  });
+
+  it("15. Inglés (english-progressive) con score 100 y cero errores críticos APRUEBA", async () => {
+    const target = resolveEvaluationTarget("eng-b1-0")!;
+    mockSupabaseAuthOk("u-eng-100");
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          makeGeminiSuccessBody({
+            criterionAssessments: target.rubric.map((criterion) => ({
+              criterionId: criterion.id,
+              score: 100,
+              evidence: "Uso impecable de Past Continuous + Past Simple.",
+              criticalError: false,
+              gap: null,
+            })),
+            criticalErrors: [],
+            acceptedNaturalEquivalent: false,
+            strengths: ["Dominio exacto de interrupciones y acciones simultáneas."],
+            polishedResponse:
+              "While I was running the iOS checkout suite, the payment gateway timed out.",
+            nuanceNotes: "Nivel sólido sin brechas.",
+            remediationExercise: null,
+          })
+        ),
+        { status: 200 }
+      )
+    );
+
+    const { res, state } = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid-jwt" },
+        body: {
+          moduleId: "eng-b1-0",
+          response:
+            "While I was running the iOS checkout suite, the payment gateway timed out unexpectedly.",
+        },
+      },
+      res
+    );
+
+    expect(state.statusCode).toBe(200);
+    const parsed = TrackEvaluationResponseSchema.parse(state.body);
+    expect(parsed.evaluation.score).toBe(100);
+    expect(parsed.evaluation.passingScore).toBe(100);
+    expect(parsed.evaluation.criticalErrors).toEqual([]);
+    expect(parsed.evaluation.passed).toBe(true);
+    expect(parsed.evaluation.masteryGranted).toBe(true);
+  });
+
+  it("16. Error crítico con score alto en inglés NUNCA se compensa por promedio y reprueba", async () => {
+    const target = resolveEvaluationTarget("eng-b1-0")!;
+    // Deterministic unit proof: even 100 with 1 critical error -> blocked
+    const decision = evaluateMasteryDecision(
+      getTrackEvaluationPolicy("english-progressive"),
+      100,
+      [
+        {
+          criterionId: target.rubric[0].id,
+          category: "past_continuous_past_verb",
+          explanation: "Usaste 'was ran' (was + past-tense verb).",
+          correction: "Usa 'was running' (was + V-ing).",
+        },
+      ]
+    );
+    expect(decision.score).toBe(100);
+    expect(decision.blockedByCriticalError).toBe(true);
+    expect(decision.passed).toBe(false);
+    expect(decision.masteryGranted).toBe(false);
+
+    // End-to-end API proof: high score (100) with criticalError=true still fails server-side
+    mockSupabaseAuthOk("u-eng-critical");
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          makeGeminiSuccessBody({
+            criterionAssessments: target.rubric.map((criterion, idx) => ({
+              criterionId: criterion.id,
+              score: 100,
+              evidence:
+                idx === 0
+                  ? "Error crítico: 'was ran' en lugar de 'was running'."
+                  : "Buena estructura general.",
+              criticalError: idx === 0,
+              gap:
+                idx === 0
+                  ? {
+                      concept: "Past Continuous (was/were + V-ing)",
+                      explanation: "Nunca combines was/were con verbo en pasado simple.",
+                      correction: "I was running the regression suite when it crashed.",
+                      flashcardFront: "Corrige: 'I was ran the suite when it crashed.'",
+                      flashcardBack: "I was running the suite when it crashed.",
+                    }
+                  : null,
+            })),
+            criticalErrors: [
+              {
+                criterionId: target.rubric[0].id,
+                category: "past_continuous_past_verb",
+                explanation: "Construcción inválida 'was ran'.",
+                correction: "I was running the suite when it crashed.",
+              },
+            ],
+            acceptedNaturalEquivalent: false,
+            strengths: ["Contexto QA claro."],
+            polishedResponse: "I was running the suite when it crashed.",
+            nuanceNotes: "Un error crítico bloquea el dominio aunque el promedio sea alto.",
+            remediationExercise: "Produce 3 frases con was/were + V-ing.",
+          })
+        ),
+        { status: 200 }
+      )
+    );
+
+    const { res, state } = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid-jwt" },
+        body: {
+          moduleId: "eng-b1-0",
+          response:
+            "Yesterday I was ran the regression suite when the payment gateway crashed in staging.",
+        },
+      },
+      res
+    );
+
+    expect(state.statusCode).toBe(200);
+    const parsed = TrackEvaluationResponseSchema.parse(state.body);
+    expect(parsed.evaluation.score).toBe(100);
+    expect(parsed.evaluation.criticalErrors).toHaveLength(1);
+    expect(parsed.evaluation.passed).toBe(false);
+    expect(parsed.evaluation.masteryGranted).toBe(false);
+    expect(parsed.evaluation.gaps).toHaveLength(1);
+  });
+
+  it("17. Otros tracks (ISTQB y AI Quality) preservan política de aprobación >= 80%", async () => {
+    const istqbPolicy = getTrackEvaluationPolicy("istqb-path");
+    const aiQualityPolicy = getTrackEvaluationPolicy("ai-quality-evals");
+    expect(istqbPolicy.passingScore).toBe(80);
+    expect(istqbPolicy.requireZeroCriticalErrors).toBe(false);
+    expect(aiQualityPolicy.passingScore).toBe(80);
+    expect(aiQualityPolicy.requireZeroCriticalErrors).toBe(false);
+
+    const istqbTarget = resolveEvaluationTarget("ctfl-v4-m1-fundamentals")!;
+    mockSupabaseAuthOk("u-istqb-80");
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          makeGeminiSuccessBody({
+            criterionAssessments: istqbTarget.rubric.map((criterion) => ({
+              criterionId: criterion.id,
+              score: 80,
+              evidence: "Distingue error, defecto y fallo correctamente.",
+              criticalError: false,
+              gap: null,
+            })),
+            criticalErrors: [],
+            acceptedNaturalEquivalent: false,
+            strengths: ["Alineado a ISTQB CTFL v4.0."],
+            polishedResponse: "Respuesta técnica correcta.",
+            nuanceNotes: "",
+            remediationExercise: null,
+          })
+        ),
+        { status: 200 }
+      )
+    );
+
+    const { res, state } = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid-jwt" },
+        body: {
+          moduleId: "ctfl-v4-m1-fundamentals",
+          response:
+            "Un error humano introduce un defecto en el código que, al ejecutarse, puede manifestarse como un fallo observable en el sistema.",
+        },
+      },
+      res
+    );
+
+    expect(state.statusCode).toBe(200);
+    const parsed = TrackEvaluationResponseSchema.parse(state.body);
+    expect(parsed.evaluation.score).toBe(80);
+    expect(parsed.evaluation.passingScore).toBe(80);
+    expect(parsed.evaluation.passed).toBe(true);
+    expect(parsed.evaluation.masteryGranted).toBe(true);
+  });
+
+  it("18. Respuestas naturales equivalentes en inglés (US/UK) son aceptadas al 100%", async () => {
+    const target = resolveEvaluationTarget("eng-a2-1")!;
+    expect(target.policy.acceptNaturalEquivalents).toBe(true);
+
+    mockSupabaseAuthOk("u-eng-equiv");
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          makeGeminiSuccessBody({
+            criterionAssessments: target.rubric.map((criterion) => ({
+              criterionId: criterion.id,
+              score: 100,
+              evidence: "Formulación británica equivalente totalmente natural y precisa.",
+              criticalError: false,
+              gap: null,
+            })),
+            criticalErrors: [],
+            acceptedNaturalEquivalent: true,
+            strengths: ["Tono profesional natural y equivalente válido (UK)."],
+            polishedResponse:
+              "Hi team, could you please grant me read-only access to Firebase Crashlytics staging?",
+            nuanceNotes: "Formulación equivalente natural aceptada sin penalización.",
+            remediationExercise: null,
+          })
+        ),
+        { status: 200 }
+      )
+    );
+
+    const { res, state } = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid-jwt" },
+        body: {
+          moduleId: "eng-a2-1",
+          response:
+            "Hi team, would you mind granting me read-only access to the Firebase Crashlytics staging project so I can look into a checkout crash?",
+        },
+      },
+      res
+    );
+
+    expect(state.statusCode).toBe(200);
+    const parsed = TrackEvaluationResponseSchema.parse(state.body);
+    expect(parsed.evaluation.score).toBe(100);
+    expect(parsed.evaluation.acceptedNaturalEquivalent).toBe(true);
+    expect(parsed.evaluation.passed).toBe(true);
+    expect(parsed.evaluation.masteryGranted).toBe(true);
+
+    // Verify system prompt explicitly instructs accepting natural equivalents
+    const geminiInit = fetchMock.mock.calls[1][1] as RequestInit;
+    expect(String(geminiInit.body)).toContain("Aceptación de equivalentes naturales");
   });
 });
