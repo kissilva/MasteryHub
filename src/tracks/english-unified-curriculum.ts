@@ -12,6 +12,12 @@ import {
   type CefrLevel as CoreCefrLevel,
   type EnglishVisualMap,
 } from "./english-immersion-maps";
+import {
+  ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID,
+  evaluateIntensivePackCompleteness,
+  type EnglishIntensiveCoverageRow,
+  type EnglishIntensiveLessonPack,
+} from "./english-intensive-content";
 import type { EnglishAdaptiveState } from "./english-b2-c1-program";
 import type { Module } from "./types";
 
@@ -54,6 +60,7 @@ export interface UnifiedEnglishModule {
   linkedCefrTopics: CefrTopicDetail[];
   cefrEvaluationCriteria: CefrEvaluationCriteria | null;
   externalResources: CefrResource[];
+  intensivePack: EnglishIntensiveLessonPack | null;
 }
 
 export interface UnifiedEnglishLevel {
@@ -137,6 +144,7 @@ function buildUnifiedEnglishCurriculum(): UnifiedEnglishCurriculum {
           linkedCefrTopics,
           cefrEvaluationCriteria: cefrPlan?.criteriosEvaluacion ?? null,
           externalResources: cefrPlan?.recursos ?? [],
+          intensivePack: ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID[mod.id] ?? null,
         };
 
         allModules.push(unifiedMod);
@@ -367,4 +375,51 @@ export function validateEnglishUnifiedCurriculum(): CurriculumIntegrityReport {
     linkedImmersionMapCount: seenMapIds.size,
     linkedCefrTopicCount: seenTopicIds.size,
   };
+}
+
+/**
+ * Transparent Prompt 4 coverage & gap matrix across all core A2–C1 modules.
+ * Never declares a module COMPLETE_INTENSIVE without meeting full intensive criteria.
+ */
+export function auditEnglishIntensiveCoverage(): EnglishIntensiveCoverageRow[] {
+  return ENGLISH_UNIFIED_CURRICULUM.coreLevels
+    .flatMap((lvl) => lvl.modules)
+    .map((mod) => {
+      const pack = mod.intensivePack;
+      if (!pack) {
+        return {
+          moduleId: mod.id,
+          cefrLevel: mod.cefrLevel,
+          status: "PENDING_EXPANSION" as const,
+          examplesCount: mod.module.deepContent?.workedExamples.length ?? 0,
+          controlledExercisesCount:
+            mod.module.deepContent?.progressiveExercises.length ?? 0,
+          applicationExercisesCount: 0,
+          skillsCovered: { reading: 0, listening: 0, writing: 0, speaking: 0 },
+          missingRequirements: [
+            "Pendiente expansión intensiva Prompt 4 (8–12 ejemplos, 15–20 ejercicios controlados, 5–8 aplicación, 2 Reading/Listening/Writing/Speaking).",
+          ],
+        };
+      }
+
+      const missing = evaluateIntensivePackCompleteness(pack);
+      return {
+        moduleId: mod.id,
+        cefrLevel: mod.cefrLevel,
+        status:
+          missing.length === 0
+            ? ("COMPLETE_INTENSIVE" as const)
+            : ("PENDING_EXPANSION" as const),
+        examplesCount: pack.explainedExamples.length,
+        controlledExercisesCount: pack.controlledExercises.length,
+        applicationExercisesCount: pack.applicationExercises.length,
+        skillsCovered: {
+          reading: pack.readingActivities.length,
+          listening: pack.listeningActivities.length,
+          writing: pack.writingActivities.length,
+          speaking: pack.speakingActivities.length,
+        },
+        missingRequirements: missing,
+      };
+    });
 }
