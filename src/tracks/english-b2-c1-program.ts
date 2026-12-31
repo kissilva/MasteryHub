@@ -1,4 +1,5 @@
 import type { RubricCriterion } from "@/types/learning";
+import type { AdaptiveDiagnosticSession } from "@/lib/english-adaptive-diagnostic";
 
 export type EnglishSkillKey =
   | "reading"
@@ -42,6 +43,7 @@ export interface EnglishAdaptiveState {
   recurringErrors: Record<string, RecurringErrorTracker>;
   completedScenarioIds: string[];
   nextReassessmentDueAt: string | null;
+  diagnosticHistory?: AdaptiveDiagnosticSession[];
 }
 
 export interface EnglishSkillMeta {
@@ -411,6 +413,7 @@ export function createDefaultEnglishAdaptiveState(): EnglishAdaptiveState {
     recurringErrors: {},
     completedScenarioIds: [],
     nextReassessmentDueAt: null,
+    diagnosticHistory: [],
   };
 }
 

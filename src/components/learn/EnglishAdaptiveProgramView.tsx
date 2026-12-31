@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import type { SendMapToSrsPayload } from "@/components/learn/EnglishVisualMapCard";
+import { EnglishAdaptiveDiagnosticPanel } from "@/components/learn/EnglishAdaptiveDiagnosticPanel";
 import { hasMatchingMapSrsCard } from "@/lib/mastery-repo";
 import {
   analyzeEnglishErrors,
@@ -189,6 +190,12 @@ export function EnglishAdaptiveProgramView({
 
   return (
     <div className="space-y-6">
+      {/* Multidimensional Adaptive Diagnostic A2-C1 */}
+      <EnglishAdaptiveDiagnosticPanel
+        state={state}
+        onUpdateState={onUpdateState}
+      />
+
       {/* B2 & C1 Certification Gates */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {[b2Report, c1Report].map((report) => (
