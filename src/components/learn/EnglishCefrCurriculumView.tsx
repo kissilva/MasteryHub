@@ -57,6 +57,27 @@ export function EnglishCefrCurriculumView({
         ))}
       </div>
 
+      {/* Aviso de separación: biblioteca de consulta vs. progreso/dominio */}
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs text-[var(--ink-secondary)] flex flex-wrap items-center justify-between gap-2">
+        <span>
+          <strong>Biblioteca CEFR de referencia:</strong> la ruta principal de
+          dominio es <strong>A2 → B1 → B2 → C1</strong> (A1 y C2 son recursos
+          complementarios). Seleccionar un nivel aquí es solo consulta y{" "}
+          <strong>no marca progreso ni dominio</strong>.
+        </span>
+        <Badge
+          variant={
+            activeLevel.nivel === "A1" || activeLevel.nivel === "C2"
+              ? "default"
+              : "learn"
+          }
+        >
+          {activeLevel.nivel === "A1" || activeLevel.nivel === "C2"
+            ? "Recurso complementario (solo lectura)"
+            : "Ruta principal A2–C1"}
+        </Badge>
+      </div>
+
       {/* Selector de nivel A1-C2 + controles de audio */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div

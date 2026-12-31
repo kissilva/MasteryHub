@@ -1,7 +1,8 @@
-import type {
-  ImmersionResource,
-  MiniDrill,
-  PronunciationItem,
+import {
+  englishImmersionMaps,
+  type ImmersionResource,
+  type MiniDrill,
+  type PronunciationItem,
 } from "./english-immersion-maps";
 
 export interface TrackVisualMap {
@@ -3821,5 +3822,21 @@ for (const [trackId, extraMaps] of Object.entries(SECTION_4_MAPS_BY_TRACK)) {
 }
 
 export function getVisualMapsForTrack(trackId: string): TrackVisualMap[] {
+  if (trackId === "english-progressive") {
+    return englishImmersionMaps.map((map) => ({
+      id: map.id,
+      trackId: "english-progressive",
+      level: map.level,
+      topic: map.topic,
+      coreFormula: map.coreFormula,
+      whenToUse: map.whenToUse,
+      realExamples: map.realExamples,
+      commonTraps: map.spanishSpeakerTraps,
+      immersionHub: map.immersionHub,
+      miniDrill: map.miniDrill,
+      source: map.source,
+      speechLang: "en-US",
+    }));
+  }
   return TRACK_IMMERSION_MAPS_BY_TRACK[trackId] ?? [];
 }
