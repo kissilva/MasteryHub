@@ -20,6 +20,10 @@ describe("Prompt 4 — Intensive English A2–C1 Content Integrity & Coverage Ma
         "eng-b1-oct5",
         "eng-b1-1",
         "eng-b1-2",
+        "eng-b2-1",
+        "eng-b2-2",
+        "eng-c1-1",
+        "eng-c1-2",
       ])
     );
 
@@ -68,7 +72,7 @@ describe("Prompt 4 — Intensive English A2–C1 Content Integrity & Coverage Ma
     const pendingCount = matrix.filter(
       (r) => r.status === "PENDING_EXPANSION"
     ).length;
-    expect(completedCount).toBe(7);
-    expect(pendingCount).toBe(4);
+    expect(completedCount).toBe(11);
+    expect(pendingCount).toBe(0);
   });
 });

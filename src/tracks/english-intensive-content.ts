@@ -1,4 +1,5 @@
 import { ENGLISH_INTENSIVE_BATCH4B_BY_ID } from "./english-intensive-batch4b";
+import { ENGLISH_INTENSIVE_BATCH4C_BY_ID } from "./english-intensive-batch4c";
 
 export type IntensiveDomain = "professional_qa" | "everyday_life";
 
@@ -733,6 +734,7 @@ export const ENGLISH_INTENSIVE_PACKS_BY_MODULE_ID: Record<
 > = {
   ...ENGLISH_INTENSIVE_BATCH4A_BY_ID,
   ...ENGLISH_INTENSIVE_BATCH4B_BY_ID,
+  ...ENGLISH_INTENSIVE_BATCH4C_BY_ID,
 };
 
 export interface EnglishIntensiveCoverageRow {
